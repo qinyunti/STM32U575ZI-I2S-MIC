@@ -3,10 +3,9 @@
 #include <stdio.h>
 #include <string.h>
 
-#include "FreeRTOS.h"
-#include "task.h"
 #include "main.h"
-#include "cmsis_os2.h"
+
+#include "tx_api.h"
 
 #include "mic.h"
 #include "gpdma.h"
@@ -16,14 +15,15 @@
 #define MIC_UACFIFO_SAMPS (MIC_DMAFIFO_SAMPS*5)
 
 #define Alloc_Critical()    
-#define Enter_Critical()    taskENTER_CRITICAL()
-#define Exit_Critical()     taskEXIT_CRITICAL()
+#define Enter_Critical()    __disable_irq()
+#define Exit_Critical()     __enable_irq()
 
  /* 用于dma ping-pong传输的缓存 */
 __attribute__((aligned(4)))  static uint32_t dma_buffer[2][MIC_DMAFIFO_SAMPS*2];
 __attribute__((aligned(4)))  static int16_t s_mic_uac_fifo_buffer[MIC_UACFIFO_SAMPS];                                                
 
-osSemaphoreId_t dma_sem;
+TX_SEMAPHORE dma_sem;
+
 volatile int dma_idx = 0;
 /** UAC IN缓存FIFO */
 static fifo_st s_mic_uacfifo_dev = 
@@ -85,12 +85,10 @@ uint32_t mic_uacfifo_len(void)
     return len;
 }
 
-osThreadId_t micTaskHandle;
-const osThreadAttr_t micTask_attributes = {
-  .name = "micTask",
-  .priority = (osPriority_t) osPriorityNormal,
-  .stack_size = 128 * 4
-};
+#define MIC_THREAD_STACK_SIZE  2048
+
+static ULONG  mic_thread_stack[MIC_THREAD_STACK_SIZE / sizeof(ULONG)];
+TX_THREAD     mic_thread;
 
 void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai) 
 {
@@ -102,7 +100,7 @@ void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai)
 		//printf("%x\r\n",dma_buffer[0][i]);
 	///}
 	dma_idx = 0;
-	osSemaphoreRelease(dma_sem);
+	tx_semaphore_put(&dma_sem);  
 }
 
 void HAL_SAI_RxCpltCallback(SAI_HandleTypeDef *hsai)
@@ -115,10 +113,10 @@ void HAL_SAI_RxCpltCallback(SAI_HandleTypeDef *hsai)
 		//printf("%x\r\n",dma_buffer[1][i]);
 	///}
 	dma_idx = 1;
-	osSemaphoreRelease(dma_sem);
+	tx_semaphore_put(&dma_sem);  
 }
 
-static void micTask(void *argument)
+static void micTask(ULONG argument)
 {
 /* ===== 手动补：GPDMA1 链表节点 + SAI 绑定（CubeMX 未生成） ===== */
     {
@@ -160,7 +158,7 @@ static void micTask(void *argument)
     }
     /* ===== 手动补结束 ===== */
 
-	dma_sem = osSemaphoreNew(0xFFFFFFFF, 0, NULL);
+	tx_semaphore_create(&dma_sem, "dma sem", 0);  
 	HAL_StatusTypeDef status = HAL_SAI_Receive_DMA(&hsai_BlockA1, (uint8_t*)(dma_buffer[0]), MIC_DMAFIFO_SAMPS*2*2);
 	if(status != HAL_OK) {
 		printf("sai start rx err\r\n");
@@ -168,8 +166,7 @@ static void micTask(void *argument)
 	}
   for(;;)
   {
-		osStatus_t status = osSemaphoreAcquire(dma_sem, 1000000);
-		if(status == osOK) {
+		if (tx_semaphore_get(&dma_sem, TX_WAIT_FOREVER) == TX_SUCCESS){
 			uint32_t* p;
 			int16_t* pdst;
 			p = dma_buffer[dma_idx];
@@ -195,5 +192,9 @@ static void micTask(void *argument)
 
 void mic_init(void)
 {
-	micTaskHandle = osThreadNew(micTask, NULL, &micTask_attributes);
+	tx_thread_create(&mic_thread, "MIC Task",
+                 micTask, 0,
+                 mic_thread_stack, sizeof(mic_thread_stack),
+                 4, 4,
+                 TX_NO_TIME_SLICE, TX_AUTO_START);
 }
