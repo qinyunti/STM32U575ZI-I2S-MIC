@@ -115,9 +115,7 @@ UINT MX_USBX_Device_Init(VOID *memory_ptr)
 UINT MX_USBX_Device_Stack_Init(void)
 {
   UINT ret = UX_SUCCESS;
-  UCHAR *device_framework_high_speed;
   UCHAR *device_framework_full_speed;
-  ULONG device_framework_hs_length;
   ULONG device_framework_fs_length;
   ULONG string_framework_length;
   ULONG language_id_framework_length;
@@ -127,9 +125,6 @@ UINT MX_USBX_Device_Stack_Init(void)
   /* USER CODE BEGIN MX_USBX_Device_Stack_Init 0 */
 
   /* USER CODE END MX_USBX_Device_Stack_Init 0 */
-  /* Get Device Framework High Speed and get the length */
-  device_framework_high_speed = USBD_Get_Device_Framework_Speed(USBD_HIGH_SPEED,
-                                                                &device_framework_hs_length);
 
   /* Get Device Framework Full Speed and get the length */
   device_framework_full_speed = USBD_Get_Device_Framework_Speed(USBD_FULL_SPEED,
@@ -142,8 +137,8 @@ UINT MX_USBX_Device_Stack_Init(void)
   language_id_framework = USBD_Get_Language_Id_Framework(&language_id_framework_length);
 
   /* Install the device portion of USBX */
-  if (ux_device_stack_initialize(device_framework_high_speed,
-                                 device_framework_hs_length,
+  if (ux_device_stack_initialize(UX_NULL,
+                                 0,
                                  device_framework_full_speed,
                                  device_framework_fs_length,
                                  string_framework,
@@ -190,10 +185,10 @@ UINT MX_USBX_Device_Stack_Init(void)
     = USBD_AUDIO_ControlProcess;
 
   /* Get audio configuration number */
-  audio_configuration_number = USBD_Get_Configuration_Number(CLASS_TYPE_AUDIO_20, 0);
+  audio_configuration_number = USBD_Get_Configuration_Number(CLASS_TYPE_AUDIO_10, 0);
 
   /* Find audio interface number */
-  audio_interface_number = USBD_Get_Interface_Number(CLASS_TYPE_AUDIO_20, 0);
+  audio_interface_number = USBD_Get_Interface_Number(CLASS_TYPE_AUDIO_10, 0);
   /* Initialize the device audio class */
   if (ux_device_stack_class_register(_ux_system_slave_class_audio_name,
                                      ux_device_class_audio_entry,
@@ -298,7 +293,7 @@ static UINT USBD_ChangeFunction(ULONG Device_State)
     case UX_DEVICE_ATTACHED:
 
       /* USER CODE BEGIN UX_DEVICE_ATTACHED */
-			//printf("ATTACHED\r\n");
+			printf("ATTACHED\r\n");
       /* USER CODE END UX_DEVICE_ATTACHED */
 
       break;
@@ -306,7 +301,7 @@ static UINT USBD_ChangeFunction(ULONG Device_State)
     case UX_DEVICE_REMOVED:
 
       /* USER CODE BEGIN UX_DEVICE_REMOVED */
-		//	printf("REMOVED\r\n");
+			printf("REMOVED\r\n");
       /* USER CODE END UX_DEVICE_REMOVED */
 
       break;

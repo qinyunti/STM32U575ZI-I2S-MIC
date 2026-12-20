@@ -54,6 +54,7 @@ void UsageFault_Handler(void);
 void DebugMon_Handler(void);
 void EXTI13_IRQHandler(void);
 void TIM17_IRQHandler(void);
+void OTG_FS_IRQHandler(void);
 void GPDMA1_Channel15_IRQHandler(void);
 /* USER CODE BEGIN EFP */
 

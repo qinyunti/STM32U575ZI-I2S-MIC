@@ -28,7 +28,7 @@ extern "C" {
 #include "ux_api.h"
 #include "ux_stm32_config.h"
 #include "ux_device_class_audio.h"
-#include "ux_device_class_audio20.h"
+#include "ux_device_class_audio10.h"
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
@@ -46,7 +46,7 @@ extern "C" {
 #define USBD_AUDIO_RECORDING_MULTI_FREQUENCIES         0U
 
 #define USBD_CONFIG_MAXPOWER                           25U
-#define USBD_COMPOSITE_USE_IAD                         0U
+#define USBD_COMPOSITE_USE_IAD                         1U
 #define USBD_DEVICE_FRAMEWORK_BUILDER_ENABLED          1U
 
 #define USBD_FRAMEWORK_MAX_DESC_SZ                     200U
@@ -216,23 +216,10 @@ typedef struct
   uint8_t bDescriptorType;
   uint8_t bDescriptorSubtype;
   uint16_t bcdADC;
-  uint8_t bCategory;
   uint16_t wTotalLength;
-  uint8_t bmControls;
+  uint8_t bInCollection;
+  uint8_t baInterfaceNr;
 } __PACKED USBD_AUDIOCCSIfDescTypeDef;
-
-/* Clock Source Descriptor */
-typedef struct
-{
-  uint8_t bLength;
-  uint8_t bDescriptorType;
-  uint8_t bDescriptorSubtype;
-  uint8_t bClockID;
-  uint8_t bmAttributes;
-  uint8_t bmControls;
-  uint8_t bAssocTerminal;
-  uint8_t iClockSource;
-} __PACKED USBD_AUDIOClockSourceDescTypeDef;
 
 /* Input Terminal Descriptor */
 typedef struct
@@ -243,11 +230,9 @@ typedef struct
   uint8_t bTerminalID;
   uint16_t wTerminalType;
   uint8_t bAssocTerminal;
-  uint8_t bCSourceID;
   uint8_t bNrChannels;
-  uint32_t bmChannelConfig;
+  uint16_t bmChannelConfig;
   uint8_t iChannelNames;
-  uint16_t bmControls;
   uint8_t iTerminal;
 } __PACKED USBD_AUDIOInputTerminalDescTypeDef;
 
@@ -259,7 +244,8 @@ typedef struct
   uint8_t bDescriptorSubtype;
   uint8_t bUnitID;
   uint8_t bSourceID;
-  uint32_t bmaControls[3];
+  uint8_t bControlSize;
+  uint8_t bmaControls[3];
   uint8_t iFeature;
 } __PACKED USBD_AUDIOFeatureUnitRecordDescTypeDef;
 
@@ -273,10 +259,15 @@ typedef struct
   uint16_t wTerminalType;
   uint8_t bAssocTerminal;
   uint8_t bSourceID;
-  uint8_t bCSourceID;
-  uint16_t bmaControls;
   uint8_t iTerminal;
 } __PACKED USBD_AUDIOOutputTerminalDescTypeDef;
+
+typedef struct
+{
+  uint8_t tSamFreq2;
+  uint8_t tSamFreq1;
+  uint8_t tSamFreq0;
+} __PACKED FreqDescTypeDef;
 
 /* Type I Format Type Descriptor */
 typedef struct
@@ -285,8 +276,11 @@ typedef struct
   uint8_t bDescriptorType;
   uint8_t bDescriptorSubtype;
   uint8_t bFormatType;
-  uint8_t bSubslotSize;
+  uint8_t bNrChannels;
+  uint8_t bSubFrameSize;
   uint8_t bBitResolution;
+  uint8_t bSamFreqType;
+  FreqDescTypeDef tSamFreq[1];
 } __PACKED USBD_AUDIOSFormatIfDescTypeDef;
 
 /* Class-Specific AS Interface Descriptor */
@@ -296,12 +290,8 @@ typedef struct
   uint8_t bDescriptorType;
   uint8_t bDescriptorSubtype;
   uint8_t bTerminalLink;
-  uint8_t bmControls;
-  uint8_t bFormatType;
-  uint32_t bmFormats;
-  uint8_t bNrChannels;
-  uint32_t bmChannelConfig;
-  uint8_t iChannelNames;
+  uint8_t bDelay;
+  uint16_t wFormatTag;
 } __PACKED USBD_AUDIOSCSIfDescTypeDef;
 
 /* Class-Specific AS Isochronous Audio Data Endpoint Descriptor */
@@ -311,10 +301,22 @@ typedef struct
   uint8_t bDescriptorType;
   uint8_t bDescriptorSubtype;
   uint8_t bmAttributes;
-  uint8_t bmControls;
   uint8_t bLockDelayUnits;
   uint16_t wLockDelay;
 } __PACKED USBD_AUDIOSCSEpDescTypeDef;
+
+/* Standard AS Isochronous Audio Data Endpoint Descriptor*/
+typedef struct
+{
+  uint8_t bLength;
+  uint8_t bDescriptorType;
+  uint8_t bEndpointAddress;
+  uint8_t bmAttributes;
+  uint16_t wMaxPacketSize;
+  uint8_t bInterval;
+  uint8_t bRefresh;
+  uint8_t bSynchAddress;
+} __PACKED USBD_AUDIOEpDataDescTypeDef;
 
 #endif /* USBD_AUDIO_CLASS_ACTIVATED */
 
@@ -380,13 +382,12 @@ uint16_t USBD_Get_Configuration_Number(uint8_t class_type, uint8_t interface_typ
 #define USBD_AUDIO_FREQ_16_K                          16000U
 #define USBD_AUDIO_FREQ_8_K                           8000U
 
-#define USBD_AUDIO_FU_CONTROL_MUTE                    0x0003U
-#define USBD_AUDIO_FU_CONTROL_VOLUME                  0x000CU
+#define USBD_AUDIO_FU_CONTROL_MUTE                    0x01U
+#define USBD_AUDIO_FU_CONTROL_VOLUME                  0x02U
 
 #define USBD_AUDIO_RECORD_TERMINAL_INPUT_ID           0x11U
 #define USBD_AUDIO_RECORD_TERMINAL_OUTPUT_ID          0x13U
 #define USBD_AUDIO_RECORD_FEATURE_UNIT_ID             0x15U
-#define USBD_AUDIO_RECORD_CLOCK_SOURCE_ID             0x19U
 
 #define USBD_AUDIO_RECORD_CHANNEL_COUNT               2U
 #define USBD_AUDIO_RECORD_RES_BIT                     16U
@@ -400,14 +401,11 @@ uint16_t USBD_Get_Configuration_Number(uint8_t class_type, uint8_t interface_typ
 
 #define USBD_AUDIO_RECORD_EPIN_ADDR                   0x81U
 #define USBD_AUDIO_RECORD_EPIN_FS_MPS                 256U
-#define USBD_AUDIO_RECORD_EPIN_HS_MPS                 512U
 #define USBD_AUDIO_RECORD_EPIN_FS_BINTERVAL           1U
-#define USBD_AUDIO_RECORD_EPIN_HS_BINTERVAL           1U
 
 #define USBD_AUDIO_CONTROL_INTERFACE_SIZE             sizeof(USBD_AUDIOCCSIfDescTypeDef)+            \
                                                       sizeof(USBD_AUDIOInputTerminalDescTypeDef)+    \
                                                       sizeof(USBD_AUDIOFeatureUnitRecordDescTypeDef)+\
-                                                      sizeof(USBD_AUDIOClockSourceDescTypeDef)+      \
                                                       sizeof(USBD_AUDIOOutputTerminalDescTypeDef)    \
 
 #ifndef USBD_CONFIG_STR_DESC_IDX

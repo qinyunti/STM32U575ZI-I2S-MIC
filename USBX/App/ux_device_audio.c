@@ -44,36 +44,23 @@
 
 /* Private variables ---------------------------------------------------------*/
 /* USER CODE BEGIN PV */
-static UX_DEVICE_CLASS_AUDIO20_CONTROL g_audio_ctrl[1];
-static UX_DEVICE_CLASS_AUDIO20_CONTROL_GROUP g_audio_group;
+static UX_DEVICE_CLASS_AUDIO10_CONTROL g_audio_ctrl[1];
+static UX_DEVICE_CLASS_AUDIO10_CONTROL_GROUP g_audio_group;
 
-static UCHAR g_freq_range[] = {
-    0x01,0x00,                    /* n=1 */
-    0x80,0x3E,0x00,0x00,          /* MIN 48000 */
-    0x80,0x3E,0x00,0x00,          /* MAX 48000 */
-    0x01,0x00,0x00,0x00,          /* RES 1 */
+static const UCHAR g_audio10_format_type_i[] =
+{
+    /* bLength..bBitResolution */
+    0x0B, 0x24, 0x02,       /* len, CS_INTERFACE, FORMAT_TYPE */
+    0x01,                   /* bFormatType = FORMAT_TYPE_I */
+    0x02,                   /* bNrChannels = 2 */
+    0x02,                   /* bSubframeSize = 2 */
+    0x10,                   /* bBitResolution = 16 */
+    0x01,                   /* bSamFreqType = 1 (离散 1 个) */
+    0x80, 0x3E, 0x00        /* tSamFreq[0] = 16000 Hz (0x003E80) */
 };
 
-static uint8_t  g_mute = 0;
-static int16_t  g_vol  = 0x0000;          /* 当前 0dB */
-static uint32_t g_freq = 16000;
-/* UAC2 Volume Range: MIN, MAX, RES (dB*256) */
-static const uint8_t g_vol_range[] = {
-0x01,0x00,                 // wNumSubRanges = 1
-0x00,0xE0,                 // wMIN = 0xE000 = -8192/256 = -32.000 dB
-0x00,0x00,                 // wMAX = 0x0000 = 0 dB
-0x01,0x00,                 // wRES = 0x0001 = 1/256 dB
-};
-
-static const uint8_t g_frq_range[] = {
-0x01,0x00,                     // n = 1
-0x80,0x3E,0x00,0x00,0x80,0x3E,0x00,0x00, 0x00,0x00,0x00,0x00, // 16000 Hz
-
-};
-
-/* 若还要子range，再追加 6 字节 MIN_SUB/MAX_SUB/RES_SUB，并把 length 改 12 */
-#define UAC2_GET_RANGE    0x02  
-#define UAC2_GET_CUR      0x01
+/* ★ sam_freq_types 指向 bSamFreqType 那一项（数组第 7 个偏移） */
+#define AUDIO10_SAM_FREQ_TYPES_PTR  (g_audio10_format_type_i + 7)
 
 /* USER CODE END PV */
 
@@ -96,7 +83,7 @@ VOID USBD_AUDIO_Activate(VOID *audio_instance)
 {
   /* USER CODE BEGIN USBD_AUDIO_Activate */
   UX_PARAMETER_NOT_USED(audio_instance);
-	///printf("audio activate\r\n"); // 这里不要做阻塞操作,比如打印否则影响枚举,因为这里是中断中回调的。
+	printf("audio activate\r\n"); // 这里不要做阻塞操作,比如打印否则影响枚举,因为这里是中断中回调的。
   /* USER CODE END USBD_AUDIO_Activate */
 
   return;
@@ -112,7 +99,7 @@ VOID USBD_AUDIO_Deactivate(VOID *audio_instance)
 {
   /* USER CODE BEGIN USBD_AUDIO_Deactivate */
   UX_PARAMETER_NOT_USED(audio_instance);
-	//printf("audio deactivate\r\n");
+	printf("audio deactivate\r\n");
   /* USER CODE END USBD_AUDIO_Deactivate */
 
   return;
@@ -128,151 +115,47 @@ VOID USBD_AUDIO_Deactivate(VOID *audio_instance)
 UINT USBD_AUDIO_ControlProcess(UX_DEVICE_CLASS_AUDIO *audio_instance,
                                UX_SLAVE_TRANSFER *transfer)
 {
-    UINT status  = UX_SUCCESS;
+  UINT status  = UX_SUCCESS;
 
-    /* USER CODE BEGIN USBD_AUDIO_ControlProcess */
+  /* USER CODE BEGIN USBD_AUDIO_ControlProcess */
     UX_PARAMETER_NOT_USED(audio_instance);
     UX_PARAMETER_NOT_USED(transfer);
     //printf("ControlProcess\r\n");
-#if 0
-    UCHAR *s  = transfer->ux_slave_transfer_request_setup;
-    UCHAR  bReq = s[1];
-    UCHAR  cs   = s[3];        /* wValue 高: 1=Mute 2=Volume */
-    UCHAR  ent  = s[5];        /* wIndex 高: 实体ID */
-		USHORT wLen  = (s[7]<<8)|s[6];
-    if (ent == 0x15) {                         /* Feature Unit */
-        if (cs == 0x02) {                      /* VOLUME */
-            switch (bReq) {
-            case UAC2_GET_CUR:                 /* 0x81 */
-                //transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_vol);
-                //transfer->ux_slave_transfer_request_actual_length = 2;
-                //transfer->ux_slave_transfer_request_phase = UX_TRANSFER_PHASE_DATA_IN;
-                //status = ux_device_stack_transfer_request(transfer, sizeof(g_vol), wLen);
-						
-								transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_vol);
-								transfer->ux_slave_transfer_request_requested_length =
-									(wLen < sizeof(g_vol)) ? wLen : sizeof(g_vol);
-								transfer->ux_slave_transfer_request_actual_length =
-									transfer->ux_slave_transfer_request_requested_length;
-            break;
-            case UAC2_GET_RANGE:               /* 0x02 ★ */
-                //transfer->ux_slave_transfer_request_data_pointer = (void*)g_vol_range;
-                //transfer->ux_slave_transfer_request_transfer_length  = sizeof(g_vol_range);
-                //transfer->ux_slave_transfer_request_phase = UX_TRANSFER_PHASE_DATA_IN;
-                //status = ux_device_stack_transfer_request(transfer, sizeof(g_vol_range), wLen);
-						
-								transfer->ux_slave_transfer_request_data_pointer = (void*)(g_vol_range);
-								transfer->ux_slave_transfer_request_requested_length =
-									(wLen < sizeof(g_vol_range)) ? wLen : sizeof(g_vol_range);
-								transfer->ux_slave_transfer_request_actual_length =
-									transfer->ux_slave_transfer_request_requested_length;
-            break;
-                //case UAC2_SET_CUR:                 /* 0x01 */
-                /* 取 data pointer 2 字节存 g_vol，可选同步 codec */
-                //break;
-            default:
-                status = UX_ERROR;             /* 其它(GET_MIN/MAX 等) -> STALL */
-            break;
-            }
-        } else if (cs == 0x01) {               /* MUTE */
-            switch (bReq) {
-            case UAC2_GET_CUR:                 /* 0x81 */
-                //transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_mute);
-                //transfer->ux_slave_transfer_request_actual_length = 1;
-                //transfer->ux_slave_transfer_request_phase = UX_TRANSFER_PHASE_DATA_IN;
-                //status = ux_device_stack_transfer_request(transfer, sizeof(g_mute), wLen);
-								transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_mute);
-								transfer->ux_slave_transfer_request_requested_length =
-									(wLen < sizeof(g_mute)) ? wLen : sizeof(g_mute);
-								transfer->ux_slave_transfer_request_actual_length =
-									transfer->ux_slave_transfer_request_requested_length;
-            break;
-            //case UAC2_SET_CUR:                 /* 0x01 */
-            //g_mute = transfer->ux_slave_transfer_request_current_data_pointer[0];
-            //break;
-            default:
-                status = UX_ERROR;             /* Mute 无 Range */
-             break;
-            }
-        } else {
-            status = UX_ERROR;
-        }
-    } else if (ent == 0x19) {                  /* Clock Source: 频率只读 */
-        if (cs == 0x02) {                    
-            switch (bReq) {
-            default:
-                status = UX_ERROR;          
-            break;
-            }
-        } else if (cs == 0x01) {               
-            switch (bReq) {
-            case UAC2_GET_CUR:     
-                //transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_freq);
-                //transfer->ux_slave_transfer_request_actual_length = 4;			
-                //transfer->ux_slave_transfer_request_phase = UX_TRANSFER_PHASE_DATA_IN;
-                //status = ux_device_stack_transfer_request(transfer, sizeof(g_freq), wLen);	
-
-								transfer->ux_slave_transfer_request_data_pointer = (void*)(&g_freq);
-								transfer->ux_slave_transfer_request_requested_length =
-									(wLen < sizeof(g_freq)) ? wLen : sizeof(g_freq);
-								transfer->ux_slave_transfer_request_actual_length =
-									transfer->ux_slave_transfer_request_requested_length;						
-            break;
-            case UAC2_GET_RANGE: 
-                //transfer->ux_slave_transfer_request_data_pointer = (void*)g_frq_range;
-                //transfer->ux_slave_transfer_request_transfer_length  = sizeof(g_frq_range);
-                //transfer->ux_slave_transfer_request_phase = UX_TRANSFER_PHASE_DATA_IN;
-                //status = ux_device_stack_transfer_request(transfer, sizeof(g_frq_range), wLen);
-						
-								transfer->ux_slave_transfer_request_data_pointer = (void*)(g_frq_range);
-								transfer->ux_slave_transfer_request_requested_length =
-									(wLen < sizeof(g_frq_range)) ? wLen : sizeof(g_frq_range);
-								transfer->ux_slave_transfer_request_actual_length =
-									transfer->ux_slave_transfer_request_requested_length;
-            break;
-            default:
-                status = UX_ERROR;             /* Mute 无 Range */
-            break;
-            }
-        } else {
-            status = UX_ERROR;
-        }
-    } else {
-        status = UX_ERROR;
-    }
-		if(status == UX_ERROR) {
-			printf("unknow req\r\n");
-		} else {
-			///printf("bReq=%d,cs=%d,ent=%d,wLen=%d\r\n",bReq,cs,ent,wLen);
-		}
-#else
-		if(ux_device_class_audio20_control_process(audio_instance, transfer, &g_audio_group) != UX_SUCCESS)
+		if(ux_device_class_audio10_control_process(audio_instance, transfer, &g_audio_group) != UX_SUCCESS)
     {
+				printf("USBD_AUDIO_ControlProcess err\r\n");
         return UX_ERROR;
-    }
+    } else {
+			UCHAR *s  = transfer->ux_slave_transfer_request_setup;
+			UCHAR  bReq = s[1];
+			UCHAR  cs   = s[3];        /* wValue 高: 1=Mute 2=Volume */
+			UCHAR  ent  = s[5];        /* wIndex 高: 实体ID */
+			USHORT wLen  = (s[7]<<8)|s[6];
+			printf("bReq=%02x,cs=%d,ent=%d,wLen=%d\r\n",bReq,cs,ent,wLen);
+		}
      
-    switch (g_audio_ctrl[0].ux_device_class_audio20_control_changed)
+    switch (g_audio_ctrl[0].ux_device_class_audio10_control_changed)
     {
-        case UX_DEVICE_CLASS_AUDIO20_CONTROL_MUTE_CHANGED:
+        case UX_DEVICE_CLASS_AUDIO10_CONTROL_MUTE_CHANGED:
         {
-
+						printf("MUTE_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_mute[0]);
             break;
         }
-        case UX_DEVICE_CLASS_AUDIO20_CONTROL_VOLUME_CHANGED:
+        case UX_DEVICE_CLASS_AUDIO10_CONTROL_VOLUME_CHANGED:
         {
-
+						printf("VOLUME_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_volume[0]);
             break;
         }
-        case UX_DEVICE_CLASS_AUDIO20_CONTROL_FREQUENCY_CHANGED:
+        case UX_DEVICE_CLASS_AUDIO10_CONTROL_FREQUENCY_CHANGED:
+						printf("FREQUENCY_CHANGED %ld\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_sam_freq);
         default:
         {
             break;
         }
     }
-#endif
-    /* USER CODE END USBD_AUDIO_ControlProcess */
+  /* USER CODE END USBD_AUDIO_ControlProcess */
 
-    return status;
+  return status;
 }
 
 /**
@@ -284,21 +167,21 @@ UINT USBD_AUDIO_ControlProcess(UX_DEVICE_CLASS_AUDIO *audio_instance,
 VOID USBD_AUDIO_SetControlValues(VOID)
 {
   /* USER CODE BEGIN USBD_AUDIO_SetControlValues */
-	//printf("SetControlValues\r\n");
-	
-    g_audio_ctrl[0].ux_device_class_audio20_control_cs_id = 0x19;   /* Clock Source ID */
-    g_audio_ctrl[0].ux_device_class_audio20_control_sampling_frequency = 16000; /* 0=用下面自定义range */
-    g_audio_ctrl[0].ux_device_class_audio20_control_sampling_frequency_cur = 16000;
-    g_audio_ctrl[0].ux_device_class_audio20_control_sampling_frequency_range = g_freq_range;
-    g_audio_ctrl[0].ux_device_class_audio20_control_fu_id = 0x15;   /* Feature Unit ID = 描述符 bUnitID */
-    g_audio_ctrl[0].ux_device_class_audio20_control_mute[0] = 0;
-    g_audio_ctrl[0].ux_device_class_audio20_control_volume_min[0] = 0xE000;  /* -32dB */
-    g_audio_ctrl[0].ux_device_class_audio20_control_volume_max[0] = 0x0000;  /* 0dB */
-    g_audio_ctrl[0].ux_device_class_audio20_control_volume_res[0] = 0x0001;  /* 1/256dB */
-    g_audio_ctrl[0].ux_device_class_audio20_control_volume[0]    = 0x0000;  /* 初值 0dB */
+	  printf("SetControlValues\r\n");
+    g_audio_ctrl[0].ux_device_class_audio10_control_ep_addr=0x81;        /* Endpoint address for sampling frequencies control.  */
+		g_audio_ctrl[0].ux_device_class_audio10_control_sam_freq_types =
+        (UCHAR *)AUDIO10_SAM_FREQ_TYPES_PTR,     /* Format Type I Descriptor - bSamFreqType and followings.  */
+    g_audio_ctrl[0].ux_device_class_audio10_control_sam_freq=16000;       /* Current sampling frequency.  */
 
-    g_audio_group.ux_device_class_audio20_control_group_controls_nb = 1;
-    g_audio_group.ux_device_class_audio20_control_group_controls = g_audio_ctrl;
+    g_audio_ctrl[0].ux_device_class_audio10_control_fu_id=0x15;
+    g_audio_ctrl[0].ux_device_class_audio10_control_mute[0]=0;
+    g_audio_ctrl[0].ux_device_class_audio10_control_volume_min[0]=0xE000;
+    g_audio_ctrl[0].ux_device_class_audio10_control_volume_max[0]=0x0000;
+    g_audio_ctrl[0].ux_device_class_audio10_control_volume_res[0]=0x0001;
+    g_audio_ctrl[0].ux_device_class_audio10_control_volume[0]=0x0000;
+
+    g_audio_group.ux_device_class_audio10_control_group_controls_nb = 1;
+    g_audio_group.ux_device_class_audio10_control_group_controls = g_audio_ctrl;
 	
   /* USER CODE END USBD_AUDIO_SetControlValues */
 

@@ -45,7 +45,7 @@ extern "C" {
 
 #define TX_APP_MEM_POOL_SIZE                     10240
 
-#define UX_APP_MEM_POOL_SIZE                     1024*64
+#define UX_APP_MEM_POOL_SIZE                     65536
 
 /* USER CODE BEGIN EC */
 

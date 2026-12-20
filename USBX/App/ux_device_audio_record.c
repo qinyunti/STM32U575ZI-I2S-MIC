@@ -84,9 +84,11 @@ VOID USBD_AUDIO_RecordingStreamChange(UX_DEVICE_CLASS_AUDIO_STREAM *audio_record
         /* 关键: 先塞一包静音, 否则主机可能一直等不到数据 */
         UCHAR *buf; ULONG len;
         if (ux_device_class_audio_write_frame_get(audio_record_stream, &buf, &len) == UX_SUCCESS) {
-            memset(buf, 0, len);                        // 静音 0x00
+            memset(buf, 0x55, len);                        // 静音 0x00
             ux_device_class_audio_write_frame_commit(audio_record_stream, len);
-        }
+        } else {
+					printf("get frame err\r\n");
+				}
         /* 启动你的采集(DMA/DFSDM), 采集任务往 ringbuf 写 PCM */
     }
   /* USER CODE END USBD_AUDIO_RecordingStreamChange */
@@ -107,13 +109,15 @@ VOID USBD_AUDIO_RecordingStreamFrameDone(UX_DEVICE_CLASS_AUDIO_STREAM *audio_rec
 {
   /* USER CODE BEGIN USBD_AUDIO_RecordingStreamFrameDone */
   UX_PARAMETER_NOT_USED(audio_record_stream);
-	///printf("RecordingStreamFrameDone ken:%ld\r\n",length);
+	  printf("RecordingStreamFrameDone len:%ld\r\n",length);
     UCHAR *buf; ULONG flen;
     if (ux_device_class_audio_write_frame_get(audio_record_stream, &buf, &flen) == UX_SUCCESS) {
         //uint32_t n = ringbuf_pop(g_mic_rb, buf, flen);  // 你的PCM
         //if (n == 0) { memset(buf, 0, flen); n = flen; } // 没数据就补静音
         ux_device_class_audio_write_frame_commit(audio_record_stream, 192);
-    }
+    } else {
+			printf("get frame err\r\n");
+		}
   UX_PARAMETER_NOT_USED(length);
   /* USER CODE END USBD_AUDIO_RecordingStreamFrameDone */
 
@@ -148,7 +152,7 @@ ULONG USBD_AUDIO_RecordingStreamGetMaxFrameBufferSize(VOID)
   ULONG max_frame_buffer_size = 0U;
 
   /* USER CODE BEGIN USBD_AUDIO_RecordingStreamGetMaxFrameBufferSize */
-	max_frame_buffer_size = 192;
+	max_frame_buffer_size = 256; /* mus >= mps */
   /* USER CODE END USBD_AUDIO_RecordingStreamGetMaxFrameBufferSize */
 
   return max_frame_buffer_size;

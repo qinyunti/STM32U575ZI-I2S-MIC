@@ -70,6 +70,7 @@ void fault_save(uint32_t *sp) {
 
 /* External variables --------------------------------------------------------*/
 extern DMA_HandleTypeDef handle_GPDMA1_Channel15;
+extern PCD_HandleTypeDef hpcd_USB_OTG_FS;
 extern TIM_HandleTypeDef htim17;
 
 /* USER CODE BEGIN EV */
@@ -215,6 +216,20 @@ void TIM17_IRQHandler(void)
 }
 
 /**
+  * @brief This function handles USB OTG FS global interrupt.
+  */
+void OTG_FS_IRQHandler(void)
+{
+  /* USER CODE BEGIN OTG_FS_IRQn 0 */
+
+  /* USER CODE END OTG_FS_IRQn 0 */
+  HAL_PCD_IRQHandler(&hpcd_USB_OTG_FS);
+  /* USER CODE BEGIN OTG_FS_IRQn 1 */
+
+  /* USER CODE END OTG_FS_IRQn 1 */
+}
+
+/**
   * @brief This function handles GPDMA1 Channel 15 global interrupt.
   */
 void GPDMA1_Channel15_IRQHandler(void)
@@ -229,8 +244,5 @@ void GPDMA1_Channel15_IRQHandler(void)
 }
 
 /* USER CODE BEGIN 1 */
-void OTG_FS_IRQHandler(void)
-{
-  HAL_PCD_IRQHandler(&hpcd_USB_OTG_FS);
-}
+
 /* USER CODE END 1 */

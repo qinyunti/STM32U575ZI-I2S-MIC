@@ -147,9 +147,9 @@
         <Bp>
           <Number>0</Number>
           <Type>0</Type>
-          <LineNumber>82</LineNumber>
+          <LineNumber>117</LineNumber>
           <EnabledFlag>1</EnabledFlag>
-          <Address>134260784</Address>
+          <Address>134244564</Address>
           <ByteObject>0</ByteObject>
           <HtxType>0</HtxType>
           <ManyObjects>0</ManyObjects>
@@ -158,23 +158,7 @@
           <BreakIfRCount>1</BreakIfRCount>
           <Filename>../USBX/App/ux_device_audio_record.c</Filename>
           <ExecCommand></ExecCommand>
-          <Expression>\\uac_mic\../USBX/App/ux_device_audio_record.c\82</Expression>
-        </Bp>
-        <Bp>
-          <Number>1</Number>
-          <Type>0</Type>
-          <LineNumber>208</LineNumber>
-          <EnabledFlag>1</EnabledFlag>
-          <Address>134286828</Address>
-          <ByteObject>0</ByteObject>
-          <HtxType>0</HtxType>
-          <ManyObjects>0</ManyObjects>
-          <SizeOfObject>0</SizeOfObject>
-          <BreakByAccess>0</BreakByAccess>
-          <BreakIfRCount>1</BreakIfRCount>
-          <Filename>../Middlewares/ST/usbx/common/usbx_device_classes/src/ux_device_class_audio20_control_process.c</Filename>
-          <ExecCommand></ExecCommand>
-          <Expression>\\uac_mic\../Middlewares/ST/usbx/common/usbx_device_classes/src/ux_device_class_audio20_control_process.c\208</Expression>
+          <Expression>\\uac_mic\../USBX/App/ux_device_audio_record.c\117</Expression>
         </Bp>
       </Breakpoint>
       <WatchWindow1>
@@ -192,6 +176,11 @@
           <count>2</count>
           <WinNumber>1</WinNumber>
           <ItemText>transfer_request</ItemText>
+        </Ww>
+        <Ww>
+          <count>3</count>
+          <WinNumber>1</WinNumber>
+          <ItemText>_ux_system_slave</ItemText>
         </Ww>
       </WatchWindow1>
       <MemoryWindow1>
@@ -256,7 +245,7 @@
 
   <Group>
     <GroupName>Application/MDK-ARM</GroupName>
-    <tvExp>0</tvExp>
+    <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>
@@ -288,7 +277,7 @@
 
   <Group>
     <GroupName>Application/User/Core</GroupName>
-    <tvExp>0</tvExp>
+    <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>
@@ -800,7 +789,7 @@
 
   <Group>
     <GroupName>user</GroupName>
-    <tvExp>0</tvExp>
+    <tvExp>1</tvExp>
     <tvExpOptDlg>0</tvExpOptDlg>
     <cbSel>0</cbSel>
     <RteFlg>0</RteFlg>

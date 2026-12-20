@@ -45,10 +45,10 @@
 USBD_DevClassHandleTypeDef  USBD_Device_FS, USBD_Device_HS;
 
 uint8_t UserClassInstance[USBD_MAX_CLASS_INTERFACES] = {
-  CLASS_TYPE_AUDIO_20,
+  CLASS_TYPE_AUDIO_10,
 };
 
-ULONG USBD_AUDIO20_RECORDING_FREQENCIES[USBD_AUDIO_RECORD_FREQ_COUNT] = {
+ULONG USBD_AUDIO10_RECORDING_FREQENCIES[USBD_AUDIO_RECORD_FREQ_COUNT] = {
   USBD_AUDIO_FREQ_16_K,
 };
 /* The generic device descriptor buffer that will be filled by builder
@@ -124,7 +124,7 @@ static void USBD_FrameWork_AssignEp(USBD_DevClassHandleTypeDef *pdev, uint8_t Ad
                                     uint8_t Type, uint32_t Sze);
 
 #if USBD_AUDIO_CLASS_ACTIVATED == 1U
-static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
+static void USBD_FrameWork_AUDIO10_Desc(USBD_DevClassHandleTypeDef *pdev,
                                         uint32_t pConf, uint32_t *Sze);
 #endif /* USBD_AUDIO_CLASS_ACTIVATED == 1U */
 
@@ -528,8 +528,7 @@ uint8_t  USBD_FrameWork_AddToConfDesc(USBD_DevClassHandleTypeDef *pdev, uint8_t 
   {
 
 #if USBD_AUDIO_CLASS_ACTIVATED == 1
-
-    case CLASS_TYPE_AUDIO_20:
+    case CLASS_TYPE_AUDIO_10:
 
       /* Find the first available interface slot and Assign number of interfaces */
       interface = USBD_FrameWork_FindFreeIFNbr(pdev);
@@ -537,30 +536,15 @@ uint8_t  USBD_FrameWork_AddToConfDesc(USBD_DevClassHandleTypeDef *pdev, uint8_t 
       pdev->tclasslist[pdev->classId].Ifs[0] = interface;
       pdev->tclasslist[pdev->classId].Ifs[1] = (uint8_t)(interface + 1U);
 
-      /* Assign endpoint numbers */
-
       pdev->tclasslist[pdev->classId].NumEps += 1U; /* EP_IN */
 
-      /* Check the current speed to assign endpoint OUT */
-      if (pdev->Speed == USBD_HIGH_SPEED)
-      {
-
-        /* Assign IN Endpoint */
-        USBD_FrameWork_AssignEp(pdev, USBD_AUDIO_RECORD_EPIN_ADDR,
-                                USBD_EP_TYPE_ISOC|USBD_EP_ATTR_ISOC_ASYNC,
-                                USBD_AUDIO_RECORD_EPIN_HS_MPS);
-      }
-      else
-      {
-
-        /* Assign IN Endpoint */
-        USBD_FrameWork_AssignEp(pdev, USBD_AUDIO_RECORD_EPIN_ADDR,
-                                USBD_EP_TYPE_ISOC|USBD_EP_ATTR_ISOC_SYNC,
-                                USBD_AUDIO_RECORD_EPIN_FS_MPS);
-      }
+      /* Assign IN Endpoint */
+      USBD_FrameWork_AssignEp(pdev, USBD_AUDIO_RECORD_EPIN_ADDR,
+                              USBD_EP_TYPE_ISOC,
+                              USBD_AUDIO_RECORD_EPIN_FS_MPS);
 
       /* Configure and Append the Descriptor */
-      USBD_FrameWork_AUDIO20_Desc(pdev, (uint32_t)pCmpstConfDesc, &pdev->CurrConfDescSz);
+      USBD_FrameWork_AUDIO10_Desc(pdev, (uint32_t)pCmpstConfDesc, &pdev->CurrConfDescSz);
 
       break;
 
@@ -660,48 +644,46 @@ static void  USBD_FrameWork_AssignEp(USBD_DevClassHandleTypeDef *pdev,
 #if USBD_AUDIO_CLASS_ACTIVATED == 1
 
 /**
-  * @brief  USBD_FrameWork_AUDIO20_Desc
-  *         Configure and Append the AUDIO 2.0 Descriptor
+  * @brief  USBD_FrameWork_AUDIO10_Desc
+  *         Configure and Append the AUDIO 1.0 Descriptor
   * @param  pdev: device instance
   * @param  pConf: Configuration descriptor pointer
   * @param  Sze: pointer to the current configuration descriptor size
   * @retval None
   */
-static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
+static void USBD_FrameWork_AUDIO10_Desc(USBD_DevClassHandleTypeDef *pdev,
                                         uint32_t pConf, uint32_t *Sze)
 {
-
-  static USBD_IfDescTypedef       *pIfDesc;
-  static USBD_EpDescTypedef       *pEpDesc;
+  static USBD_IfDescTypedef           *pIfDesc;
+  static USBD_AUDIOCCSIfDescTypeDef   *pACCSIfDesc;
   uint8_t interface_index = 0U;
   uint8_t endpoint_index = 0U;
+  uint8_t record_freq_index = 0U;
 
 #if USBD_COMPOSITE_USE_IAD == 1
-  static USBD_IadDescTypedef                    *pIadDesc;
+  static USBD_IadDescTypedef                   *pIadDesc;
 #endif /* USBD_COMPOSITE_USE_IAD == 1 */
 
-  static USBD_AUDIOCCSIfDescTypeDef             *pACCSIfDesc;
-
 #if USBD_AUDIO_RECORDING_ACTIVATED == 1U
-  static USBD_AUDIOClockSourceDescTypeDef       *pMicrophoneCSDesc;
-  static USBD_AUDIOInputTerminalDescTypeDef     *pMicrophoneITDesc;
-  static USBD_AUDIOFeatureUnitRecordDescTypeDef *pMicrophoneFUDesc;
-  static USBD_AUDIOOutputTerminalDescTypeDef    *pMicrophoneOTDesc;
-  static USBD_AUDIOSCSIfDescTypeDef             *pMicrophoneASCSIfDesc;
-  static USBD_AUDIOSFormatIfDescTypeDef         *pMicrophoneASFormatDesc;
-  static USBD_AUDIOSCSEpDescTypeDef             *pMicrophoneASCSEpDesc;
+  static USBD_AUDIOInputTerminalDescTypeDef    *pMicrophoneITDesc;
+  static USBD_AUDIOFeatureUnitRecordDescTypeDef*pMicrophoneFUDesc;
+  static USBD_AUDIOOutputTerminalDescTypeDef   *pMicrophoneOTDesc;
+  static USBD_AUDIOSCSIfDescTypeDef            *pMicrophoneASCSIfDesc;
+  static USBD_AUDIOSFormatIfDescTypeDef        *pMicrophoneASFormatDesc;
+  static USBD_AUDIOEpDataDescTypeDef           *pMicrophoneASDataEpDesc;
+  static USBD_AUDIOSCSEpDescTypeDef            *pMicrophoneASCSEpDesc;
 #endif /* USBD_AUDIO_RECORDING_ACTIVATED == 1 */
 
 #if USBD_COMPOSITE_USE_IAD == 1
   pIadDesc = ((USBD_IadDescTypedef *)(pConf + *Sze));
   pIadDesc->bLength = (uint8_t)sizeof(USBD_IadDescTypedef);
-  pIadDesc->bDescriptorType = USB_DESC_TYPE_IAD;
+  pIadDesc->bDescriptorType = UX_INTERFACE_ASSOCIATION_DESCRIPTOR_ITEM;
   pIadDesc->bFirstInterface = pdev->tclasslist[pdev->classId].Ifs[0];
   pIadDesc->bInterfaceCount = 0x02U;
   pIadDesc->bFunctionClass = UX_DEVICE_CLASS_AUDIO_FUNCTION_CLASS;
   pIadDesc->bFunctionSubClass = UX_DEVICE_CLASS_AUDIO_FUNCTION_SUBCLASS_UNDEFINED;
-  pIadDesc->bFunctionProtocol = UX_DEVICE_CLASS_AUDIO_FUNCTION_PROTOCOL_VERSION_02_00;
-  pIadDesc->iFunction = 0U; /* String Index */
+  pIadDesc->bFunctionProtocol = UX_DEVICE_CLASS_AUDIO_PROTOCOL_UNDEFINED;
+  pIadDesc->iFunction = 0U;
   *Sze += (uint32_t)sizeof(USBD_IadDescTypedef);
 #endif /* USBD_COMPOSITE_USE_IAD == 1 */
 
@@ -711,7 +693,7 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
                           0x00U,
                           UX_DEVICE_CLASS_AUDIO_CLASS,
                           UX_DEVICE_CLASS_AUDIO_SUBCLASS_CONTROL,
-                          UX_DEVICE_CLASS_AUTIO_PROTOCOL_VERSION_02_00,
+                          UX_DEVICE_CLASS_AUDIO_PROTOCOL_UNDEFINED,
                           0x00U);
 
   /* Increment interface index */
@@ -722,32 +704,15 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pACCSIfDesc->bLength = (uint8_t)sizeof(USBD_AUDIOCCSIfDescTypeDef);
   pACCSIfDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_INTERFACE;
   pACCSIfDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO_AC_HEADER;
-  pACCSIfDesc->bcdADC = 0x0200U;
-  pACCSIfDesc->bCategory = UX_DEVICE_CLASS_AUDIO20_CATEGORY_MICROPHONE;
+  pACCSIfDesc->bcdADC = 0x0100U;
   pACCSIfDesc->wTotalLength = USBD_AUDIO_CONTROL_INTERFACE_SIZE;
-  pACCSIfDesc->bmControls = 0x00;
+  pACCSIfDesc->bInCollection = 0x01U;
+  pACCSIfDesc->baInterfaceNr = interface_index;
   *Sze += (uint32_t)sizeof(USBD_AUDIOCCSIfDescTypeDef);
 
 #if USBD_AUDIO_RECORDING_ACTIVATED == 1U
 
-  /* Append USB Microphone Clock Source Descriptor to Configuration descriptor */
-  pMicrophoneCSDesc = ((USBD_AUDIOClockSourceDescTypeDef *)(pConf + *Sze));
-  pMicrophoneCSDesc->bLength = (uint8_t)sizeof(USBD_AUDIOClockSourceDescTypeDef);
-  pMicrophoneCSDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_INTERFACE;
-  pMicrophoneCSDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO20_AC_CLOCK_SOURCE;
-  pMicrophoneCSDesc->bClockID = USBD_AUDIO_RECORD_CLOCK_SOURCE_ID;
-#if USBD_AUDIO_RECORDING_MULTI_FREQUENCIES == 1U
-  pMicrophoneCSDesc->bmAttributes = 0x03U;
-  pMicrophoneCSDesc->bmControls = 0x07U;
-#else /* USBD_AUDIO_RECORDING_MULTI_FREQUENCIES == 1U */
-  pMicrophoneCSDesc->bmAttributes = 0x01U;
-  pMicrophoneCSDesc->bmControls = 0x01U;
-#endif /* USBD_AUDIO_RECORDING_MULTI_FREQUENCIES == 1U */
-  pMicrophoneCSDesc->bAssocTerminal = 0x00U;
-  pMicrophoneCSDesc->iClockSource = 0x00U;
-  *Sze += (uint32_t)sizeof(USBD_AUDIOClockSourceDescTypeDef);
-
-  /* Append USB Microphone Input Terminal Descriptor to Configuration descriptor */
+  /* Append USB Speaker Input Terminal Descriptor to Configuration descriptor */
   pMicrophoneITDesc = ((USBD_AUDIOInputTerminalDescTypeDef *)(pConf + *Sze));
   pMicrophoneITDesc->bLength = (uint8_t)sizeof(USBD_AUDIOInputTerminalDescTypeDef);
   pMicrophoneITDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_INTERFACE;
@@ -755,11 +720,9 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pMicrophoneITDesc->bTerminalID = USBD_AUDIO_RECORD_TERMINAL_INPUT_ID;
   pMicrophoneITDesc->wTerminalType = UX_DEVICE_CLASS_AUDIO_MICROPHONE;
   pMicrophoneITDesc->bAssocTerminal = 0x00U;
-  pMicrophoneITDesc->bCSourceID = USBD_AUDIO_RECORD_CLOCK_SOURCE_ID;
   pMicrophoneITDesc->bNrChannels = USBD_AUDIO_RECORD_CHANNEL_COUNT;
   pMicrophoneITDesc->bmChannelConfig = USBD_AUDIO_RECORD_CHANNEL_MAP;
   pMicrophoneITDesc->iChannelNames = 0x00U;
-  pMicrophoneITDesc->bmControls = 0x0000U;
   pMicrophoneITDesc->iTerminal = 0x00U;
   *Sze += (uint32_t)sizeof(USBD_AUDIOInputTerminalDescTypeDef);
 
@@ -770,9 +733,10 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pMicrophoneFUDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO_AC_FEATURE_UNIT;
   pMicrophoneFUDesc->bUnitID = USBD_AUDIO_RECORD_FEATURE_UNIT_ID;
   pMicrophoneFUDesc->bSourceID = USBD_AUDIO_RECORD_TERMINAL_INPUT_ID;
+  pMicrophoneFUDesc->bControlSize = 0x01U;
   pMicrophoneFUDesc->bmaControls[0] = USBD_AUDIO_FU_CONTROL_MUTE|USBD_AUDIO_FU_CONTROL_VOLUME;
-  pMicrophoneFUDesc->bmaControls[1] = 0x00000000U;
-  pMicrophoneFUDesc->bmaControls[2] = 0x00000000U;
+  pMicrophoneFUDesc->bmaControls[1] = 0x00U;
+  pMicrophoneFUDesc->bmaControls[2] = 0x00U;
   pMicrophoneFUDesc->iFeature = 0x00;
   *Sze += (uint32_t)sizeof(USBD_AUDIOFeatureUnitRecordDescTypeDef);
 
@@ -785,8 +749,6 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pMicrophoneOTDesc->wTerminalType = UX_DEVICE_CLASS_AUDIO_USB_STREAMING;
   pMicrophoneOTDesc->bAssocTerminal = 0x00U;
   pMicrophoneOTDesc->bSourceID = USBD_AUDIO_RECORD_FEATURE_UNIT_ID;
-  pMicrophoneOTDesc->bCSourceID = USBD_AUDIO_RECORD_CLOCK_SOURCE_ID;
-  pMicrophoneOTDesc->bmaControls = 0x0000U;
   pMicrophoneOTDesc->iTerminal = 0x00U;
   *Sze += (uint32_t)sizeof(USBD_AUDIOOutputTerminalDescTypeDef);
 
@@ -801,7 +763,7 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
                           0x00U,
                           UX_DEVICE_CLASS_AUDIO_CLASS,
                           UX_DEVICE_CLASS_AUDIO_SUBCLASS_AUDIOSTREAMING,
-                          UX_DEVICE_CLASS_AUTIO_PROTOCOL_VERSION_02_00,
+                          UX_DEVICE_CLASS_AUDIO_PROTOCOL_UNDEFINED,
                           0x00U);
 
   /* USB Microphone Standard AS Interface Descriptor - Audio Streaming Operational */
@@ -811,7 +773,7 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
                           0x01U,
                           UX_DEVICE_CLASS_AUDIO_CLASS,
                           UX_DEVICE_CLASS_AUDIO_SUBCLASS_AUDIOSTREAMING,
-                          UX_DEVICE_CLASS_AUTIO_PROTOCOL_VERSION_02_00,
+                          UX_DEVICE_CLASS_AUDIO_PROTOCOL_UNDEFINED,
                           0x00U);
 
   /* Increment interface index */
@@ -823,12 +785,8 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pMicrophoneASCSIfDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_INTERFACE;
   pMicrophoneASCSIfDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO_AS_GENERAL;
   pMicrophoneASCSIfDesc->bTerminalLink = USBD_AUDIO_RECORD_TERMINAL_OUTPUT_ID;
-  pMicrophoneASCSIfDesc->bmControls = 0x00U;
-  pMicrophoneASCSIfDesc->bFormatType = UX_DEVICE_CLASS_AUDIO_FORMAT_TYPE_I;
-  pMicrophoneASCSIfDesc->bmFormats = 0x00000001U;
-  pMicrophoneASCSIfDesc->bNrChannels = USBD_AUDIO_RECORD_CHANNEL_COUNT;
-  pMicrophoneASCSIfDesc->bmChannelConfig = USBD_AUDIO_RECORD_CHANNEL_MAP;
-  pMicrophoneASCSIfDesc->iChannelNames = 0x0000U;
+  pMicrophoneASCSIfDesc->bDelay = 0x01U;
+  pMicrophoneASCSIfDesc->wFormatTag = 0x0001U;
   *Sze += (uint32_t)sizeof(USBD_AUDIOSCSIfDescTypeDef);
 
   /* USB Microphone Audio Format Interface Descriptor */
@@ -837,29 +795,50 @@ static void USBD_FrameWork_AUDIO20_Desc(USBD_DevClassHandleTypeDef *pdev,
   pMicrophoneASFormatDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_INTERFACE;
   pMicrophoneASFormatDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO_AS_FORMAT_TYPE;
   pMicrophoneASFormatDesc->bFormatType = UX_DEVICE_CLASS_AUDIO_FORMAT_TYPE_I;
-  pMicrophoneASFormatDesc->bSubslotSize = USBD_AUDIO_RECORD_RES_BYTE;
+  pMicrophoneASFormatDesc->bNrChannels = USBD_AUDIO_RECORD_CHANNEL_COUNT;
+  pMicrophoneASFormatDesc->bSubFrameSize = USBD_AUDIO_RECORD_RES_BYTE;
   pMicrophoneASFormatDesc->bBitResolution = USBD_AUDIO_RECORD_RES_BIT;
+  pMicrophoneASFormatDesc->bSamFreqType = USBD_AUDIO_RECORD_FREQ_COUNT;
+
+  for(record_freq_index = 0U; record_freq_index < USBD_AUDIO_RECORD_FREQ_COUNT; record_freq_index++)
+  {
+    pMicrophoneASFormatDesc->tSamFreq[record_freq_index].tSamFreq2 =
+      (uint8_t)UX_DW0(USBD_AUDIO10_RECORDING_FREQENCIES[record_freq_index]);
+    pMicrophoneASFormatDesc->tSamFreq[record_freq_index].tSamFreq1 =
+      (uint8_t)UX_DW1(USBD_AUDIO10_RECORDING_FREQENCIES[record_freq_index]);
+    pMicrophoneASFormatDesc->tSamFreq[record_freq_index].tSamFreq0 =
+      (uint8_t)UX_DW2(USBD_AUDIO10_RECORDING_FREQENCIES[record_freq_index]);
+  }
+
   *Sze += (uint32_t)sizeof(USBD_AUDIOSFormatIfDescTypeDef);
 
-  /* Append Endpoint descriptor to Configuration descriptor */
-  __USBD_FRAMEWORK_SET_EP((pdev->tclasslist[pdev->classId].Eps[endpoint_index].add),
-                          (pdev->tclasslist[pdev->classId].Eps[endpoint_index].type),
-                          (uint16_t)(pdev->tclasslist[pdev->classId].Eps[endpoint_index].size),
-                          USBD_AUDIO_RECORD_EPIN_HS_BINTERVAL,
-                          USBD_AUDIO_RECORD_EPIN_FS_BINTERVAL);
+  /* Class-Specific AS Isochronous Audio Data Endpoint Descriptor */
+  pMicrophoneASDataEpDesc = ((USBD_AUDIOEpDataDescTypeDef *)(pConf + *Sze));
+  pMicrophoneASDataEpDesc->bLength = (uint8_t)sizeof(USBD_AUDIOEpDataDescTypeDef);
+  pMicrophoneASDataEpDesc->bDescriptorType = UX_ENDPOINT_DESCRIPTOR_ITEM;
+  pMicrophoneASDataEpDesc->bEndpointAddress = pdev->tclasslist[pdev->classId].Eps[endpoint_index].add;
+  pMicrophoneASDataEpDesc->bmAttributes = pdev->tclasslist[pdev->classId].Eps[endpoint_index].type;
+  pMicrophoneASDataEpDesc->wMaxPacketSize = (uint16_t)(pdev->tclasslist[pdev->classId].Eps[endpoint_index].size);
+  pMicrophoneASDataEpDesc->bInterval = USBD_AUDIO_RECORD_EPIN_FS_BINTERVAL;
+  pMicrophoneASDataEpDesc->bRefresh = 0x00U;
+  pMicrophoneASDataEpDesc->bSynchAddress = 0x00U;
+  *Sze += (uint32_t)sizeof(USBD_AUDIOEpDataDescTypeDef);
 
   /* Increment endpoint index */
   endpoint_index++;
 
-  /* Class-Specific AS Isochronous Audio Data Endpoint Descriptor */
+  /* USB Speaker Audio Class-Specific AS Isochronous Audio Data Endpoint Descriptor */
   pMicrophoneASCSEpDesc = ((USBD_AUDIOSCSEpDescTypeDef *)(pConf + *Sze));
   pMicrophoneASCSEpDesc->bLength = (uint8_t)sizeof(USBD_AUDIOSCSEpDescTypeDef);
   pMicrophoneASCSEpDesc->bDescriptorType = UX_DEVICE_CLASS_AUDIO_CS_ENDPOINT;
   pMicrophoneASCSEpDesc->bDescriptorSubtype = UX_DEVICE_CLASS_AUDIO_EP_GENERAL;
+#ifdef USBD_AUDIO_RECORD_MULTI_FREQUENCIES
+  pMicrophoneASCSEpDesc->bmAttributes = UX_DEVICE_CLASS_AUDIO10_EP_SAMPLING_FREQ_CONTROL;
+#else /* USBD_AUDIO_RECORD_MULTI_FREQUENCIES */
   pMicrophoneASCSEpDesc->bmAttributes = 0x00U;
-  pMicrophoneASCSEpDesc->bmControls = 0x00U;
+#endif /* USBD_AUDIO_RECORD_MULTI_FREQUENCIES */
   pMicrophoneASCSEpDesc->bLockDelayUnits = 0x00U;
-  pMicrophoneASCSEpDesc->wLockDelay = 0x0000U;
+  pMicrophoneASCSEpDesc->wLockDelay = 0x00U;
   *Sze += (uint32_t)sizeof(USBD_AUDIOSCSEpDescTypeDef);
 
 #endif /* USBD_AUDIO_RECORDING_ACTIVATED == 1 */
