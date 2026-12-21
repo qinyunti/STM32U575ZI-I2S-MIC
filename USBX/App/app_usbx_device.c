@@ -207,6 +207,11 @@ UINT MX_USBX_Device_Stack_Init(void)
   /* USER CODE END MX_USBX_Device_Stack_Init_PostTreatment */
 
   /* USER CODE BEGIN MX_USBX_Device_Stack_Init 1 */
+  /* 先 Rx，再逐个 Tx；单位都是 32-bit 字 */
+  HAL_PCDEx_SetRxFiFo(&hpcd_USB_OTG_FS, 0x80);        /* 128 字 = 512B，够放 OUT+SETUP */
+  HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 0, 0x10);     /* EP0 控制 IN，16 字=64B，固定 */
+  /* 麦克风 IN 端点（按你实际端点号改，通常是 1）：给足音频帧 */
+  HAL_PCDEx_SetTxFiFo(&hpcd_USB_OTG_FS, 1, 0x40);     /* 64 字=256B，覆盖 192B/帧 */
 	HAL_PCD_Start(&hpcd_USB_OTG_FS);
   /* USER CODE END MX_USBX_Device_Stack_Init 1 */
 

@@ -72,24 +72,26 @@ VOID USBD_AUDIO_RecordingStreamChange(UX_DEVICE_CLASS_AUDIO_STREAM *audio_record
   UX_PARAMETER_NOT_USED(alternate_setting);
 	///printf("RecordingStreamChange alternate_setting:%ld\r\n",alternate_setting);
     if (alternate_setting == 0) {
-        /* 停止 */
-        //g_mic_stream = UX_NULL;
         //ux_device_stack_transfer_all_request_abort(audio_record_stream->ux_device_class_audio_stream_endpoint, UX_ABORTED);
-        /* 关麦克风/停DMA */
     } else {
         /* 开始 */
-        //g_mic_stream = s;
-        ux_device_class_audio_transmission_start(audio_record_stream);   // 允许写帧
-
-        /* 关键: 先塞一包静音, 否则主机可能一直等不到数据 */
         UCHAR *buf; ULONG len;
         if (ux_device_class_audio_write_frame_get(audio_record_stream, &buf, &len) == UX_SUCCESS) {
-            memset(buf, 0x55, len);                        // 静音 0x00
-            ux_device_class_audio_write_frame_commit(audio_record_stream, len);
+            memset(buf, 0x55, 160);            
+            UINT res = ux_device_class_audio_write_frame_commit(audio_record_stream, 160);
+						if(res != UX_SUCCESS) {
+							printf("commit err %d\r\n",res);
+						}
         } else {
 					printf("get frame err\r\n");
 				}
-        /* 启动你的采集(DMA/DFSDM), 采集任务往 ringbuf 写 PCM */
+        UINT res = ux_device_class_audio_transmission_start(audio_record_stream); 
+				if(res != UX_SUCCESS) {
+					printf("start err %d\r\n",res);
+				} else {
+					//printf("start send\r\n");
+					tx_thread_resume(&audio_record_stream -> ux_device_class_audio_stream_thread);
+				}
     }
   /* USER CODE END USBD_AUDIO_RecordingStreamChange */
 
@@ -109,12 +111,15 @@ VOID USBD_AUDIO_RecordingStreamFrameDone(UX_DEVICE_CLASS_AUDIO_STREAM *audio_rec
 {
   /* USER CODE BEGIN USBD_AUDIO_RecordingStreamFrameDone */
   UX_PARAMETER_NOT_USED(audio_record_stream);
-	  printf("RecordingStreamFrameDone len:%ld\r\n",length);
+	  //printf("RecordingStreamFrameDone len:%ld\r\n",length);
     UCHAR *buf; ULONG flen;
     if (ux_device_class_audio_write_frame_get(audio_record_stream, &buf, &flen) == UX_SUCCESS) {
         //uint32_t n = ringbuf_pop(g_mic_rb, buf, flen);  // 你的PCM
         //if (n == 0) { memset(buf, 0, flen); n = flen; } // 没数据就补静音
-        ux_device_class_audio_write_frame_commit(audio_record_stream, 192);
+        UINT res = ux_device_class_audio_write_frame_commit(audio_record_stream, 160);
+				if(res != UX_SUCCESS) {
+					printf("commit err %d\r\n",res);
+				}
     } else {
 			printf("get frame err\r\n");
 		}
