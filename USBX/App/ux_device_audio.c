@@ -131,23 +131,23 @@ UINT USBD_AUDIO_ControlProcess(UX_DEVICE_CLASS_AUDIO *audio_instance,
 			UCHAR  cs   = s[3];        /* wValue 高: 1=Mute 2=Volume */
 			UCHAR  ent  = s[5];        /* wIndex 高: 实体ID */
 			USHORT wLen  = (s[7]<<8)|s[6];
-			printf("bReq=%02x,cs=%d,ent=%d,wLen=%d\r\n",bReq,cs,ent,wLen);
+			//printf("bReq=%02x,cs=%d,ent=%d,wLen=%d\r\n",bReq,cs,ent,wLen);
 		}
      
     switch (g_audio_ctrl[0].ux_device_class_audio10_control_changed)
     {
         case UX_DEVICE_CLASS_AUDIO10_CONTROL_MUTE_CHANGED:
         {
-						printf("MUTE_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_mute[0]);
+						//printf("MUTE_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_mute[0]);
             break;
         }
         case UX_DEVICE_CLASS_AUDIO10_CONTROL_VOLUME_CHANGED:
         {
-						printf("VOLUME_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_volume[0]);
+						//printf("VOLUME_CHANGED %d\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_volume[0]);
             break;
         }
         case UX_DEVICE_CLASS_AUDIO10_CONTROL_FREQUENCY_CHANGED:
-						printf("FREQUENCY_CHANGED %ld\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_sam_freq);
+						//printf("FREQUENCY_CHANGED %ld\r\n",g_audio_ctrl[0].ux_device_class_audio10_control_sam_freq);
         default:
         {
             break;

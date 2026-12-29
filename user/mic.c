@@ -179,10 +179,16 @@ static void micTask(ULONG argument)
 				///printf("%d\n",s16);
 			}
 			uint32_t len = mic_uacfifo_in((uint8_t*)buffer, sizeof(buffer));
+			static int full_print_flag = 0;
 			if(len < sizeof(buffer)) {
-				///printf("sai buffer fulll\r\n");
+				if(full_print_flag == 0) {
+					full_print_flag = 1;
+					printf("sai buffer fulll\r\n");
+				}
+			} else {
+				full_print_flag = 0;
 			}
-			HAL_UART_Transmit(&hcom_uart[COM1], (uint8_t*)buffer, sizeof(buffer), 1000000);
+			///HAL_UART_Transmit(&hcom_uart[COM1], (uint8_t*)buffer, sizeof(buffer), 1000000);
 		} else {
 			printf("sai dma timeout\r\n");
 		}
@@ -195,6 +201,6 @@ void mic_init(void)
 	tx_thread_create(&mic_thread, "MIC Task",
                  micTask, 0,
                  mic_thread_stack, sizeof(mic_thread_stack),
-                 4, 4,
+                 21, 21,
                  TX_NO_TIME_SLICE, TX_AUTO_START);
 }

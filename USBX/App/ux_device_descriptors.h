@@ -400,8 +400,8 @@ uint16_t USBD_Get_Configuration_Number(uint8_t class_type, uint8_t interface_typ
 #define USBD_AUDIO_RECORD_DEFAULT_FREQ                USBD_AUDIO_RECORD_FREQ_MAX
 
 #define USBD_AUDIO_RECORD_EPIN_ADDR                   0x81U
-#define USBD_AUDIO_RECORD_EPIN_FS_MPS                 160U
-#define USBD_AUDIO_RECORD_EPIN_FS_BINTERVAL           5U
+#define USBD_AUDIO_RECORD_EPIN_FS_MPS                 64U
+#define USBD_AUDIO_RECORD_EPIN_FS_BINTERVAL           1U
 
 #define USBD_AUDIO_CONTROL_INTERFACE_SIZE             sizeof(USBD_AUDIOCCSIfDescTypeDef)+            \
                                                       sizeof(USBD_AUDIOInputTerminalDescTypeDef)+    \

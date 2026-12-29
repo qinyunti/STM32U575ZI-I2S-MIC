@@ -97,6 +97,7 @@ UINT                endpoint_type;
     /* Reject invalid ISO bInterval values.  */
     if (endpoint_type == UX_ISOCHRONOUS_ENDPOINT)
     {
+			  printf("isoc\r\n");
         UX_ASSERT((endpoint_bInterval >= 1U) && (endpoint_bInterval <= 16U));
         if ((endpoint_bInterval < 1U) || (endpoint_bInterval > 16U))
             return(UX_DESCRIPTOR_CORRUPTED);
