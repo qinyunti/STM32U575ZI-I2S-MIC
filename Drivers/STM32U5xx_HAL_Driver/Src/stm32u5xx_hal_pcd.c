@@ -2296,7 +2296,13 @@ static HAL_StatusTypeDef PCD_WriteEmptyTxFifo(PCD_HandleTypeDef *hpcd, uint32_t 
 
     (void)USB_WritePacket(USBx, ep->xfer_buff, (uint8_t)epnum, (uint16_t)len,
                           (uint8_t)hpcd->Init.dma_enable);
-
+		USBx_INEP(epnum)->DIEPCTL |= (USB_OTG_DIEPCTL_SNAK);
+		volatile int t=100;
+		while(t--);
+		USBx_INEP(epnum)->DIEPCTL |= (USB_OTG_DIEPCTL_EPENA);
+		t=100;
+		while(t--);
+		USBx_INEP(epnum)->DIEPCTL |= (USB_OTG_DIEPCTL_CNAK);
     ep->xfer_buff  += len;
     ep->xfer_count += len;
   }

@@ -5,7 +5,9 @@
 
 #include "main.h"
 
-#include "tx_api.h"
+#include "FreeRTOS.h"
+#include "task.h"
+#include "cmsis_os2.h"
 
 #include "mic.h"
 #include "gpdma.h"
@@ -22,7 +24,7 @@
 __attribute__((aligned(4)))  static uint32_t dma_buffer[2][MIC_DMAFIFO_SAMPS*2];
 __attribute__((aligned(4)))  static int16_t s_mic_uac_fifo_buffer[MIC_UACFIFO_SAMPS];                                                
 
-TX_SEMAPHORE dma_sem;
+osSemaphoreId_t dma_sem;
 
 volatile int dma_idx = 0;
 /** UAC IN缓存FIFO */
@@ -87,9 +89,6 @@ uint32_t mic_uacfifo_len(void)
 
 #define MIC_THREAD_STACK_SIZE  2048
 
-static ULONG  mic_thread_stack[MIC_THREAD_STACK_SIZE / sizeof(ULONG)];
-TX_THREAD     mic_thread;
-
 void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai) 
 {
 	///printf("rx halt %d\r\n",osKernelGetTickCount());
@@ -100,7 +99,7 @@ void HAL_SAI_RxHalfCpltCallback(SAI_HandleTypeDef *hsai)
 		//printf("%x\r\n",dma_buffer[0][i]);
 	///}
 	dma_idx = 0;
-	tx_semaphore_put(&dma_sem);  
+	osSemaphoreRelease(dma_sem);  
 }
 
 void HAL_SAI_RxCpltCallback(SAI_HandleTypeDef *hsai)
@@ -113,10 +112,10 @@ void HAL_SAI_RxCpltCallback(SAI_HandleTypeDef *hsai)
 		//printf("%x\r\n",dma_buffer[1][i]);
 	///}
 	dma_idx = 1;
-	tx_semaphore_put(&dma_sem);  
+	osSemaphoreRelease(dma_sem);  
 }
 
-static void micTask(ULONG argument)
+static void micTask(void* argument)
 {
 /* ===== 手动补：GPDMA1 链表节点 + SAI 绑定（CubeMX 未生成） ===== */
     {
@@ -158,7 +157,7 @@ static void micTask(ULONG argument)
     }
     /* ===== 手动补结束 ===== */
 
-	tx_semaphore_create(&dma_sem, "dma sem", 0);  
+	dma_sem = osSemaphoreNew(0xFFFFFFFF, 0, 0);  
 	HAL_StatusTypeDef status = HAL_SAI_Receive_DMA(&hsai_BlockA1, (uint8_t*)(dma_buffer[0]), MIC_DMAFIFO_SAMPS*2*2);
 	if(status != HAL_OK) {
 		printf("sai start rx err\r\n");
@@ -166,7 +165,7 @@ static void micTask(ULONG argument)
 	}
   for(;;)
   {
-		if (tx_semaphore_get(&dma_sem, TX_WAIT_FOREVER) == TX_SUCCESS){
+		if (osSemaphoreAcquire(dma_sem, 0xFFFFFFFF) == osOK){
 			uint32_t* p;
 			int16_t* pdst;
 			p = dma_buffer[dma_idx];
@@ -198,9 +197,11 @@ static void micTask(ULONG argument)
 
 void mic_init(void)
 {
-	tx_thread_create(&mic_thread, "MIC Task",
-                 micTask, 0,
-                 mic_thread_stack, sizeof(mic_thread_stack),
-                 21, 21,
-                 TX_NO_TIME_SLICE, TX_AUTO_START);
+	osThreadId_t defaultTaskHandle;
+	const osThreadAttr_t mictask_attributes = {
+		.name = "micTask",
+		.priority = (osPriority_t) osPriorityNormal,
+		.stack_size = 128 * 4
+	};
+	defaultTaskHandle = osThreadNew(micTask, NULL, &mictask_attributes);
 }
