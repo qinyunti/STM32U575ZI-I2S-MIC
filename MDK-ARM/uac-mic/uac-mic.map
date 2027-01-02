@@ -2036,8 +2036,6 @@ Section Cross References
     usbd_core_ex.o(.text.USBD_Stop) refers to usbd_conf.o(.text.USBD_LL_Stop) for USBD_LL_Stop
     usbd_core_ex.o(.ARM.exidx.text.USBD_Stop) refers to usbd_core_ex.o(.text.USBD_Stop) for [Anonymous Symbol]
     usbd_core_ex.o(.ARM.exidx.text.USBD_RunTestMode) refers to usbd_core_ex.o(.text.USBD_RunTestMode) for [Anonymous Symbol]
-    usbd_core_ex.o(.text.USBD_SetClassConfig) refers to usbd_core_ex.o(.rodata.str1.1) for .L.str.3
-    usbd_core_ex.o(.text.USBD_SetClassConfig) refers to printfa.o(i.__0printf) for printf
     usbd_core_ex.o(.ARM.exidx.text.USBD_SetClassConfig) refers to usbd_core_ex.o(.text.USBD_SetClassConfig) for [Anonymous Symbol]
     usbd_core_ex.o(.text.USBD_ClrClassConfig) refers to usbd_core_ex.o(.rodata.str1.1) for .L.str.3
     usbd_core_ex.o(.text.USBD_ClrClassConfig) refers to printfa.o(i.__0printf) for printf
@@ -6297,339 +6295,338 @@ Image Symbol Table
     USBD_AUDIO_Init                          0x0800aae5   Thumb Code   118  usbd_audio.o(.text.USBD_AUDIO_Init)
     [Anonymous Symbol]                       0x0800aae4   Section        0  usbd_audio.o(.text.USBD_AUDIO_Init)
     [Anonymous Symbol]                       0x0800ab5c   Section        0  usbd_desc.o(.text.USBD_AUDIO_InterfaceStrDescriptor)
-    USBD_AUDIO_IsoINIncomplete               0x0800abad   Thumb Code   290  usbd_audio.o(.text.USBD_AUDIO_IsoINIncomplete)
+    USBD_AUDIO_IsoINIncomplete               0x0800abad   Thumb Code   204  usbd_audio.o(.text.USBD_AUDIO_IsoINIncomplete)
     [Anonymous Symbol]                       0x0800abac   Section        0  usbd_audio.o(.text.USBD_AUDIO_IsoINIncomplete)
-    USBD_AUDIO_IsoOutIncomplete              0x0800acd1   Thumb Code    14  usbd_audio.o(.text.USBD_AUDIO_IsoOutIncomplete)
-    [Anonymous Symbol]                       0x0800acd0   Section        0  usbd_audio.o(.text.USBD_AUDIO_IsoOutIncomplete)
-    [Anonymous Symbol]                       0x0800ace0   Section        0  usbd_desc.o(.text.USBD_AUDIO_LangIDStrDescriptor)
-    [Anonymous Symbol]                       0x0800acfc   Section        0  usbd_desc.o(.text.USBD_AUDIO_ManufacturerStrDescriptor)
-    [Anonymous Symbol]                       0x0800ad24   Section        0  usbd_desc.o(.text.USBD_AUDIO_ProductStrDescriptor)
-    [Anonymous Symbol]                       0x0800ad74   Section        0  usbd_audio.o(.text.USBD_AUDIO_RegisterInterface)
-    USBD_AUDIO_SOF                           0x0800adad   Thumb Code   108  usbd_audio.o(.text.USBD_AUDIO_SOF)
-    [Anonymous Symbol]                       0x0800adac   Section        0  usbd_audio.o(.text.USBD_AUDIO_SOF)
-    [Anonymous Symbol]                       0x0800ae18   Section        0  usbd_desc.o(.text.USBD_AUDIO_SerialStrDescriptor)
-    USBD_AUDIO_SetInterfaceAlternate         0x0800ae39   Thumb Code   338  usbd_audio.o(.text.USBD_AUDIO_SetInterfaceAlternate)
-    [Anonymous Symbol]                       0x0800ae38   Section        0  usbd_audio.o(.text.USBD_AUDIO_SetInterfaceAlternate)
-    USBD_AUDIO_Setup                         0x0800af8d   Thumb Code   516  usbd_audio.o(.text.USBD_AUDIO_Setup)
-    [Anonymous Symbol]                       0x0800af8c   Section        0  usbd_audio.o(.text.USBD_AUDIO_Setup)
-    [Anonymous Symbol]                       0x0800b190   Section        0  usbd_core_ex.o(.text.USBD_ClrClassConfig)
-    USBD_ClrFeature                          0x0800b1dd   Thumb Code    64  usbd_ctlreq.o(.text.USBD_ClrFeature)
-    [Anonymous Symbol]                       0x0800b1dc   Section        0  usbd_ctlreq.o(.text.USBD_ClrFeature)
-    [Anonymous Symbol]                       0x0800b21c   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueRx)
-    [Anonymous Symbol]                       0x0800b240   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
-    [Anonymous Symbol]                       0x0800b264   Section        0  usbd_ctlreq.o(.text.USBD_CtlError)
-    [Anonymous Symbol]                       0x0800b280   Section        0  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
-    [Anonymous Symbol]                       0x0800b2c0   Section        0  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
-    [Anonymous Symbol]                       0x0800b2e4   Section        0  usbd_ioreq.o(.text.USBD_CtlSendData)
-    [Anonymous Symbol]                       0x0800b320   Section        0  usbd_ioreq.o(.text.USBD_CtlSendStatus)
-    USBD_GetConfig                           0x0800b345   Thumb Code   100  usbd_ctlreq.o(.text.USBD_GetConfig)
-    [Anonymous Symbol]                       0x0800b344   Section        0  usbd_ctlreq.o(.text.USBD_GetConfig)
-    USBD_GetDescriptor                       0x0800b3a9   Thumb Code   446  usbd_ctlreq.o(.text.USBD_GetDescriptor)
-    [Anonymous Symbol]                       0x0800b3a8   Section        0  usbd_ctlreq.o(.text.USBD_GetDescriptor)
-    USBD_GetLen                              0x0800b569   Thumb Code    46  usbd_ctlreq.o(.text.USBD_GetLen)
-    [Anonymous Symbol]                       0x0800b568   Section        0  usbd_ctlreq.o(.text.USBD_GetLen)
-    USBD_GetStatus                           0x0800b599   Thumb Code    98  usbd_ctlreq.o(.text.USBD_GetStatus)
-    [Anonymous Symbol]                       0x0800b598   Section        0  usbd_ctlreq.o(.text.USBD_GetStatus)
-    [Anonymous Symbol]                       0x0800b5fc   Section        0  usbd_ctlreq.o(.text.USBD_GetString)
-    [Anonymous Symbol]                       0x0800b680   Section        0  usbd_core_ex.o(.text.USBD_Init)
-    [Anonymous Symbol]                       0x0800b734   Section        0  usbd_conf.o(.text.USBD_LL_ClearStallEP)
-    [Anonymous Symbol]                       0x0800b754   Section        0  usbd_conf.o(.text.USBD_LL_CloseEP)
-    [Anonymous Symbol]                       0x0800b7b8   Section        0  usbd_core_ex.o(.text.USBD_LL_DataInStage)
-    [Anonymous Symbol]                       0x0800b8dc   Section        0  usbd_core_ex.o(.text.USBD_LL_DataOutStage)
-    [Anonymous Symbol]                       0x0800b9b0   Section        0  usbd_core_ex.o(.text.USBD_LL_DevConnected)
-    [Anonymous Symbol]                       0x0800b9e8   Section        0  usbd_core_ex.o(.text.USBD_LL_DevDisconnected)
-    [Anonymous Symbol]                       0x0800ba34   Section        0  usbd_conf.o(.text.USBD_LL_FlushEP)
-    [Anonymous Symbol]                       0x0800ba54   Section        0  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
-    [Anonymous Symbol]                       0x0800ba70   Section        0  usbd_conf.o(.text.USBD_LL_Init)
-    [Anonymous Symbol]                       0x0800bad0   Section        0  usbd_conf.o(.text.USBD_LL_IsStallEP)
-    [Anonymous Symbol]                       0x0800bb2c   Section        0  usbd_core_ex.o(.text.USBD_LL_IsoINIncomplete)
-    [Anonymous Symbol]                       0x0800bb68   Section        0  usbd_core_ex.o(.text.USBD_LL_IsoOUTIncomplete)
-    [Anonymous Symbol]                       0x0800bbd0   Section        0  usbd_conf.o(.text.USBD_LL_OpenEP)
-    [Anonymous Symbol]                       0x0800bc00   Section        0  usbd_conf.o(.text.USBD_LL_PrepareReceive)
-    [Anonymous Symbol]                       0x0800bc2c   Section        0  usbd_core_ex.o(.text.USBD_LL_Reset)
-    [Anonymous Symbol]                       0x0800bcac   Section        0  usbd_core_ex.o(.text.USBD_LL_Resume)
-    [Anonymous Symbol]                       0x0800bcf0   Section        0  usbd_core_ex.o(.text.USBD_LL_SOF)
-    [Anonymous Symbol]                       0x0800bd50   Section        0  usbd_core_ex.o(.text.USBD_LL_SetSpeed)
-    [Anonymous Symbol]                       0x0800bd94   Section        0  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
-    [Anonymous Symbol]                       0x0800bdb4   Section        0  usbd_core_ex.o(.text.USBD_LL_SetupStage)
-    USBD_LL_Setup_Fifo                       0x0800be39   Thumb Code   282  usbd_conf.o(.text.USBD_LL_Setup_Fifo)
-    [Anonymous Symbol]                       0x0800be38   Section        0  usbd_conf.o(.text.USBD_LL_Setup_Fifo)
-    [Anonymous Symbol]                       0x0800bf54   Section        0  usbd_conf.o(.text.USBD_LL_StallEP)
-    [Anonymous Symbol]                       0x0800bf74   Section        0  usbd_conf.o(.text.USBD_LL_Start)
-    [Anonymous Symbol]                       0x0800bf8c   Section        0  usbd_core_ex.o(.text.USBD_LL_Suspend)
-    [Anonymous Symbol]                       0x0800bfd8   Section        0  usbd_conf.o(.text.USBD_LL_Transmit)
-    [Anonymous Symbol]                       0x0800c004   Section        0  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
-    [Anonymous Symbol]                       0x0800c048   Section        0  usbd_core_ex.o(.text.USBD_RegisterClass)
-    [Anonymous Symbol]                       0x0800c0a0   Section        0  usbd_core_ex.o(.text.USBD_RunTestMode)
-    USBD_SetAddress                          0x0800c0ad   Thumb Code   140  usbd_ctlreq.o(.text.USBD_SetAddress)
-    [Anonymous Symbol]                       0x0800c0ac   Section        0  usbd_ctlreq.o(.text.USBD_SetAddress)
-    [Anonymous Symbol]                       0x0800c138   Section        0  usbd_core_ex.o(.text.USBD_SetClassConfig)
-    USBD_SetConfig                           0x0800c1a5   Thumb Code   312  usbd_ctlreq.o(.text.USBD_SetConfig)
-    [Anonymous Symbol]                       0x0800c1a4   Section        0  usbd_ctlreq.o(.text.USBD_SetConfig)
-    USBD_SetFeature                          0x0800c2dd   Thumb Code    38  usbd_ctlreq.o(.text.USBD_SetFeature)
-    [Anonymous Symbol]                       0x0800c2dc   Section        0  usbd_ctlreq.o(.text.USBD_SetFeature)
-    [Anonymous Symbol]                       0x0800c304   Section        0  usbd_core_ex.o(.text.USBD_Start)
-    [Anonymous Symbol]                       0x0800c344   Section        0  usbd_ctlreq.o(.text.USBD_StdDevReq)
-    [Anonymous Symbol]                       0x0800c400   Section        0  usbd_ctlreq.o(.text.USBD_StdEPReq)
-    [Anonymous Symbol]                       0x0800c738   Section        0  usbd_ctlreq.o(.text.USBD_StdItfReq)
-    [Anonymous Symbol]                       0x0800c7d0   Section        0  main.o(.text.USBD_error_handler)
-    [Anonymous Symbol]                       0x0800c7d8   Section        0  usbd_audio_10_config_descriptors.o(.text.USB_AUDIO_GetConfigDescriptor)
-    [Anonymous Symbol]                       0x0800c7f8   Section        0  stm32u5xx_ll_usb.o(.text.USB_ActivateEndpoint)
-    [Anonymous Symbol]                       0x0800c8d8   Section        0  stm32u5xx_ll_usb.o(.text.USB_ActivateSetup)
-    USB_AudioRecordingGetState               0x0800c905   Thumb Code    10  audio_usb_recording_session.o(.text.USB_AudioRecordingGetState)
-    [Anonymous Symbol]                       0x0800c904   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingGetState)
-    USB_AudioRecordingSessionCallback        0x0800c911   Thumb Code   350  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionCallback)
-    [Anonymous Symbol]                       0x0800c910   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionCallback)
-    USB_AudioRecordingSessionDeInit          0x0800ca71   Thumb Code   104  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionDeInit)
-    [Anonymous Symbol]                       0x0800ca70   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionDeInit)
-    USB_AudioRecordingSessionStart           0x0800cad9   Thumb Code   122  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStart)
-    [Anonymous Symbol]                       0x0800cad8   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStart)
-    USB_AudioRecordingSessionStop            0x0800cb55   Thumb Code    66  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStop)
-    [Anonymous Symbol]                       0x0800cb54   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStop)
-    USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting 0x0800cb99   Thumb Code    78  audio_usb_recording_session.o(.text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting)
-    [Anonymous Symbol]                       0x0800cb98   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting)
-    USB_AudioRecordingSofReceived            0x0800cbe9   Thumb Code   400  audio_usb_recording_session.o(.text.USB_AudioRecordingSofReceived)
-    [Anonymous Symbol]                       0x0800cbe8   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSofReceived)
-    USB_AudioRecordingSynchroInit            0x0800cd79   Thumb Code   114  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroInit)
-    [Anonymous Symbol]                       0x0800cd78   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroInit)
-    USB_AudioRecordingSynchroUpdate          0x0800cded   Thumb Code  1232  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroUpdate)
-    [Anonymous Symbol]                       0x0800cdec   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroUpdate)
-    USB_AudioStreamingFeatureUnitDInit       0x0800d2c1   Thumb Code    14  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitDInit)
-    [Anonymous Symbol]                       0x0800d2c0   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitDInit)
-    USB_AudioStreamingFeatureUnitGetCurVolume 0x0800d2d1   Thumb Code    58  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetCurVolume)
-    [Anonymous Symbol]                       0x0800d2d0   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetCurVolume)
-    USB_AudioStreamingFeatureUnitGetMute     0x0800d30d   Thumb Code    26  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetMute)
-    [Anonymous Symbol]                       0x0800d30c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetMute)
-    USB_AudioStreamingFeatureUnitGetStatus   0x0800d329   Thumb Code    10  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetStatus)
-    [Anonymous Symbol]                       0x0800d328   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetStatus)
-    [Anonymous Symbol]                       0x0800d334   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitInit)
-    USB_AudioStreamingFeatureUnitSetCurVolume 0x0800d459   Thumb Code   100  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetCurVolume)
-    [Anonymous Symbol]                       0x0800d458   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetCurVolume)
-    USB_AudioStreamingFeatureUnitSetMute     0x0800d4bd   Thumb Code    70  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetMute)
-    [Anonymous Symbol]                       0x0800d4bc   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetMute)
-    USB_AudioStreamingFeatureUnitStart       0x0800d505   Thumb Code    64  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStart)
-    [Anonymous Symbol]                       0x0800d504   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStart)
-    USB_AudioStreamingFeatureUnitStop        0x0800d545   Thumb Code    20  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStop)
-    [Anonymous Symbol]                       0x0800d544   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStop)
-    [Anonymous Symbol]                       0x0800d558   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInitializeDataBuffer)
-    USB_AudioStreamingInputOutputDeInit      0x0800d58d   Thumb Code    14  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputDeInit)
-    [Anonymous Symbol]                       0x0800d58c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputDeInit)
-    USB_AudioStreamingInputOutputGetMaxPacketLength 0x0800d59d   Thumb Code    12  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetMaxPacketLength)
-    [Anonymous Symbol]                       0x0800d59c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetMaxPacketLength)
-    USB_AudioStreamingInputOutputGetState    0x0800d5a9   Thumb Code    10  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetState)
-    [Anonymous Symbol]                       0x0800d5a8   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetState)
-    USB_AudioStreamingInputOutputRestart     0x0800d5b5   Thumb Code    48  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputRestart)
-    [Anonymous Symbol]                       0x0800d5b4   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputRestart)
-    USB_AudioStreamingInputOutputStart       0x0800d5e5   Thumb Code    92  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStart)
-    [Anonymous Symbol]                       0x0800d5e4   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStart)
-    USB_AudioStreamingInputOutputStop        0x0800d641   Thumb Code    20  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStop)
-    [Anonymous Symbol]                       0x0800d640   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStop)
-    USB_AudioStreamingOutputGetBuffer        0x0800d655   Thumb Code    36  audio_usb_nodes.o(.text.USB_AudioStreamingOutputGetBuffer)
-    [Anonymous Symbol]                       0x0800d654   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingOutputGetBuffer)
-    [Anonymous Symbol]                       0x0800d678   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingOutputInit)
-    [Anonymous Symbol]                       0x0800d778   Section        0  stm32u5xx_ll_usb.o(.text.USB_CoreInit)
-    USB_CoreReset                            0x0800d7dd   Thumb Code   136  stm32u5xx_ll_usb.o(.text.USB_CoreReset)
-    [Anonymous Symbol]                       0x0800d7dc   Section        0  stm32u5xx_ll_usb.o(.text.USB_CoreReset)
-    [Anonymous Symbol]                       0x0800d864   Section        0  stm32u5xx_ll_usb.o(.text.USB_DeactivateEndpoint)
-    [Anonymous Symbol]                       0x0800d99c   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevConnect)
-    [Anonymous Symbol]                       0x0800d9c8   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevDisconnect)
-    [Anonymous Symbol]                       0x0800d9f4   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevInit)
-    [Anonymous Symbol]                       0x0800dc5c   Section        0  stm32u5xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    [Anonymous Symbol]                       0x0800dc70   Section        0  stm32u5xx_ll_usb.o(.text.USB_EP0_OutStart)
-    [Anonymous Symbol]                       0x0800dd10   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPClearStall)
-    [Anonymous Symbol]                       0x0800ddb0   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPSetStall)
-    [Anonymous Symbol]                       0x0800de58   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPStartXfer)
-    [Anonymous Symbol]                       0x0800e254   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPStopXfer)
-    [Anonymous Symbol]                       0x0800e410   Section        0  stm32u5xx_ll_usb.o(.text.USB_EnableGlobalInt)
-    [Anonymous Symbol]                       0x0800e424   Section        0  stm32u5xx_ll_usb.o(.text.USB_FlushRxFifo)
-    [Anonymous Symbol]                       0x0800e498   Section        0  stm32u5xx_ll_usb.o(.text.USB_FlushTxFifo)
-    [Anonymous Symbol]                       0x0800e514   Section        0  stm32u5xx_ll_usb.o(.text.USB_GetDevSpeed)
-    [Anonymous Symbol]                       0x0800e560   Section        0  stm32u5xx_ll_usb.o(.text.USB_GetMode)
-    [Anonymous Symbol]                       0x0800e570   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllInEpInterrupt)
-    [Anonymous Symbol]                       0x0800e594   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllOutEpInterrupt)
-    [Anonymous Symbol]                       0x0800e5b8   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevInEPInterrupt)
-    [Anonymous Symbol]                       0x0800e608   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevOutEPInterrupt)
-    [Anonymous Symbol]                       0x0800e638   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadInterrupts)
-    [Anonymous Symbol]                       0x0800e654   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadPacket)
-    [Anonymous Symbol]                       0x0800e708   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetCurrentMode)
-    [Anonymous Symbol]                       0x0800e7e8   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetDevAddress)
-    [Anonymous Symbol]                       0x0800e820   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetDevSpeed)
-    [Anonymous Symbol]                       0x0800e844   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetTurnaroundTime)
-    [Anonymous Symbol]                       0x0800ea00   Section        0  stm32u5xx_ll_usb.o(.text.USB_WritePacket)
-    [Anonymous Symbol]                       0x0800ea84   Section        0  stm32u5xx_it.o(.text.UsageFault_Handler)
-    __NVIC_EnableIRQ                         0x0800ea89   Thumb Code    48  stm32u5xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    [Anonymous Symbol]                       0x0800ea88   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
-    __NVIC_GetPriorityGrouping               0x0800eab9   Thumb Code    16  stm32u5xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    [Anonymous Symbol]                       0x0800eab8   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
-    __NVIC_SetPriority                       0x0800eac9   Thumb Code    66  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    [Anonymous Symbol]                       0x0800eac8   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriority)
-    __NVIC_SetPriorityGrouping               0x0800eb0d   Thumb Code    60  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x0800eb0c   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
-    [Anonymous Symbol]                       0x0800eb48   Section        0  stm32u5xx_it.o(.text.fault_save)
-    [Anonymous Symbol]                       0x0800ebbc   Section        0  stm32u5xx_nucleo.o(.text.fputc)
-    [Anonymous Symbol]                       0x0800ebf0   Section        0  main.o(.text.main)
-    [Anonymous Symbol]                       0x0800ecb8   Section        0  cmsis_os2.o(.text.osDelay)
-    [Anonymous Symbol]                       0x0800ece8   Section        0  cmsis_os2.o(.text.osKernelInitialize)
-    [Anonymous Symbol]                       0x0800ed3c   Section        0  cmsis_os2.o(.text.osKernelStart)
-    [Anonymous Symbol]                       0x0800ed94   Section        0  cmsis_os2.o(.text.osThreadNew)
-    prvAddCurrentTaskToDelayedList           0x0800eef5   Thumb Code   270  tasks.o(.text.prvAddCurrentTaskToDelayedList)
-    [Anonymous Symbol]                       0x0800eef4   Section        0  tasks.o(.text.prvAddCurrentTaskToDelayedList)
-    prvAddNewTaskToReadyList                 0x0800f005   Thumb Code   350  tasks.o(.text.prvAddNewTaskToReadyList)
-    [Anonymous Symbol]                       0x0800f004   Section        0  tasks.o(.text.prvAddNewTaskToReadyList)
-    prvCheckForValidListAndQueue             0x0800f165   Thumb Code   162  timers.o(.text.prvCheckForValidListAndQueue)
-    [Anonymous Symbol]                       0x0800f164   Section        0  timers.o(.text.prvCheckForValidListAndQueue)
-    prvCheckTasksWaitingTermination          0x0800f209   Thumb Code    90  tasks.o(.text.prvCheckTasksWaitingTermination)
-    [Anonymous Symbol]                       0x0800f208   Section        0  tasks.o(.text.prvCheckTasksWaitingTermination)
-    prvCopyDataFromQueue                     0x0800f265   Thumb Code    66  queue.o(.text.prvCopyDataFromQueue)
-    [Anonymous Symbol]                       0x0800f264   Section        0  queue.o(.text.prvCopyDataFromQueue)
-    prvCreateIdleTasks                       0x0800f2a9   Thumb Code   216  tasks.o(.text.prvCreateIdleTasks)
-    [Anonymous Symbol]                       0x0800f2a8   Section        0  tasks.o(.text.prvCreateIdleTasks)
-    prvCreateStaticTask                      0x0800f381   Thumb Code   170  tasks.o(.text.prvCreateStaticTask)
-    [Anonymous Symbol]                       0x0800f380   Section        0  tasks.o(.text.prvCreateStaticTask)
-    prvCreateTask                            0x0800f42d   Thumb Code   142  tasks.o(.text.prvCreateTask)
-    [Anonymous Symbol]                       0x0800f42c   Section        0  tasks.o(.text.prvCreateTask)
-    prvDeleteTCB                             0x0800f4bd   Thumb Code    80  tasks.o(.text.prvDeleteTCB)
-    [Anonymous Symbol]                       0x0800f4bc   Section        0  tasks.o(.text.prvDeleteTCB)
-    prvGetNextExpireTime                     0x0800f50d   Thumb Code    64  timers.o(.text.prvGetNextExpireTime)
-    [Anonymous Symbol]                       0x0800f50c   Section        0  timers.o(.text.prvGetNextExpireTime)
-    prvHeapInit                              0x0800f54d   Thumb Code   170  heap_4.o(.text.prvHeapInit)
-    [Anonymous Symbol]                       0x0800f54c   Section        0  heap_4.o(.text.prvHeapInit)
-    prvIdleTask                              0x0800f5f9   Thumb Code    38  tasks.o(.text.prvIdleTask)
-    [Anonymous Symbol]                       0x0800f5f8   Section        0  tasks.o(.text.prvIdleTask)
-    prvInitialiseNewQueue                    0x0800f621   Thumb Code    72  queue.o(.text.prvInitialiseNewQueue)
-    [Anonymous Symbol]                       0x0800f620   Section        0  queue.o(.text.prvInitialiseNewQueue)
-    prvInitialiseNewTask                     0x0800f669   Thumb Code   268  tasks.o(.text.prvInitialiseNewTask)
-    [Anonymous Symbol]                       0x0800f668   Section        0  tasks.o(.text.prvInitialiseNewTask)
-    prvInitialiseTaskLists                   0x0800f775   Thumb Code   142  tasks.o(.text.prvInitialiseTaskLists)
-    [Anonymous Symbol]                       0x0800f774   Section        0  tasks.o(.text.prvInitialiseTaskLists)
-    prvInsertBlockIntoFreeList               0x0800f805   Thumb Code   282  heap_4.o(.text.prvInsertBlockIntoFreeList)
-    [Anonymous Symbol]                       0x0800f804   Section        0  heap_4.o(.text.prvInsertBlockIntoFreeList)
-    prvInsertTimerInActiveList               0x0800f921   Thumb Code   134  timers.o(.text.prvInsertTimerInActiveList)
-    [Anonymous Symbol]                       0x0800f920   Section        0  timers.o(.text.prvInsertTimerInActiveList)
-    prvIsQueueEmpty                          0x0800f9a9   Thumb Code    40  queue.o(.text.prvIsQueueEmpty)
-    [Anonymous Symbol]                       0x0800f9a8   Section        0  queue.o(.text.prvIsQueueEmpty)
-    prvProcessExpiredTimer                   0x0800f9d1   Thumb Code    84  timers.o(.text.prvProcessExpiredTimer)
-    [Anonymous Symbol]                       0x0800f9d0   Section        0  timers.o(.text.prvProcessExpiredTimer)
-    prvProcessReceivedCommands               0x0800fa25   Thumb Code   378  timers.o(.text.prvProcessReceivedCommands)
-    [Anonymous Symbol]                       0x0800fa24   Section        0  timers.o(.text.prvProcessReceivedCommands)
-    prvProcessTimerOrBlockTask               0x0800fba1   Thumb Code   136  timers.o(.text.prvProcessTimerOrBlockTask)
-    [Anonymous Symbol]                       0x0800fba0   Section        0  timers.o(.text.prvProcessTimerOrBlockTask)
-    prvReloadTimer                           0x0800fc29   Thumb Code    52  timers.o(.text.prvReloadTimer)
-    [Anonymous Symbol]                       0x0800fc28   Section        0  timers.o(.text.prvReloadTimer)
-    prvResetNextTaskUnblockTime              0x0800fc5d   Thumb Code    60  tasks.o(.text.prvResetNextTaskUnblockTime)
-    [Anonymous Symbol]                       0x0800fc5c   Section        0  tasks.o(.text.prvResetNextTaskUnblockTime)
-    prvSampleTimeNow                         0x0800fc99   Thumb Code    68  timers.o(.text.prvSampleTimeNow)
-    [Anonymous Symbol]                       0x0800fc98   Section        0  timers.o(.text.prvSampleTimeNow)
-    prvSwitchTimerLists                      0x0800fcdd   Thumb Code    82  timers.o(.text.prvSwitchTimerLists)
-    [Anonymous Symbol]                       0x0800fcdc   Section        0  timers.o(.text.prvSwitchTimerLists)
-    prvTaskExitError                         0x0800fd31   Thumb Code    50  port.o(.text.prvTaskExitError)
-    [Anonymous Symbol]                       0x0800fd30   Section        0  port.o(.text.prvTaskExitError)
-    prvTimerTask                             0x0800fd65   Thumb Code    30  timers.o(.text.prvTimerTask)
-    [Anonymous Symbol]                       0x0800fd64   Section        0  timers.o(.text.prvTimerTask)
-    prvUnlockQueue                           0x0800fd85   Thumb Code   174  queue.o(.text.prvUnlockQueue)
-    [Anonymous Symbol]                       0x0800fd84   Section        0  queue.o(.text.prvUnlockQueue)
-    [Anonymous Symbol]                       0x0800fe34   Section        0  heap_4.o(.text.pvPortMalloc)
-    [Anonymous Symbol]                       0x080100ec   Section        0  port.o(.text.pxPortInitialiseStack)
-    [Anonymous Symbol]                       0x080101f8   Section        0  portasm.o(.text.ulSetInterruptMask)
-    [Anonymous Symbol]                       0x08010210   Section        0  list.o(.text.uxListRemove)
-    [Anonymous Symbol]                       0x08010258   Section        0  tasks.o(.text.vApplicationGetIdleTaskMemory)
-    [Anonymous Symbol]                       0x08010284   Section        0  tasks.o(.text.vApplicationGetTimerTaskMemory)
-    [Anonymous Symbol]                       0x080102b0   Section        0  portasm.o(.text.vClearInterruptMask)
-    [Anonymous Symbol]                       0x080102c0   Section        0  list.o(.text.vListInitialise)
-    [Anonymous Symbol]                       0x080102f0   Section        0  list.o(.text.vListInitialiseItem)
-    [Anonymous Symbol]                       0x08010300   Section        0  list.o(.text.vListInsert)
-    [Anonymous Symbol]                       0x0801036c   Section        0  port.o(.text.vPortEnterCritical)
-    [Anonymous Symbol]                       0x0801038c   Section        0  port.o(.text.vPortExitCritical)
-    [Anonymous Symbol]                       0x080103c4   Section        0  heap_4.o(.text.vPortFree)
-    __tagsym$$used.0                         0x080104a4   Number         0  port.o(.text.vPortSVCHandler_C)
-    [Anonymous Symbol]                       0x080104a4   Section        0  port.o(.text.vPortSVCHandler_C)
-    [Anonymous Symbol]                       0x080104d8   Section        0  port.o(.text.vPortSetupTimerInterrupt)
-    [Anonymous Symbol]                       0x08010520   Section        0  port.o(.text.vPortYield)
-    [Anonymous Symbol]                       0x08010538   Section        0  queue.o(.text.vQueueAddToRegistry)
-    [Anonymous Symbol]                       0x080105e4   Section        0  queue.o(.text.vQueueWaitForMessageRestricted)
-    [Anonymous Symbol]                       0x08010648   Section        0  portasm.o(.text.vRestoreContextOfFirstTask)
-    [Anonymous Symbol]                       0x08010678   Section        0  portasm.o(.text.vStartFirstTask)
-    [Anonymous Symbol]                       0x08010698   Section        0  tasks.o(.text.vTaskDelay)
-    [Anonymous Symbol]                       0x080106e8   Section        0  tasks.o(.text.vTaskInternalSetTimeOutState)
-    [Anonymous Symbol]                       0x0801070c   Section        0  tasks.o(.text.vTaskMissedYield)
-    [Anonymous Symbol]                       0x0801071c   Section        0  tasks.o(.text.vTaskPlaceOnEventList)
-    [Anonymous Symbol]                       0x08010750   Section        0  tasks.o(.text.vTaskPlaceOnEventListRestricted)
-    [Anonymous Symbol]                       0x080107c4   Section        0  tasks.o(.text.vTaskStartScheduler)
-    [Anonymous Symbol]                       0x08010838   Section        0  tasks.o(.text.vTaskSuspendAll)
-    __tagsym$$used.0                         0x08010848   Number         0  tasks.o(.text.vTaskSwitchContext)
-    [Anonymous Symbol]                       0x08010848   Section        0  tasks.o(.text.vTaskSwitchContext)
-    [Anonymous Symbol]                       0x08010914   Section        0  port.o(.text.xPortStartScheduler)
-    [Anonymous Symbol]                       0x08010a50   Section        0  port.o(.text.xPortSysTickHandler)
-    [Anonymous Symbol]                       0x08010a80   Section        0  queue.o(.text.xQueueGenericCreateStatic)
-    [Anonymous Symbol]                       0x08010b20   Section        0  queue.o(.text.xQueueGenericReset)
-    [Anonymous Symbol]                       0x08010bfc   Section        0  queue.o(.text.xQueueReceive)
-    [Anonymous Symbol]                       0x08010d8c   Section        0  tasks.o(.text.xTaskCheckForTimeOut)
-    [Anonymous Symbol]                       0x08010e6c   Section        0  tasks.o(.text.xTaskCreate)
-    [Anonymous Symbol]                       0x08010ec0   Section        0  tasks.o(.text.xTaskCreateStatic)
-    [Anonymous Symbol]                       0x08010f1c   Section        0  tasks.o(.text.xTaskGetSchedulerState)
-    [Anonymous Symbol]                       0x08010f54   Section        0  tasks.o(.text.xTaskGetTickCount)
-    [Anonymous Symbol]                       0x08010f68   Section        0  tasks.o(.text.xTaskIncrementTick)
-    [Anonymous Symbol]                       0x080111e0   Section        0  tasks.o(.text.xTaskRemoveFromEventList)
-    [Anonymous Symbol]                       0x08011384   Section        0  tasks.o(.text.xTaskResumeAll)
-    [Anonymous Symbol]                       0x080115bc   Section        0  timers.o(.text.xTimerCreateTimerTask)
-    i.__0printf                              0x08011644   Section        0  printfa.o(i.__0printf)
-    i.__scatterload_copy                     0x08011664   Section       14  handlers.o(i.__scatterload_copy)
-    i.__scatterload_null                     0x08011672   Section        2  handlers.o(i.__scatterload_null)
-    i.__scatterload_zeroinit                 0x08011674   Section       14  handlers.o(i.__scatterload_zeroinit)
-    _fp_digits                               0x08011685   Thumb Code   366  printfa.o(i._fp_digits)
-    i._fp_digits                             0x08011684   Section        0  printfa.o(i._fp_digits)
-    _printf_core                             0x08011809   Thumb Code  1744  printfa.o(i._printf_core)
-    i._printf_core                           0x08011808   Section        0  printfa.o(i._printf_core)
-    _printf_post_padding                     0x08011ee5   Thumb Code    36  printfa.o(i._printf_post_padding)
-    i._printf_post_padding                   0x08011ee4   Section        0  printfa.o(i._printf_post_padding)
-    _printf_pre_padding                      0x08011f09   Thumb Code    46  printfa.o(i._printf_pre_padding)
-    i._printf_pre_padding                    0x08011f08   Section        0  printfa.o(i._printf_pre_padding)
-    BSP_PB_Init.BUTTON_EXTI_LINE             0x08011f50   Data           4  stm32u5xx_nucleo.o(.rodata.BSP_PB_Init.BUTTON_EXTI_LINE)
-    [Anonymous Symbol]                       0x08011f50   Section        0  stm32u5xx_nucleo.o(.rodata.BSP_PB_Init.BUTTON_EXTI_LINE)
-    BUTTON_IRQn                              0x08011f54   Data           1  stm32u5xx_nucleo.o(.rodata.BUTTON_IRQn)
-    [Anonymous Symbol]                       0x08011f54   Section        0  stm32u5xx_nucleo.o(.rodata.BUTTON_IRQn)
-    BUTTON_PIN                               0x08011f56   Data           2  stm32u5xx_nucleo.o(.rodata.BUTTON_PIN)
-    [Anonymous Symbol]                       0x08011f56   Section        0  stm32u5xx_nucleo.o(.rodata.BUTTON_PIN)
-    LED_PIN                                  0x08011f58   Data           6  stm32u5xx_nucleo.o(.rodata.LED_PIN)
-    [Anonymous Symbol]                       0x08011f58   Section        0  stm32u5xx_nucleo.o(.rodata.LED_PIN)
-    LPGPIO_Map                               0x08011f60   Data         128  stm32u5xx_hal_gpio.o(.rodata.LPGPIO_Map)
-    [Anonymous Symbol]                       0x08011f60   Section        0  stm32u5xx_hal_gpio.o(.rodata.LPGPIO_Map)
-    .L.str                                   0x0801205c   Data          27  main.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x0801205c   Section        0  main.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x08012077   Section        0  app_freertos.o(.rodata.str1.1)
-    .L.str.4                                 0x08012083   Data          16  usbd_desc.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x08012083   Section        0  usbd_desc.o(.rodata.str1.1)
-    .L.str.1                                 0x08012093   Data          33  usbd_desc.o(.rodata.str1.1)
-    .L.str                                   0x080120b4   Data          33  usbd_desc.o(.rodata.str1.1)
-    .L.str.3                                 0x080120d5   Data          13  usbd_desc.o(.rodata.str1.1)
-    .L.str.2                                 0x080120e2   Data          19  usbd_desc.o(.rodata.str1.1)
-    .L.str.4                                 0x080120f5   Data           5  usbd_core_ex.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x080120f5   Section        0  usbd_core_ex.o(.rodata.str1.1)
-    .L.str.2                                 0x080120f8   Data           2  usbd_core_ex.o(.rodata.str1.1)
-    .L.str.3                                 0x080120fa   Data           9  usbd_core_ex.o(.rodata.str1.1)
-    .L.str                                   0x08012103   Data           8  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_SOF                   0x0801210b   Data          12  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_SetSpeed              0x08012117   Data          17  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_DevConnected          0x08012128   Data          21  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_DevDisconnected       0x0801213d   Data          24  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_Stop                     0x0801214d   Data          10  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_Suspend               0x08012155   Data          16  usbd_core_ex.o(.rodata.str1.1)
-    .L.str.1                                 0x08012165   Data          22  usbd_core_ex.o(.rodata.str1.1)
-    .L.str.5                                 0x0801217b   Data          21  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_Resume                0x08012190   Data          15  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_IsoOUTIncomplete      0x0801219f   Data          25  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_ClrClassConfig           0x080121b8   Data          20  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_SetClassConfig           0x080121cc   Data          20  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_LL_Reset                 0x080121ea   Data          14  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_Init                     0x080121f8   Data          10  usbd_core_ex.o(.rodata.str1.1)
-    .L__func__.USBD_Start                    0x08012202   Data          11  usbd_core_ex.o(.rodata.str1.1)
-    .L.str                                   0x0801220d   Data           5  tasks.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x0801220d   Section        0  tasks.o(.rodata.str1.1)
-    .L.str.1                                 0x08012212   Data           5  timers.o(.rodata.str1.1)
-    [Anonymous Symbol]                       0x08012212   Section        0  timers.o(.rodata.str1.1)
-    .L.str                                   0x08012217   Data           8  timers.o(.rodata.str1.1)
-    uxTopUsedPriority                        0x08012220   Data           4  tasks.o(.rodata.uxTopUsedPriority)
-    [Anonymous Symbol]                       0x08012220   Section        0  tasks.o(.rodata.uxTopUsedPriority)
+    USBD_AUDIO_IsoOutIncomplete              0x0800ac79   Thumb Code    14  usbd_audio.o(.text.USBD_AUDIO_IsoOutIncomplete)
+    [Anonymous Symbol]                       0x0800ac78   Section        0  usbd_audio.o(.text.USBD_AUDIO_IsoOutIncomplete)
+    [Anonymous Symbol]                       0x0800ac88   Section        0  usbd_desc.o(.text.USBD_AUDIO_LangIDStrDescriptor)
+    [Anonymous Symbol]                       0x0800aca4   Section        0  usbd_desc.o(.text.USBD_AUDIO_ManufacturerStrDescriptor)
+    [Anonymous Symbol]                       0x0800accc   Section        0  usbd_desc.o(.text.USBD_AUDIO_ProductStrDescriptor)
+    [Anonymous Symbol]                       0x0800ad1c   Section        0  usbd_audio.o(.text.USBD_AUDIO_RegisterInterface)
+    USBD_AUDIO_SOF                           0x0800ad55   Thumb Code   108  usbd_audio.o(.text.USBD_AUDIO_SOF)
+    [Anonymous Symbol]                       0x0800ad54   Section        0  usbd_audio.o(.text.USBD_AUDIO_SOF)
+    [Anonymous Symbol]                       0x0800adc0   Section        0  usbd_desc.o(.text.USBD_AUDIO_SerialStrDescriptor)
+    USBD_AUDIO_SetInterfaceAlternate         0x0800ade1   Thumb Code   320  usbd_audio.o(.text.USBD_AUDIO_SetInterfaceAlternate)
+    [Anonymous Symbol]                       0x0800ade0   Section        0  usbd_audio.o(.text.USBD_AUDIO_SetInterfaceAlternate)
+    USBD_AUDIO_Setup                         0x0800af21   Thumb Code   516  usbd_audio.o(.text.USBD_AUDIO_Setup)
+    [Anonymous Symbol]                       0x0800af20   Section        0  usbd_audio.o(.text.USBD_AUDIO_Setup)
+    [Anonymous Symbol]                       0x0800b124   Section        0  usbd_core_ex.o(.text.USBD_ClrClassConfig)
+    USBD_ClrFeature                          0x0800b171   Thumb Code    64  usbd_ctlreq.o(.text.USBD_ClrFeature)
+    [Anonymous Symbol]                       0x0800b170   Section        0  usbd_ctlreq.o(.text.USBD_ClrFeature)
+    [Anonymous Symbol]                       0x0800b1b0   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueRx)
+    [Anonymous Symbol]                       0x0800b1d4   Section        0  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
+    [Anonymous Symbol]                       0x0800b1f8   Section        0  usbd_ctlreq.o(.text.USBD_CtlError)
+    [Anonymous Symbol]                       0x0800b214   Section        0  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
+    [Anonymous Symbol]                       0x0800b254   Section        0  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
+    [Anonymous Symbol]                       0x0800b278   Section        0  usbd_ioreq.o(.text.USBD_CtlSendData)
+    [Anonymous Symbol]                       0x0800b2b4   Section        0  usbd_ioreq.o(.text.USBD_CtlSendStatus)
+    USBD_GetConfig                           0x0800b2d9   Thumb Code   100  usbd_ctlreq.o(.text.USBD_GetConfig)
+    [Anonymous Symbol]                       0x0800b2d8   Section        0  usbd_ctlreq.o(.text.USBD_GetConfig)
+    USBD_GetDescriptor                       0x0800b33d   Thumb Code   446  usbd_ctlreq.o(.text.USBD_GetDescriptor)
+    [Anonymous Symbol]                       0x0800b33c   Section        0  usbd_ctlreq.o(.text.USBD_GetDescriptor)
+    USBD_GetLen                              0x0800b4fd   Thumb Code    46  usbd_ctlreq.o(.text.USBD_GetLen)
+    [Anonymous Symbol]                       0x0800b4fc   Section        0  usbd_ctlreq.o(.text.USBD_GetLen)
+    USBD_GetStatus                           0x0800b52d   Thumb Code    98  usbd_ctlreq.o(.text.USBD_GetStatus)
+    [Anonymous Symbol]                       0x0800b52c   Section        0  usbd_ctlreq.o(.text.USBD_GetStatus)
+    [Anonymous Symbol]                       0x0800b590   Section        0  usbd_ctlreq.o(.text.USBD_GetString)
+    [Anonymous Symbol]                       0x0800b614   Section        0  usbd_core_ex.o(.text.USBD_Init)
+    [Anonymous Symbol]                       0x0800b6c8   Section        0  usbd_conf.o(.text.USBD_LL_ClearStallEP)
+    [Anonymous Symbol]                       0x0800b6e8   Section        0  usbd_conf.o(.text.USBD_LL_CloseEP)
+    [Anonymous Symbol]                       0x0800b74c   Section        0  usbd_core_ex.o(.text.USBD_LL_DataInStage)
+    [Anonymous Symbol]                       0x0800b870   Section        0  usbd_core_ex.o(.text.USBD_LL_DataOutStage)
+    [Anonymous Symbol]                       0x0800b944   Section        0  usbd_core_ex.o(.text.USBD_LL_DevConnected)
+    [Anonymous Symbol]                       0x0800b97c   Section        0  usbd_core_ex.o(.text.USBD_LL_DevDisconnected)
+    [Anonymous Symbol]                       0x0800b9c8   Section        0  usbd_conf.o(.text.USBD_LL_FlushEP)
+    [Anonymous Symbol]                       0x0800b9e8   Section        0  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
+    [Anonymous Symbol]                       0x0800ba04   Section        0  usbd_conf.o(.text.USBD_LL_Init)
+    [Anonymous Symbol]                       0x0800ba64   Section        0  usbd_conf.o(.text.USBD_LL_IsStallEP)
+    [Anonymous Symbol]                       0x0800bac0   Section        0  usbd_core_ex.o(.text.USBD_LL_IsoINIncomplete)
+    [Anonymous Symbol]                       0x0800bafc   Section        0  usbd_core_ex.o(.text.USBD_LL_IsoOUTIncomplete)
+    [Anonymous Symbol]                       0x0800bb64   Section        0  usbd_conf.o(.text.USBD_LL_OpenEP)
+    [Anonymous Symbol]                       0x0800bb94   Section        0  usbd_conf.o(.text.USBD_LL_PrepareReceive)
+    [Anonymous Symbol]                       0x0800bbc0   Section        0  usbd_core_ex.o(.text.USBD_LL_Reset)
+    [Anonymous Symbol]                       0x0800bc40   Section        0  usbd_core_ex.o(.text.USBD_LL_Resume)
+    [Anonymous Symbol]                       0x0800bc84   Section        0  usbd_core_ex.o(.text.USBD_LL_SOF)
+    [Anonymous Symbol]                       0x0800bce4   Section        0  usbd_core_ex.o(.text.USBD_LL_SetSpeed)
+    [Anonymous Symbol]                       0x0800bd28   Section        0  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
+    [Anonymous Symbol]                       0x0800bd48   Section        0  usbd_core_ex.o(.text.USBD_LL_SetupStage)
+    USBD_LL_Setup_Fifo                       0x0800bdcd   Thumb Code   282  usbd_conf.o(.text.USBD_LL_Setup_Fifo)
+    [Anonymous Symbol]                       0x0800bdcc   Section        0  usbd_conf.o(.text.USBD_LL_Setup_Fifo)
+    [Anonymous Symbol]                       0x0800bee8   Section        0  usbd_conf.o(.text.USBD_LL_StallEP)
+    [Anonymous Symbol]                       0x0800bf08   Section        0  usbd_conf.o(.text.USBD_LL_Start)
+    [Anonymous Symbol]                       0x0800bf20   Section        0  usbd_core_ex.o(.text.USBD_LL_Suspend)
+    [Anonymous Symbol]                       0x0800bf6c   Section        0  usbd_conf.o(.text.USBD_LL_Transmit)
+    [Anonymous Symbol]                       0x0800bf98   Section        0  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
+    [Anonymous Symbol]                       0x0800bfdc   Section        0  usbd_core_ex.o(.text.USBD_RegisterClass)
+    [Anonymous Symbol]                       0x0800c034   Section        0  usbd_core_ex.o(.text.USBD_RunTestMode)
+    USBD_SetAddress                          0x0800c041   Thumb Code   140  usbd_ctlreq.o(.text.USBD_SetAddress)
+    [Anonymous Symbol]                       0x0800c040   Section        0  usbd_ctlreq.o(.text.USBD_SetAddress)
+    [Anonymous Symbol]                       0x0800c0cc   Section        0  usbd_core_ex.o(.text.USBD_SetClassConfig)
+    USBD_SetConfig                           0x0800c10d   Thumb Code   312  usbd_ctlreq.o(.text.USBD_SetConfig)
+    [Anonymous Symbol]                       0x0800c10c   Section        0  usbd_ctlreq.o(.text.USBD_SetConfig)
+    USBD_SetFeature                          0x0800c245   Thumb Code    38  usbd_ctlreq.o(.text.USBD_SetFeature)
+    [Anonymous Symbol]                       0x0800c244   Section        0  usbd_ctlreq.o(.text.USBD_SetFeature)
+    [Anonymous Symbol]                       0x0800c26c   Section        0  usbd_core_ex.o(.text.USBD_Start)
+    [Anonymous Symbol]                       0x0800c2ac   Section        0  usbd_ctlreq.o(.text.USBD_StdDevReq)
+    [Anonymous Symbol]                       0x0800c368   Section        0  usbd_ctlreq.o(.text.USBD_StdEPReq)
+    [Anonymous Symbol]                       0x0800c6a0   Section        0  usbd_ctlreq.o(.text.USBD_StdItfReq)
+    [Anonymous Symbol]                       0x0800c738   Section        0  main.o(.text.USBD_error_handler)
+    [Anonymous Symbol]                       0x0800c740   Section        0  usbd_audio_10_config_descriptors.o(.text.USB_AUDIO_GetConfigDescriptor)
+    [Anonymous Symbol]                       0x0800c760   Section        0  stm32u5xx_ll_usb.o(.text.USB_ActivateEndpoint)
+    [Anonymous Symbol]                       0x0800c840   Section        0  stm32u5xx_ll_usb.o(.text.USB_ActivateSetup)
+    USB_AudioRecordingGetState               0x0800c86d   Thumb Code    10  audio_usb_recording_session.o(.text.USB_AudioRecordingGetState)
+    [Anonymous Symbol]                       0x0800c86c   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingGetState)
+    USB_AudioRecordingSessionCallback        0x0800c879   Thumb Code   350  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionCallback)
+    [Anonymous Symbol]                       0x0800c878   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionCallback)
+    USB_AudioRecordingSessionDeInit          0x0800c9d9   Thumb Code   104  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionDeInit)
+    [Anonymous Symbol]                       0x0800c9d8   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionDeInit)
+    USB_AudioRecordingSessionStart           0x0800ca41   Thumb Code   122  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStart)
+    [Anonymous Symbol]                       0x0800ca40   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStart)
+    USB_AudioRecordingSessionStop            0x0800cabd   Thumb Code    66  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStop)
+    [Anonymous Symbol]                       0x0800cabc   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSessionStop)
+    USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting 0x0800cb01   Thumb Code    78  audio_usb_recording_session.o(.text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting)
+    [Anonymous Symbol]                       0x0800cb00   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting)
+    USB_AudioRecordingSofReceived            0x0800cb51   Thumb Code   400  audio_usb_recording_session.o(.text.USB_AudioRecordingSofReceived)
+    [Anonymous Symbol]                       0x0800cb50   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSofReceived)
+    USB_AudioRecordingSynchroInit            0x0800cce1   Thumb Code   114  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroInit)
+    [Anonymous Symbol]                       0x0800cce0   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroInit)
+    USB_AudioRecordingSynchroUpdate          0x0800cd55   Thumb Code  1232  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroUpdate)
+    [Anonymous Symbol]                       0x0800cd54   Section        0  audio_usb_recording_session.o(.text.USB_AudioRecordingSynchroUpdate)
+    USB_AudioStreamingFeatureUnitDInit       0x0800d229   Thumb Code    14  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitDInit)
+    [Anonymous Symbol]                       0x0800d228   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitDInit)
+    USB_AudioStreamingFeatureUnitGetCurVolume 0x0800d239   Thumb Code    58  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetCurVolume)
+    [Anonymous Symbol]                       0x0800d238   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetCurVolume)
+    USB_AudioStreamingFeatureUnitGetMute     0x0800d275   Thumb Code    26  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetMute)
+    [Anonymous Symbol]                       0x0800d274   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetMute)
+    USB_AudioStreamingFeatureUnitGetStatus   0x0800d291   Thumb Code    10  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetStatus)
+    [Anonymous Symbol]                       0x0800d290   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitGetStatus)
+    [Anonymous Symbol]                       0x0800d29c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitInit)
+    USB_AudioStreamingFeatureUnitSetCurVolume 0x0800d3c1   Thumb Code   100  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetCurVolume)
+    [Anonymous Symbol]                       0x0800d3c0   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetCurVolume)
+    USB_AudioStreamingFeatureUnitSetMute     0x0800d425   Thumb Code    70  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetMute)
+    [Anonymous Symbol]                       0x0800d424   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitSetMute)
+    USB_AudioStreamingFeatureUnitStart       0x0800d46d   Thumb Code    64  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStart)
+    [Anonymous Symbol]                       0x0800d46c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStart)
+    USB_AudioStreamingFeatureUnitStop        0x0800d4ad   Thumb Code    20  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStop)
+    [Anonymous Symbol]                       0x0800d4ac   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitStop)
+    [Anonymous Symbol]                       0x0800d4c0   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInitializeDataBuffer)
+    USB_AudioStreamingInputOutputDeInit      0x0800d4f5   Thumb Code    14  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputDeInit)
+    [Anonymous Symbol]                       0x0800d4f4   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputDeInit)
+    USB_AudioStreamingInputOutputGetMaxPacketLength 0x0800d505   Thumb Code    12  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetMaxPacketLength)
+    [Anonymous Symbol]                       0x0800d504   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetMaxPacketLength)
+    USB_AudioStreamingInputOutputGetState    0x0800d511   Thumb Code    10  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetState)
+    [Anonymous Symbol]                       0x0800d510   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputGetState)
+    USB_AudioStreamingInputOutputRestart     0x0800d51d   Thumb Code    48  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputRestart)
+    [Anonymous Symbol]                       0x0800d51c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputRestart)
+    USB_AudioStreamingInputOutputStart       0x0800d54d   Thumb Code    92  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStart)
+    [Anonymous Symbol]                       0x0800d54c   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStart)
+    USB_AudioStreamingInputOutputStop        0x0800d5a9   Thumb Code    20  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStop)
+    [Anonymous Symbol]                       0x0800d5a8   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingInputOutputStop)
+    USB_AudioStreamingOutputGetBuffer        0x0800d5bd   Thumb Code    36  audio_usb_nodes.o(.text.USB_AudioStreamingOutputGetBuffer)
+    [Anonymous Symbol]                       0x0800d5bc   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingOutputGetBuffer)
+    [Anonymous Symbol]                       0x0800d5e0   Section        0  audio_usb_nodes.o(.text.USB_AudioStreamingOutputInit)
+    [Anonymous Symbol]                       0x0800d6e0   Section        0  stm32u5xx_ll_usb.o(.text.USB_CoreInit)
+    USB_CoreReset                            0x0800d745   Thumb Code   136  stm32u5xx_ll_usb.o(.text.USB_CoreReset)
+    [Anonymous Symbol]                       0x0800d744   Section        0  stm32u5xx_ll_usb.o(.text.USB_CoreReset)
+    [Anonymous Symbol]                       0x0800d7cc   Section        0  stm32u5xx_ll_usb.o(.text.USB_DeactivateEndpoint)
+    [Anonymous Symbol]                       0x0800d904   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevConnect)
+    [Anonymous Symbol]                       0x0800d930   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevDisconnect)
+    [Anonymous Symbol]                       0x0800d95c   Section        0  stm32u5xx_ll_usb.o(.text.USB_DevInit)
+    [Anonymous Symbol]                       0x0800dbc4   Section        0  stm32u5xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    [Anonymous Symbol]                       0x0800dbd8   Section        0  stm32u5xx_ll_usb.o(.text.USB_EP0_OutStart)
+    [Anonymous Symbol]                       0x0800dc78   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPClearStall)
+    [Anonymous Symbol]                       0x0800dd18   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPSetStall)
+    [Anonymous Symbol]                       0x0800ddc0   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPStartXfer)
+    [Anonymous Symbol]                       0x0800e1bc   Section        0  stm32u5xx_ll_usb.o(.text.USB_EPStopXfer)
+    [Anonymous Symbol]                       0x0800e378   Section        0  stm32u5xx_ll_usb.o(.text.USB_EnableGlobalInt)
+    [Anonymous Symbol]                       0x0800e38c   Section        0  stm32u5xx_ll_usb.o(.text.USB_FlushRxFifo)
+    [Anonymous Symbol]                       0x0800e400   Section        0  stm32u5xx_ll_usb.o(.text.USB_FlushTxFifo)
+    [Anonymous Symbol]                       0x0800e47c   Section        0  stm32u5xx_ll_usb.o(.text.USB_GetDevSpeed)
+    [Anonymous Symbol]                       0x0800e4c8   Section        0  stm32u5xx_ll_usb.o(.text.USB_GetMode)
+    [Anonymous Symbol]                       0x0800e4d8   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllInEpInterrupt)
+    [Anonymous Symbol]                       0x0800e4fc   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllOutEpInterrupt)
+    [Anonymous Symbol]                       0x0800e520   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevInEPInterrupt)
+    [Anonymous Symbol]                       0x0800e570   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadDevOutEPInterrupt)
+    [Anonymous Symbol]                       0x0800e5a0   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadInterrupts)
+    [Anonymous Symbol]                       0x0800e5bc   Section        0  stm32u5xx_ll_usb.o(.text.USB_ReadPacket)
+    [Anonymous Symbol]                       0x0800e670   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetCurrentMode)
+    [Anonymous Symbol]                       0x0800e750   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetDevAddress)
+    [Anonymous Symbol]                       0x0800e788   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetDevSpeed)
+    [Anonymous Symbol]                       0x0800e7ac   Section        0  stm32u5xx_ll_usb.o(.text.USB_SetTurnaroundTime)
+    [Anonymous Symbol]                       0x0800e968   Section        0  stm32u5xx_ll_usb.o(.text.USB_WritePacket)
+    [Anonymous Symbol]                       0x0800e9ec   Section        0  stm32u5xx_it.o(.text.UsageFault_Handler)
+    __NVIC_EnableIRQ                         0x0800e9f1   Thumb Code    48  stm32u5xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    [Anonymous Symbol]                       0x0800e9f0   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_EnableIRQ)
+    __NVIC_GetPriorityGrouping               0x0800ea21   Thumb Code    16  stm32u5xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    [Anonymous Symbol]                       0x0800ea20   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_GetPriorityGrouping)
+    __NVIC_SetPriority                       0x0800ea31   Thumb Code    66  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    [Anonymous Symbol]                       0x0800ea30   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriority)
+    __NVIC_SetPriorityGrouping               0x0800ea75   Thumb Code    60  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x0800ea74   Section        0  stm32u5xx_hal_cortex.o(.text.__NVIC_SetPriorityGrouping)
+    [Anonymous Symbol]                       0x0800eab0   Section        0  stm32u5xx_it.o(.text.fault_save)
+    [Anonymous Symbol]                       0x0800eb24   Section        0  stm32u5xx_nucleo.o(.text.fputc)
+    [Anonymous Symbol]                       0x0800eb58   Section        0  main.o(.text.main)
+    [Anonymous Symbol]                       0x0800ec20   Section        0  cmsis_os2.o(.text.osDelay)
+    [Anonymous Symbol]                       0x0800ec50   Section        0  cmsis_os2.o(.text.osKernelInitialize)
+    [Anonymous Symbol]                       0x0800eca4   Section        0  cmsis_os2.o(.text.osKernelStart)
+    [Anonymous Symbol]                       0x0800ecfc   Section        0  cmsis_os2.o(.text.osThreadNew)
+    prvAddCurrentTaskToDelayedList           0x0800ee5d   Thumb Code   270  tasks.o(.text.prvAddCurrentTaskToDelayedList)
+    [Anonymous Symbol]                       0x0800ee5c   Section        0  tasks.o(.text.prvAddCurrentTaskToDelayedList)
+    prvAddNewTaskToReadyList                 0x0800ef6d   Thumb Code   350  tasks.o(.text.prvAddNewTaskToReadyList)
+    [Anonymous Symbol]                       0x0800ef6c   Section        0  tasks.o(.text.prvAddNewTaskToReadyList)
+    prvCheckForValidListAndQueue             0x0800f0cd   Thumb Code   162  timers.o(.text.prvCheckForValidListAndQueue)
+    [Anonymous Symbol]                       0x0800f0cc   Section        0  timers.o(.text.prvCheckForValidListAndQueue)
+    prvCheckTasksWaitingTermination          0x0800f171   Thumb Code    90  tasks.o(.text.prvCheckTasksWaitingTermination)
+    [Anonymous Symbol]                       0x0800f170   Section        0  tasks.o(.text.prvCheckTasksWaitingTermination)
+    prvCopyDataFromQueue                     0x0800f1cd   Thumb Code    66  queue.o(.text.prvCopyDataFromQueue)
+    [Anonymous Symbol]                       0x0800f1cc   Section        0  queue.o(.text.prvCopyDataFromQueue)
+    prvCreateIdleTasks                       0x0800f211   Thumb Code   216  tasks.o(.text.prvCreateIdleTasks)
+    [Anonymous Symbol]                       0x0800f210   Section        0  tasks.o(.text.prvCreateIdleTasks)
+    prvCreateStaticTask                      0x0800f2e9   Thumb Code   170  tasks.o(.text.prvCreateStaticTask)
+    [Anonymous Symbol]                       0x0800f2e8   Section        0  tasks.o(.text.prvCreateStaticTask)
+    prvCreateTask                            0x0800f395   Thumb Code   142  tasks.o(.text.prvCreateTask)
+    [Anonymous Symbol]                       0x0800f394   Section        0  tasks.o(.text.prvCreateTask)
+    prvDeleteTCB                             0x0800f425   Thumb Code    80  tasks.o(.text.prvDeleteTCB)
+    [Anonymous Symbol]                       0x0800f424   Section        0  tasks.o(.text.prvDeleteTCB)
+    prvGetNextExpireTime                     0x0800f475   Thumb Code    64  timers.o(.text.prvGetNextExpireTime)
+    [Anonymous Symbol]                       0x0800f474   Section        0  timers.o(.text.prvGetNextExpireTime)
+    prvHeapInit                              0x0800f4b5   Thumb Code   170  heap_4.o(.text.prvHeapInit)
+    [Anonymous Symbol]                       0x0800f4b4   Section        0  heap_4.o(.text.prvHeapInit)
+    prvIdleTask                              0x0800f561   Thumb Code    38  tasks.o(.text.prvIdleTask)
+    [Anonymous Symbol]                       0x0800f560   Section        0  tasks.o(.text.prvIdleTask)
+    prvInitialiseNewQueue                    0x0800f589   Thumb Code    72  queue.o(.text.prvInitialiseNewQueue)
+    [Anonymous Symbol]                       0x0800f588   Section        0  queue.o(.text.prvInitialiseNewQueue)
+    prvInitialiseNewTask                     0x0800f5d1   Thumb Code   268  tasks.o(.text.prvInitialiseNewTask)
+    [Anonymous Symbol]                       0x0800f5d0   Section        0  tasks.o(.text.prvInitialiseNewTask)
+    prvInitialiseTaskLists                   0x0800f6dd   Thumb Code   142  tasks.o(.text.prvInitialiseTaskLists)
+    [Anonymous Symbol]                       0x0800f6dc   Section        0  tasks.o(.text.prvInitialiseTaskLists)
+    prvInsertBlockIntoFreeList               0x0800f76d   Thumb Code   282  heap_4.o(.text.prvInsertBlockIntoFreeList)
+    [Anonymous Symbol]                       0x0800f76c   Section        0  heap_4.o(.text.prvInsertBlockIntoFreeList)
+    prvInsertTimerInActiveList               0x0800f889   Thumb Code   134  timers.o(.text.prvInsertTimerInActiveList)
+    [Anonymous Symbol]                       0x0800f888   Section        0  timers.o(.text.prvInsertTimerInActiveList)
+    prvIsQueueEmpty                          0x0800f911   Thumb Code    40  queue.o(.text.prvIsQueueEmpty)
+    [Anonymous Symbol]                       0x0800f910   Section        0  queue.o(.text.prvIsQueueEmpty)
+    prvProcessExpiredTimer                   0x0800f939   Thumb Code    84  timers.o(.text.prvProcessExpiredTimer)
+    [Anonymous Symbol]                       0x0800f938   Section        0  timers.o(.text.prvProcessExpiredTimer)
+    prvProcessReceivedCommands               0x0800f98d   Thumb Code   378  timers.o(.text.prvProcessReceivedCommands)
+    [Anonymous Symbol]                       0x0800f98c   Section        0  timers.o(.text.prvProcessReceivedCommands)
+    prvProcessTimerOrBlockTask               0x0800fb09   Thumb Code   136  timers.o(.text.prvProcessTimerOrBlockTask)
+    [Anonymous Symbol]                       0x0800fb08   Section        0  timers.o(.text.prvProcessTimerOrBlockTask)
+    prvReloadTimer                           0x0800fb91   Thumb Code    52  timers.o(.text.prvReloadTimer)
+    [Anonymous Symbol]                       0x0800fb90   Section        0  timers.o(.text.prvReloadTimer)
+    prvResetNextTaskUnblockTime              0x0800fbc5   Thumb Code    60  tasks.o(.text.prvResetNextTaskUnblockTime)
+    [Anonymous Symbol]                       0x0800fbc4   Section        0  tasks.o(.text.prvResetNextTaskUnblockTime)
+    prvSampleTimeNow                         0x0800fc01   Thumb Code    68  timers.o(.text.prvSampleTimeNow)
+    [Anonymous Symbol]                       0x0800fc00   Section        0  timers.o(.text.prvSampleTimeNow)
+    prvSwitchTimerLists                      0x0800fc45   Thumb Code    82  timers.o(.text.prvSwitchTimerLists)
+    [Anonymous Symbol]                       0x0800fc44   Section        0  timers.o(.text.prvSwitchTimerLists)
+    prvTaskExitError                         0x0800fc99   Thumb Code    50  port.o(.text.prvTaskExitError)
+    [Anonymous Symbol]                       0x0800fc98   Section        0  port.o(.text.prvTaskExitError)
+    prvTimerTask                             0x0800fccd   Thumb Code    30  timers.o(.text.prvTimerTask)
+    [Anonymous Symbol]                       0x0800fccc   Section        0  timers.o(.text.prvTimerTask)
+    prvUnlockQueue                           0x0800fced   Thumb Code   174  queue.o(.text.prvUnlockQueue)
+    [Anonymous Symbol]                       0x0800fcec   Section        0  queue.o(.text.prvUnlockQueue)
+    [Anonymous Symbol]                       0x0800fd9c   Section        0  heap_4.o(.text.pvPortMalloc)
+    [Anonymous Symbol]                       0x08010054   Section        0  port.o(.text.pxPortInitialiseStack)
+    [Anonymous Symbol]                       0x08010160   Section        0  portasm.o(.text.ulSetInterruptMask)
+    [Anonymous Symbol]                       0x08010178   Section        0  list.o(.text.uxListRemove)
+    [Anonymous Symbol]                       0x080101c0   Section        0  tasks.o(.text.vApplicationGetIdleTaskMemory)
+    [Anonymous Symbol]                       0x080101ec   Section        0  tasks.o(.text.vApplicationGetTimerTaskMemory)
+    [Anonymous Symbol]                       0x08010218   Section        0  portasm.o(.text.vClearInterruptMask)
+    [Anonymous Symbol]                       0x08010228   Section        0  list.o(.text.vListInitialise)
+    [Anonymous Symbol]                       0x08010258   Section        0  list.o(.text.vListInitialiseItem)
+    [Anonymous Symbol]                       0x08010268   Section        0  list.o(.text.vListInsert)
+    [Anonymous Symbol]                       0x080102d4   Section        0  port.o(.text.vPortEnterCritical)
+    [Anonymous Symbol]                       0x080102f4   Section        0  port.o(.text.vPortExitCritical)
+    [Anonymous Symbol]                       0x0801032c   Section        0  heap_4.o(.text.vPortFree)
+    __tagsym$$used.0                         0x0801040c   Number         0  port.o(.text.vPortSVCHandler_C)
+    [Anonymous Symbol]                       0x0801040c   Section        0  port.o(.text.vPortSVCHandler_C)
+    [Anonymous Symbol]                       0x08010440   Section        0  port.o(.text.vPortSetupTimerInterrupt)
+    [Anonymous Symbol]                       0x08010488   Section        0  port.o(.text.vPortYield)
+    [Anonymous Symbol]                       0x080104a0   Section        0  queue.o(.text.vQueueAddToRegistry)
+    [Anonymous Symbol]                       0x0801054c   Section        0  queue.o(.text.vQueueWaitForMessageRestricted)
+    [Anonymous Symbol]                       0x080105b0   Section        0  portasm.o(.text.vRestoreContextOfFirstTask)
+    [Anonymous Symbol]                       0x080105e0   Section        0  portasm.o(.text.vStartFirstTask)
+    [Anonymous Symbol]                       0x08010600   Section        0  tasks.o(.text.vTaskDelay)
+    [Anonymous Symbol]                       0x08010650   Section        0  tasks.o(.text.vTaskInternalSetTimeOutState)
+    [Anonymous Symbol]                       0x08010674   Section        0  tasks.o(.text.vTaskMissedYield)
+    [Anonymous Symbol]                       0x08010684   Section        0  tasks.o(.text.vTaskPlaceOnEventList)
+    [Anonymous Symbol]                       0x080106b8   Section        0  tasks.o(.text.vTaskPlaceOnEventListRestricted)
+    [Anonymous Symbol]                       0x0801072c   Section        0  tasks.o(.text.vTaskStartScheduler)
+    [Anonymous Symbol]                       0x080107a0   Section        0  tasks.o(.text.vTaskSuspendAll)
+    __tagsym$$used.0                         0x080107b0   Number         0  tasks.o(.text.vTaskSwitchContext)
+    [Anonymous Symbol]                       0x080107b0   Section        0  tasks.o(.text.vTaskSwitchContext)
+    [Anonymous Symbol]                       0x0801087c   Section        0  port.o(.text.xPortStartScheduler)
+    [Anonymous Symbol]                       0x080109b8   Section        0  port.o(.text.xPortSysTickHandler)
+    [Anonymous Symbol]                       0x080109e8   Section        0  queue.o(.text.xQueueGenericCreateStatic)
+    [Anonymous Symbol]                       0x08010a88   Section        0  queue.o(.text.xQueueGenericReset)
+    [Anonymous Symbol]                       0x08010b64   Section        0  queue.o(.text.xQueueReceive)
+    [Anonymous Symbol]                       0x08010cf4   Section        0  tasks.o(.text.xTaskCheckForTimeOut)
+    [Anonymous Symbol]                       0x08010dd4   Section        0  tasks.o(.text.xTaskCreate)
+    [Anonymous Symbol]                       0x08010e28   Section        0  tasks.o(.text.xTaskCreateStatic)
+    [Anonymous Symbol]                       0x08010e84   Section        0  tasks.o(.text.xTaskGetSchedulerState)
+    [Anonymous Symbol]                       0x08010ebc   Section        0  tasks.o(.text.xTaskGetTickCount)
+    [Anonymous Symbol]                       0x08010ed0   Section        0  tasks.o(.text.xTaskIncrementTick)
+    [Anonymous Symbol]                       0x08011148   Section        0  tasks.o(.text.xTaskRemoveFromEventList)
+    [Anonymous Symbol]                       0x080112ec   Section        0  tasks.o(.text.xTaskResumeAll)
+    [Anonymous Symbol]                       0x08011524   Section        0  timers.o(.text.xTimerCreateTimerTask)
+    i.__0printf                              0x080115ac   Section        0  printfa.o(i.__0printf)
+    i.__scatterload_copy                     0x080115cc   Section       14  handlers.o(i.__scatterload_copy)
+    i.__scatterload_null                     0x080115da   Section        2  handlers.o(i.__scatterload_null)
+    i.__scatterload_zeroinit                 0x080115dc   Section       14  handlers.o(i.__scatterload_zeroinit)
+    _fp_digits                               0x080115ed   Thumb Code   366  printfa.o(i._fp_digits)
+    i._fp_digits                             0x080115ec   Section        0  printfa.o(i._fp_digits)
+    _printf_core                             0x08011771   Thumb Code  1744  printfa.o(i._printf_core)
+    i._printf_core                           0x08011770   Section        0  printfa.o(i._printf_core)
+    _printf_post_padding                     0x08011e4d   Thumb Code    36  printfa.o(i._printf_post_padding)
+    i._printf_post_padding                   0x08011e4c   Section        0  printfa.o(i._printf_post_padding)
+    _printf_pre_padding                      0x08011e71   Thumb Code    46  printfa.o(i._printf_pre_padding)
+    i._printf_pre_padding                    0x08011e70   Section        0  printfa.o(i._printf_pre_padding)
+    BSP_PB_Init.BUTTON_EXTI_LINE             0x08011eb8   Data           4  stm32u5xx_nucleo.o(.rodata.BSP_PB_Init.BUTTON_EXTI_LINE)
+    [Anonymous Symbol]                       0x08011eb8   Section        0  stm32u5xx_nucleo.o(.rodata.BSP_PB_Init.BUTTON_EXTI_LINE)
+    BUTTON_IRQn                              0x08011ebc   Data           1  stm32u5xx_nucleo.o(.rodata.BUTTON_IRQn)
+    [Anonymous Symbol]                       0x08011ebc   Section        0  stm32u5xx_nucleo.o(.rodata.BUTTON_IRQn)
+    BUTTON_PIN                               0x08011ebe   Data           2  stm32u5xx_nucleo.o(.rodata.BUTTON_PIN)
+    [Anonymous Symbol]                       0x08011ebe   Section        0  stm32u5xx_nucleo.o(.rodata.BUTTON_PIN)
+    LED_PIN                                  0x08011ec0   Data           6  stm32u5xx_nucleo.o(.rodata.LED_PIN)
+    [Anonymous Symbol]                       0x08011ec0   Section        0  stm32u5xx_nucleo.o(.rodata.LED_PIN)
+    LPGPIO_Map                               0x08011ec8   Data         128  stm32u5xx_hal_gpio.o(.rodata.LPGPIO_Map)
+    [Anonymous Symbol]                       0x08011ec8   Section        0  stm32u5xx_hal_gpio.o(.rodata.LPGPIO_Map)
+    .L.str                                   0x08011fc4   Data          27  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08011fc4   Section        0  main.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08011fdf   Section        0  app_freertos.o(.rodata.str1.1)
+    .L.str.4                                 0x08011feb   Data          16  usbd_desc.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08011feb   Section        0  usbd_desc.o(.rodata.str1.1)
+    .L.str.1                                 0x08011ffb   Data          33  usbd_desc.o(.rodata.str1.1)
+    .L.str                                   0x0801201c   Data          33  usbd_desc.o(.rodata.str1.1)
+    .L.str.3                                 0x0801203d   Data          13  usbd_desc.o(.rodata.str1.1)
+    .L.str.2                                 0x0801204a   Data          19  usbd_desc.o(.rodata.str1.1)
+    .L.str.4                                 0x0801205d   Data           5  usbd_core_ex.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x0801205d   Section        0  usbd_core_ex.o(.rodata.str1.1)
+    .L.str.2                                 0x08012060   Data           2  usbd_core_ex.o(.rodata.str1.1)
+    .L.str.3                                 0x08012062   Data           9  usbd_core_ex.o(.rodata.str1.1)
+    .L.str                                   0x0801206b   Data           8  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_SOF                   0x08012073   Data          12  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_SetSpeed              0x0801207f   Data          17  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_DevConnected          0x08012090   Data          21  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_DevDisconnected       0x080120a5   Data          24  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_Stop                     0x080120b5   Data          10  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_Suspend               0x080120bd   Data          16  usbd_core_ex.o(.rodata.str1.1)
+    .L.str.1                                 0x080120cd   Data          22  usbd_core_ex.o(.rodata.str1.1)
+    .L.str.5                                 0x080120e3   Data          21  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_Resume                0x080120f8   Data          15  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_IsoOUTIncomplete      0x08012107   Data          25  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_ClrClassConfig           0x08012120   Data          20  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_LL_Reset                 0x0801213e   Data          14  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_Init                     0x0801214c   Data          10  usbd_core_ex.o(.rodata.str1.1)
+    .L__func__.USBD_Start                    0x08012156   Data          11  usbd_core_ex.o(.rodata.str1.1)
+    .L.str                                   0x08012161   Data           5  tasks.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08012161   Section        0  tasks.o(.rodata.str1.1)
+    .L.str.1                                 0x08012166   Data           5  timers.o(.rodata.str1.1)
+    [Anonymous Symbol]                       0x08012166   Section        0  timers.o(.rodata.str1.1)
+    .L.str                                   0x0801216b   Data           8  timers.o(.rodata.str1.1)
+    uxTopUsedPriority                        0x08012174   Data           4  tasks.o(.rodata.uxTopUsedPriority)
+    [Anonymous Symbol]                       0x08012174   Section        0  tasks.o(.rodata.uxTopUsedPriority)
     .data                                    0x20000000   Section        4  stdout.o(.data)
     BSP_PB_Init.BSP_BUTTON_PRIO              0x20000020   Data           4  stm32u5xx_nucleo.o(.data.BSP_PB_Init.BSP_BUTTON_PRIO)
     [Anonymous Symbol]                       0x20000020   Section        0  stm32u5xx_nucleo.o(.data.BSP_PB_Init.BSP_BUTTON_PRIO)
@@ -7064,152 +7061,152 @@ Image Symbol Table
     USBD_AUDIO_ConfigStrDescriptor           0x0800a795   Thumb Code    78  usbd_desc.o(.text.USBD_AUDIO_ConfigStrDescriptor)
     USBD_AUDIO_DeviceDescriptor              0x0800a9a5   Thumb Code    26  usbd_desc.o(.text.USBD_AUDIO_DeviceDescriptor)
     USBD_AUDIO_InterfaceStrDescriptor        0x0800ab5d   Thumb Code    78  usbd_desc.o(.text.USBD_AUDIO_InterfaceStrDescriptor)
-    USBD_AUDIO_LangIDStrDescriptor           0x0800ace1   Thumb Code    26  usbd_desc.o(.text.USBD_AUDIO_LangIDStrDescriptor)
-    USBD_AUDIO_ManufacturerStrDescriptor     0x0800acfd   Thumb Code    40  usbd_desc.o(.text.USBD_AUDIO_ManufacturerStrDescriptor)
-    USBD_AUDIO_ProductStrDescriptor          0x0800ad25   Thumb Code    78  usbd_desc.o(.text.USBD_AUDIO_ProductStrDescriptor)
-    USBD_AUDIO_RegisterInterface             0x0800ad75   Thumb Code    54  usbd_audio.o(.text.USBD_AUDIO_RegisterInterface)
-    USBD_AUDIO_SerialStrDescriptor           0x0800ae19   Thumb Code    32  usbd_desc.o(.text.USBD_AUDIO_SerialStrDescriptor)
-    USBD_ClrClassConfig                      0x0800b191   Thumb Code    74  usbd_core_ex.o(.text.USBD_ClrClassConfig)
-    USBD_CtlContinueRx                       0x0800b21d   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueRx)
-    USBD_CtlContinueSendData                 0x0800b241   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
-    USBD_CtlError                            0x0800b265   Thumb Code    28  usbd_ctlreq.o(.text.USBD_CtlError)
-    USBD_CtlPrepareRx                        0x0800b281   Thumb Code    62  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
-    USBD_CtlReceiveStatus                    0x0800b2c1   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
-    USBD_CtlSendData                         0x0800b2e5   Thumb Code    58  usbd_ioreq.o(.text.USBD_CtlSendData)
-    USBD_CtlSendStatus                       0x0800b321   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlSendStatus)
-    USBD_GetString                           0x0800b5fd   Thumb Code   130  usbd_ctlreq.o(.text.USBD_GetString)
-    USBD_Init                                0x0800b681   Thumb Code   180  usbd_core_ex.o(.text.USBD_Init)
-    USBD_LL_ClearStallEP                     0x0800b735   Thumb Code    30  usbd_conf.o(.text.USBD_LL_ClearStallEP)
-    USBD_LL_CloseEP                          0x0800b755   Thumb Code    98  usbd_conf.o(.text.USBD_LL_CloseEP)
-    USBD_LL_DataInStage                      0x0800b7b9   Thumb Code   292  usbd_core_ex.o(.text.USBD_LL_DataInStage)
-    USBD_LL_DataOutStage                     0x0800b8dd   Thumb Code   210  usbd_core_ex.o(.text.USBD_LL_DataOutStage)
-    USBD_LL_DevConnected                     0x0800b9b1   Thumb Code    56  usbd_core_ex.o(.text.USBD_LL_DevConnected)
-    USBD_LL_DevDisconnected                  0x0800b9e9   Thumb Code    76  usbd_core_ex.o(.text.USBD_LL_DevDisconnected)
-    USBD_LL_FlushEP                          0x0800ba35   Thumb Code    30  usbd_conf.o(.text.USBD_LL_FlushEP)
-    USBD_LL_GetRxDataSize                    0x0800ba55   Thumb Code    28  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
-    USBD_LL_Init                             0x0800ba71   Thumb Code    94  usbd_conf.o(.text.USBD_LL_Init)
-    USBD_LL_IsStallEP                        0x0800bad1   Thumb Code    90  usbd_conf.o(.text.USBD_LL_IsStallEP)
-    USBD_LL_IsoINIncomplete                  0x0800bb2d   Thumb Code    58  usbd_core_ex.o(.text.USBD_LL_IsoINIncomplete)
-    USBD_LL_IsoOUTIncomplete                 0x0800bb69   Thumb Code   102  usbd_core_ex.o(.text.USBD_LL_IsoOUTIncomplete)
-    USBD_LL_OpenEP                           0x0800bbd1   Thumb Code    46  usbd_conf.o(.text.USBD_LL_OpenEP)
-    USBD_LL_PrepareReceive                   0x0800bc01   Thumb Code    42  usbd_conf.o(.text.USBD_LL_PrepareReceive)
-    USBD_LL_Reset                            0x0800bc2d   Thumb Code   128  usbd_core_ex.o(.text.USBD_LL_Reset)
-    USBD_LL_Resume                           0x0800bcad   Thumb Code    66  usbd_core_ex.o(.text.USBD_LL_Resume)
-    USBD_LL_SOF                              0x0800bcf1   Thumb Code    94  usbd_core_ex.o(.text.USBD_LL_SOF)
-    USBD_LL_SetSpeed                         0x0800bd51   Thumb Code    68  usbd_core_ex.o(.text.USBD_LL_SetSpeed)
-    USBD_LL_SetUSBAddress                    0x0800bd95   Thumb Code    30  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
-    USBD_LL_SetupStage                       0x0800bdb5   Thumb Code   130  usbd_core_ex.o(.text.USBD_LL_SetupStage)
-    USBD_LL_StallEP                          0x0800bf55   Thumb Code    30  usbd_conf.o(.text.USBD_LL_StallEP)
-    USBD_LL_Start                            0x0800bf75   Thumb Code    22  usbd_conf.o(.text.USBD_LL_Start)
-    USBD_LL_Suspend                          0x0800bf8d   Thumb Code    74  usbd_core_ex.o(.text.USBD_LL_Suspend)
-    USBD_LL_Transmit                         0x0800bfd9   Thumb Code    42  usbd_conf.o(.text.USBD_LL_Transmit)
-    USBD_ParseSetupRequest                   0x0800c005   Thumb Code    68  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
-    USBD_RegisterClass                       0x0800c049   Thumb Code    88  usbd_core_ex.o(.text.USBD_RegisterClass)
-    USBD_RunTestMode                         0x0800c0a1   Thumb Code    10  usbd_core_ex.o(.text.USBD_RunTestMode)
-    USBD_SetClassConfig                      0x0800c139   Thumb Code   106  usbd_core_ex.o(.text.USBD_SetClassConfig)
-    USBD_Start                               0x0800c305   Thumb Code    62  usbd_core_ex.o(.text.USBD_Start)
-    USBD_StdDevReq                           0x0800c345   Thumb Code   188  usbd_ctlreq.o(.text.USBD_StdDevReq)
-    USBD_StdEPReq                            0x0800c401   Thumb Code   822  usbd_ctlreq.o(.text.USBD_StdEPReq)
-    USBD_StdItfReq                           0x0800c739   Thumb Code   152  usbd_ctlreq.o(.text.USBD_StdItfReq)
-    USBD_error_handler                       0x0800c7d1   Thumb Code     8  main.o(.text.USBD_error_handler)
-    USB_AUDIO_GetConfigDescriptor            0x0800c7d9   Thumb Code    30  usbd_audio_10_config_descriptors.o(.text.USB_AUDIO_GetConfigDescriptor)
-    USB_ActivateEndpoint                     0x0800c7f9   Thumb Code   222  stm32u5xx_ll_usb.o(.text.USB_ActivateEndpoint)
-    USB_ActivateSetup                        0x0800c8d9   Thumb Code    44  stm32u5xx_ll_usb.o(.text.USB_ActivateSetup)
-    USB_AudioStreamingFeatureUnitInit        0x0800d335   Thumb Code   290  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitInit)
-    USB_AudioStreamingInitializeDataBuffer   0x0800d559   Thumb Code    52  audio_usb_nodes.o(.text.USB_AudioStreamingInitializeDataBuffer)
-    USB_AudioStreamingOutputInit             0x0800d679   Thumb Code   254  audio_usb_nodes.o(.text.USB_AudioStreamingOutputInit)
-    USB_CoreInit                             0x0800d779   Thumb Code   100  stm32u5xx_ll_usb.o(.text.USB_CoreInit)
-    USB_DeactivateEndpoint                   0x0800d865   Thumb Code   312  stm32u5xx_ll_usb.o(.text.USB_DeactivateEndpoint)
-    USB_DevConnect                           0x0800d99d   Thumb Code    42  stm32u5xx_ll_usb.o(.text.USB_DevConnect)
-    USB_DevDisconnect                        0x0800d9c9   Thumb Code    42  stm32u5xx_ll_usb.o(.text.USB_DevDisconnect)
-    USB_DevInit                              0x0800d9f5   Thumb Code   614  stm32u5xx_ll_usb.o(.text.USB_DevInit)
-    USB_DisableGlobalInt                     0x0800dc5d   Thumb Code    20  stm32u5xx_ll_usb.o(.text.USB_DisableGlobalInt)
-    USB_EP0_OutStart                         0x0800dc71   Thumb Code   158  stm32u5xx_ll_usb.o(.text.USB_EP0_OutStart)
-    USB_EPClearStall                         0x0800dd11   Thumb Code   160  stm32u5xx_ll_usb.o(.text.USB_EPClearStall)
-    USB_EPSetStall                           0x0800ddb1   Thumb Code   168  stm32u5xx_ll_usb.o(.text.USB_EPSetStall)
-    USB_EPStartXfer                          0x0800de59   Thumb Code  1018  stm32u5xx_ll_usb.o(.text.USB_EPStartXfer)
-    USB_EPStopXfer                           0x0800e255   Thumb Code   442  stm32u5xx_ll_usb.o(.text.USB_EPStopXfer)
-    USB_EnableGlobalInt                      0x0800e411   Thumb Code    20  stm32u5xx_ll_usb.o(.text.USB_EnableGlobalInt)
-    USB_FlushRxFifo                          0x0800e425   Thumb Code   116  stm32u5xx_ll_usb.o(.text.USB_FlushRxFifo)
-    USB_FlushTxFifo                          0x0800e499   Thumb Code   122  stm32u5xx_ll_usb.o(.text.USB_FlushTxFifo)
-    USB_GetDevSpeed                          0x0800e515   Thumb Code    76  stm32u5xx_ll_usb.o(.text.USB_GetDevSpeed)
-    USB_GetMode                              0x0800e561   Thumb Code    16  stm32u5xx_ll_usb.o(.text.USB_GetMode)
-    USB_ReadDevAllInEpInterrupt              0x0800e571   Thumb Code    36  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllInEpInterrupt)
-    USB_ReadDevAllOutEpInterrupt             0x0800e595   Thumb Code    36  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllOutEpInterrupt)
-    USB_ReadDevInEPInterrupt                 0x0800e5b9   Thumb Code    78  stm32u5xx_ll_usb.o(.text.USB_ReadDevInEPInterrupt)
-    USB_ReadDevOutEPInterrupt                0x0800e609   Thumb Code    46  stm32u5xx_ll_usb.o(.text.USB_ReadDevOutEPInterrupt)
-    USB_ReadInterrupts                       0x0800e639   Thumb Code    26  stm32u5xx_ll_usb.o(.text.USB_ReadInterrupts)
-    USB_ReadPacket                           0x0800e655   Thumb Code   180  stm32u5xx_ll_usb.o(.text.USB_ReadPacket)
-    USB_SetCurrentMode                       0x0800e709   Thumb Code   222  stm32u5xx_ll_usb.o(.text.USB_SetCurrentMode)
-    USB_SetDevAddress                        0x0800e7e9   Thumb Code    54  stm32u5xx_ll_usb.o(.text.USB_SetDevAddress)
-    USB_SetDevSpeed                          0x0800e821   Thumb Code    34  stm32u5xx_ll_usb.o(.text.USB_SetDevSpeed)
-    USB_SetTurnaroundTime                    0x0800e845   Thumb Code   442  stm32u5xx_ll_usb.o(.text.USB_SetTurnaroundTime)
-    USB_WritePacket                          0x0800ea01   Thumb Code   130  stm32u5xx_ll_usb.o(.text.USB_WritePacket)
-    UsageFault_Handler                       0x0800ea85   Thumb Code     4  stm32u5xx_it.o(.text.UsageFault_Handler)
-    fault_save                               0x0800eb49   Thumb Code   116  stm32u5xx_it.o(.text.fault_save)
-    fputc                                    0x0800ebbd   Thumb Code    50  stm32u5xx_nucleo.o(.text.fputc)
-    main                                     0x0800ebf1   Thumb Code   200  main.o(.text.main)
-    osDelay                                  0x0800ecb9   Thumb Code    48  cmsis_os2.o(.text.osDelay)
-    osKernelInitialize                       0x0800ece9   Thumb Code    82  cmsis_os2.o(.text.osKernelInitialize)
-    osKernelStart                            0x0800ed3d   Thumb Code    88  cmsis_os2.o(.text.osKernelStart)
-    osThreadNew                              0x0800ed95   Thumb Code   350  cmsis_os2.o(.text.osThreadNew)
-    pvPortMalloc                             0x0800fe35   Thumb Code   696  heap_4.o(.text.pvPortMalloc)
-    pxPortInitialiseStack                    0x080100ed   Thumb Code   266  port.o(.text.pxPortInitialiseStack)
-    ulSetInterruptMask                       0x080101f9   Thumb Code    22  portasm.o(.text.ulSetInterruptMask)
-    uxListRemove                             0x08010211   Thumb Code    72  list.o(.text.uxListRemove)
-    vApplicationGetIdleTaskMemory            0x08010259   Thumb Code    44  tasks.o(.text.vApplicationGetIdleTaskMemory)
-    vApplicationGetTimerTaskMemory           0x08010285   Thumb Code    42  tasks.o(.text.vApplicationGetTimerTaskMemory)
-    vClearInterruptMask                      0x080102b1   Thumb Code    14  portasm.o(.text.vClearInterruptMask)
-    vListInitialise                          0x080102c1   Thumb Code    46  list.o(.text.vListInitialise)
-    vListInitialiseItem                      0x080102f1   Thumb Code    14  list.o(.text.vListInitialiseItem)
-    vListInsert                              0x08010301   Thumb Code   106  list.o(.text.vListInsert)
-    vPortEnterCritical                       0x0801036d   Thumb Code    30  port.o(.text.vPortEnterCritical)
-    vPortExitCritical                        0x0801038d   Thumb Code    54  port.o(.text.vPortExitCritical)
-    vPortFree                                0x080103c5   Thumb Code   222  heap_4.o(.text.vPortFree)
-    vPortSVCHandler_C                        0x080104a5   Thumb Code    50  port.o(.text.vPortSVCHandler_C)
-    vPortSetupTimerInterrupt                 0x080104d9   Thumb Code    70  port.o(.text.vPortSetupTimerInterrupt)
-    vPortYield                               0x08010521   Thumb Code    24  port.o(.text.vPortYield)
-    vQueueAddToRegistry                      0x08010539   Thumb Code   170  queue.o(.text.vQueueAddToRegistry)
-    vQueueWaitForMessageRestricted           0x080105e5   Thumb Code   100  queue.o(.text.vQueueWaitForMessageRestricted)
-    vRestoreContextOfFirstTask               0x08010649   Thumb Code    44  portasm.o(.text.vRestoreContextOfFirstTask)
-    vStartFirstTask                          0x08010679   Thumb Code    26  portasm.o(.text.vStartFirstTask)
-    vTaskDelay                               0x08010699   Thumb Code    80  tasks.o(.text.vTaskDelay)
-    vTaskInternalSetTimeOutState             0x080106e9   Thumb Code    36  tasks.o(.text.vTaskInternalSetTimeOutState)
-    vTaskMissedYield                         0x0801070d   Thumb Code    14  tasks.o(.text.vTaskMissedYield)
-    vTaskPlaceOnEventList                    0x0801071d   Thumb Code    52  tasks.o(.text.vTaskPlaceOnEventList)
-    vTaskPlaceOnEventListRestricted          0x08010751   Thumb Code   114  tasks.o(.text.vTaskPlaceOnEventListRestricted)
-    vTaskStartScheduler                      0x080107c5   Thumb Code   116  tasks.o(.text.vTaskStartScheduler)
-    vTaskSuspendAll                          0x08010839   Thumb Code    16  tasks.o(.text.vTaskSuspendAll)
-    vTaskSwitchContext                       0x08010849   Thumb Code   202  tasks.o(.text.vTaskSwitchContext)
-    xPortStartScheduler                      0x08010915   Thumb Code   314  port.o(.text.xPortStartScheduler)
-    xPortSysTickHandler                      0x08010a51   Thumb Code    46  port.o(.text.xPortSysTickHandler)
-    xQueueGenericCreateStatic                0x08010a81   Thumb Code   158  queue.o(.text.xQueueGenericCreateStatic)
-    xQueueGenericReset                       0x08010b21   Thumb Code   218  queue.o(.text.xQueueGenericReset)
-    xQueueReceive                            0x08010bfd   Thumb Code   398  queue.o(.text.xQueueReceive)
-    xTaskCheckForTimeOut                     0x08010d8d   Thumb Code   224  tasks.o(.text.xTaskCheckForTimeOut)
-    xTaskCreate                              0x08010e6d   Thumb Code    82  tasks.o(.text.xTaskCreate)
-    xTaskCreateStatic                        0x08010ec1   Thumb Code    92  tasks.o(.text.xTaskCreateStatic)
-    xTaskGetSchedulerState                   0x08010f1d   Thumb Code    56  tasks.o(.text.xTaskGetSchedulerState)
-    xTaskGetTickCount                        0x08010f55   Thumb Code    20  tasks.o(.text.xTaskGetTickCount)
-    xTaskIncrementTick                       0x08010f69   Thumb Code   630  tasks.o(.text.xTaskIncrementTick)
-    xTaskRemoveFromEventList                 0x080111e1   Thumb Code   420  tasks.o(.text.xTaskRemoveFromEventList)
-    xTaskResumeAll                           0x08011385   Thumb Code   566  tasks.o(.text.xTaskResumeAll)
-    xTimerCreateTimerTask                    0x080115bd   Thumb Code   134  timers.o(.text.xTimerCreateTimerTask)
-    __0printf                                0x08011645   Thumb Code    22  printfa.o(i.__0printf)
-    __1printf                                0x08011645   Thumb Code     0  printfa.o(i.__0printf)
-    __2printf                                0x08011645   Thumb Code     0  printfa.o(i.__0printf)
-    __c89printf                              0x08011645   Thumb Code     0  printfa.o(i.__0printf)
-    printf                                   0x08011645   Thumb Code     0  printfa.o(i.__0printf)
-    __scatterload_copy                       0x08011665   Thumb Code    14  handlers.o(i.__scatterload_copy)
-    __scatterload_null                       0x08011673   Thumb Code     2  handlers.o(i.__scatterload_null)
-    __scatterload_zeroinit                   0x08011675   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
-    AHBPrescTable                            0x08011f36   Data          16  system_stm32u5xx.o(.rodata.AHBPrescTable)
-    APBPrescTable                            0x08011f46   Data           8  system_stm32u5xx.o(.rodata.APBPrescTable)
-    MSIRangeTable                            0x08011fe0   Data          64  system_stm32u5xx.o(.rodata.MSIRangeTable)
-    UARTPrescTable                           0x08012020   Data          24  stm32u5xx_hal_uart.o(.rodata.UARTPrescTable)
-    defaultTask_attributes                   0x08012038   Data          36  app_freertos.o(.rodata.defaultTask_attributes)
-    Region$$Table$$Base                      0x08012224   Number         0  anon$$obj.o(Region$$Table)
-    Region$$Table$$Limit                     0x08012244   Number         0  anon$$obj.o(Region$$Table)
+    USBD_AUDIO_LangIDStrDescriptor           0x0800ac89   Thumb Code    26  usbd_desc.o(.text.USBD_AUDIO_LangIDStrDescriptor)
+    USBD_AUDIO_ManufacturerStrDescriptor     0x0800aca5   Thumb Code    40  usbd_desc.o(.text.USBD_AUDIO_ManufacturerStrDescriptor)
+    USBD_AUDIO_ProductStrDescriptor          0x0800accd   Thumb Code    78  usbd_desc.o(.text.USBD_AUDIO_ProductStrDescriptor)
+    USBD_AUDIO_RegisterInterface             0x0800ad1d   Thumb Code    54  usbd_audio.o(.text.USBD_AUDIO_RegisterInterface)
+    USBD_AUDIO_SerialStrDescriptor           0x0800adc1   Thumb Code    32  usbd_desc.o(.text.USBD_AUDIO_SerialStrDescriptor)
+    USBD_ClrClassConfig                      0x0800b125   Thumb Code    74  usbd_core_ex.o(.text.USBD_ClrClassConfig)
+    USBD_CtlContinueRx                       0x0800b1b1   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueRx)
+    USBD_CtlContinueSendData                 0x0800b1d5   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlContinueSendData)
+    USBD_CtlError                            0x0800b1f9   Thumb Code    28  usbd_ctlreq.o(.text.USBD_CtlError)
+    USBD_CtlPrepareRx                        0x0800b215   Thumb Code    62  usbd_ioreq.o(.text.USBD_CtlPrepareRx)
+    USBD_CtlReceiveStatus                    0x0800b255   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlReceiveStatus)
+    USBD_CtlSendData                         0x0800b279   Thumb Code    58  usbd_ioreq.o(.text.USBD_CtlSendData)
+    USBD_CtlSendStatus                       0x0800b2b5   Thumb Code    34  usbd_ioreq.o(.text.USBD_CtlSendStatus)
+    USBD_GetString                           0x0800b591   Thumb Code   130  usbd_ctlreq.o(.text.USBD_GetString)
+    USBD_Init                                0x0800b615   Thumb Code   180  usbd_core_ex.o(.text.USBD_Init)
+    USBD_LL_ClearStallEP                     0x0800b6c9   Thumb Code    30  usbd_conf.o(.text.USBD_LL_ClearStallEP)
+    USBD_LL_CloseEP                          0x0800b6e9   Thumb Code    98  usbd_conf.o(.text.USBD_LL_CloseEP)
+    USBD_LL_DataInStage                      0x0800b74d   Thumb Code   292  usbd_core_ex.o(.text.USBD_LL_DataInStage)
+    USBD_LL_DataOutStage                     0x0800b871   Thumb Code   210  usbd_core_ex.o(.text.USBD_LL_DataOutStage)
+    USBD_LL_DevConnected                     0x0800b945   Thumb Code    56  usbd_core_ex.o(.text.USBD_LL_DevConnected)
+    USBD_LL_DevDisconnected                  0x0800b97d   Thumb Code    76  usbd_core_ex.o(.text.USBD_LL_DevDisconnected)
+    USBD_LL_FlushEP                          0x0800b9c9   Thumb Code    30  usbd_conf.o(.text.USBD_LL_FlushEP)
+    USBD_LL_GetRxDataSize                    0x0800b9e9   Thumb Code    28  usbd_conf.o(.text.USBD_LL_GetRxDataSize)
+    USBD_LL_Init                             0x0800ba05   Thumb Code    96  usbd_conf.o(.text.USBD_LL_Init)
+    USBD_LL_IsStallEP                        0x0800ba65   Thumb Code    90  usbd_conf.o(.text.USBD_LL_IsStallEP)
+    USBD_LL_IsoINIncomplete                  0x0800bac1   Thumb Code    58  usbd_core_ex.o(.text.USBD_LL_IsoINIncomplete)
+    USBD_LL_IsoOUTIncomplete                 0x0800bafd   Thumb Code   102  usbd_core_ex.o(.text.USBD_LL_IsoOUTIncomplete)
+    USBD_LL_OpenEP                           0x0800bb65   Thumb Code    46  usbd_conf.o(.text.USBD_LL_OpenEP)
+    USBD_LL_PrepareReceive                   0x0800bb95   Thumb Code    42  usbd_conf.o(.text.USBD_LL_PrepareReceive)
+    USBD_LL_Reset                            0x0800bbc1   Thumb Code   128  usbd_core_ex.o(.text.USBD_LL_Reset)
+    USBD_LL_Resume                           0x0800bc41   Thumb Code    66  usbd_core_ex.o(.text.USBD_LL_Resume)
+    USBD_LL_SOF                              0x0800bc85   Thumb Code    94  usbd_core_ex.o(.text.USBD_LL_SOF)
+    USBD_LL_SetSpeed                         0x0800bce5   Thumb Code    68  usbd_core_ex.o(.text.USBD_LL_SetSpeed)
+    USBD_LL_SetUSBAddress                    0x0800bd29   Thumb Code    30  usbd_conf.o(.text.USBD_LL_SetUSBAddress)
+    USBD_LL_SetupStage                       0x0800bd49   Thumb Code   130  usbd_core_ex.o(.text.USBD_LL_SetupStage)
+    USBD_LL_StallEP                          0x0800bee9   Thumb Code    30  usbd_conf.o(.text.USBD_LL_StallEP)
+    USBD_LL_Start                            0x0800bf09   Thumb Code    22  usbd_conf.o(.text.USBD_LL_Start)
+    USBD_LL_Suspend                          0x0800bf21   Thumb Code    74  usbd_core_ex.o(.text.USBD_LL_Suspend)
+    USBD_LL_Transmit                         0x0800bf6d   Thumb Code    42  usbd_conf.o(.text.USBD_LL_Transmit)
+    USBD_ParseSetupRequest                   0x0800bf99   Thumb Code    68  usbd_ctlreq.o(.text.USBD_ParseSetupRequest)
+    USBD_RegisterClass                       0x0800bfdd   Thumb Code    88  usbd_core_ex.o(.text.USBD_RegisterClass)
+    USBD_RunTestMode                         0x0800c035   Thumb Code    10  usbd_core_ex.o(.text.USBD_RunTestMode)
+    USBD_SetClassConfig                      0x0800c0cd   Thumb Code    62  usbd_core_ex.o(.text.USBD_SetClassConfig)
+    USBD_Start                               0x0800c26d   Thumb Code    62  usbd_core_ex.o(.text.USBD_Start)
+    USBD_StdDevReq                           0x0800c2ad   Thumb Code   188  usbd_ctlreq.o(.text.USBD_StdDevReq)
+    USBD_StdEPReq                            0x0800c369   Thumb Code   822  usbd_ctlreq.o(.text.USBD_StdEPReq)
+    USBD_StdItfReq                           0x0800c6a1   Thumb Code   152  usbd_ctlreq.o(.text.USBD_StdItfReq)
+    USBD_error_handler                       0x0800c739   Thumb Code     8  main.o(.text.USBD_error_handler)
+    USB_AUDIO_GetConfigDescriptor            0x0800c741   Thumb Code    30  usbd_audio_10_config_descriptors.o(.text.USB_AUDIO_GetConfigDescriptor)
+    USB_ActivateEndpoint                     0x0800c761   Thumb Code   222  stm32u5xx_ll_usb.o(.text.USB_ActivateEndpoint)
+    USB_ActivateSetup                        0x0800c841   Thumb Code    44  stm32u5xx_ll_usb.o(.text.USB_ActivateSetup)
+    USB_AudioStreamingFeatureUnitInit        0x0800d29d   Thumb Code   290  audio_usb_nodes.o(.text.USB_AudioStreamingFeatureUnitInit)
+    USB_AudioStreamingInitializeDataBuffer   0x0800d4c1   Thumb Code    52  audio_usb_nodes.o(.text.USB_AudioStreamingInitializeDataBuffer)
+    USB_AudioStreamingOutputInit             0x0800d5e1   Thumb Code   254  audio_usb_nodes.o(.text.USB_AudioStreamingOutputInit)
+    USB_CoreInit                             0x0800d6e1   Thumb Code   100  stm32u5xx_ll_usb.o(.text.USB_CoreInit)
+    USB_DeactivateEndpoint                   0x0800d7cd   Thumb Code   312  stm32u5xx_ll_usb.o(.text.USB_DeactivateEndpoint)
+    USB_DevConnect                           0x0800d905   Thumb Code    42  stm32u5xx_ll_usb.o(.text.USB_DevConnect)
+    USB_DevDisconnect                        0x0800d931   Thumb Code    42  stm32u5xx_ll_usb.o(.text.USB_DevDisconnect)
+    USB_DevInit                              0x0800d95d   Thumb Code   614  stm32u5xx_ll_usb.o(.text.USB_DevInit)
+    USB_DisableGlobalInt                     0x0800dbc5   Thumb Code    20  stm32u5xx_ll_usb.o(.text.USB_DisableGlobalInt)
+    USB_EP0_OutStart                         0x0800dbd9   Thumb Code   158  stm32u5xx_ll_usb.o(.text.USB_EP0_OutStart)
+    USB_EPClearStall                         0x0800dc79   Thumb Code   160  stm32u5xx_ll_usb.o(.text.USB_EPClearStall)
+    USB_EPSetStall                           0x0800dd19   Thumb Code   168  stm32u5xx_ll_usb.o(.text.USB_EPSetStall)
+    USB_EPStartXfer                          0x0800ddc1   Thumb Code  1018  stm32u5xx_ll_usb.o(.text.USB_EPStartXfer)
+    USB_EPStopXfer                           0x0800e1bd   Thumb Code   442  stm32u5xx_ll_usb.o(.text.USB_EPStopXfer)
+    USB_EnableGlobalInt                      0x0800e379   Thumb Code    20  stm32u5xx_ll_usb.o(.text.USB_EnableGlobalInt)
+    USB_FlushRxFifo                          0x0800e38d   Thumb Code   116  stm32u5xx_ll_usb.o(.text.USB_FlushRxFifo)
+    USB_FlushTxFifo                          0x0800e401   Thumb Code   122  stm32u5xx_ll_usb.o(.text.USB_FlushTxFifo)
+    USB_GetDevSpeed                          0x0800e47d   Thumb Code    76  stm32u5xx_ll_usb.o(.text.USB_GetDevSpeed)
+    USB_GetMode                              0x0800e4c9   Thumb Code    16  stm32u5xx_ll_usb.o(.text.USB_GetMode)
+    USB_ReadDevAllInEpInterrupt              0x0800e4d9   Thumb Code    36  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllInEpInterrupt)
+    USB_ReadDevAllOutEpInterrupt             0x0800e4fd   Thumb Code    36  stm32u5xx_ll_usb.o(.text.USB_ReadDevAllOutEpInterrupt)
+    USB_ReadDevInEPInterrupt                 0x0800e521   Thumb Code    78  stm32u5xx_ll_usb.o(.text.USB_ReadDevInEPInterrupt)
+    USB_ReadDevOutEPInterrupt                0x0800e571   Thumb Code    46  stm32u5xx_ll_usb.o(.text.USB_ReadDevOutEPInterrupt)
+    USB_ReadInterrupts                       0x0800e5a1   Thumb Code    26  stm32u5xx_ll_usb.o(.text.USB_ReadInterrupts)
+    USB_ReadPacket                           0x0800e5bd   Thumb Code   180  stm32u5xx_ll_usb.o(.text.USB_ReadPacket)
+    USB_SetCurrentMode                       0x0800e671   Thumb Code   222  stm32u5xx_ll_usb.o(.text.USB_SetCurrentMode)
+    USB_SetDevAddress                        0x0800e751   Thumb Code    54  stm32u5xx_ll_usb.o(.text.USB_SetDevAddress)
+    USB_SetDevSpeed                          0x0800e789   Thumb Code    34  stm32u5xx_ll_usb.o(.text.USB_SetDevSpeed)
+    USB_SetTurnaroundTime                    0x0800e7ad   Thumb Code   442  stm32u5xx_ll_usb.o(.text.USB_SetTurnaroundTime)
+    USB_WritePacket                          0x0800e969   Thumb Code   130  stm32u5xx_ll_usb.o(.text.USB_WritePacket)
+    UsageFault_Handler                       0x0800e9ed   Thumb Code     4  stm32u5xx_it.o(.text.UsageFault_Handler)
+    fault_save                               0x0800eab1   Thumb Code   116  stm32u5xx_it.o(.text.fault_save)
+    fputc                                    0x0800eb25   Thumb Code    50  stm32u5xx_nucleo.o(.text.fputc)
+    main                                     0x0800eb59   Thumb Code   200  main.o(.text.main)
+    osDelay                                  0x0800ec21   Thumb Code    48  cmsis_os2.o(.text.osDelay)
+    osKernelInitialize                       0x0800ec51   Thumb Code    82  cmsis_os2.o(.text.osKernelInitialize)
+    osKernelStart                            0x0800eca5   Thumb Code    88  cmsis_os2.o(.text.osKernelStart)
+    osThreadNew                              0x0800ecfd   Thumb Code   350  cmsis_os2.o(.text.osThreadNew)
+    pvPortMalloc                             0x0800fd9d   Thumb Code   696  heap_4.o(.text.pvPortMalloc)
+    pxPortInitialiseStack                    0x08010055   Thumb Code   266  port.o(.text.pxPortInitialiseStack)
+    ulSetInterruptMask                       0x08010161   Thumb Code    22  portasm.o(.text.ulSetInterruptMask)
+    uxListRemove                             0x08010179   Thumb Code    72  list.o(.text.uxListRemove)
+    vApplicationGetIdleTaskMemory            0x080101c1   Thumb Code    44  tasks.o(.text.vApplicationGetIdleTaskMemory)
+    vApplicationGetTimerTaskMemory           0x080101ed   Thumb Code    42  tasks.o(.text.vApplicationGetTimerTaskMemory)
+    vClearInterruptMask                      0x08010219   Thumb Code    14  portasm.o(.text.vClearInterruptMask)
+    vListInitialise                          0x08010229   Thumb Code    46  list.o(.text.vListInitialise)
+    vListInitialiseItem                      0x08010259   Thumb Code    14  list.o(.text.vListInitialiseItem)
+    vListInsert                              0x08010269   Thumb Code   106  list.o(.text.vListInsert)
+    vPortEnterCritical                       0x080102d5   Thumb Code    30  port.o(.text.vPortEnterCritical)
+    vPortExitCritical                        0x080102f5   Thumb Code    54  port.o(.text.vPortExitCritical)
+    vPortFree                                0x0801032d   Thumb Code   222  heap_4.o(.text.vPortFree)
+    vPortSVCHandler_C                        0x0801040d   Thumb Code    50  port.o(.text.vPortSVCHandler_C)
+    vPortSetupTimerInterrupt                 0x08010441   Thumb Code    70  port.o(.text.vPortSetupTimerInterrupt)
+    vPortYield                               0x08010489   Thumb Code    24  port.o(.text.vPortYield)
+    vQueueAddToRegistry                      0x080104a1   Thumb Code   170  queue.o(.text.vQueueAddToRegistry)
+    vQueueWaitForMessageRestricted           0x0801054d   Thumb Code   100  queue.o(.text.vQueueWaitForMessageRestricted)
+    vRestoreContextOfFirstTask               0x080105b1   Thumb Code    44  portasm.o(.text.vRestoreContextOfFirstTask)
+    vStartFirstTask                          0x080105e1   Thumb Code    26  portasm.o(.text.vStartFirstTask)
+    vTaskDelay                               0x08010601   Thumb Code    80  tasks.o(.text.vTaskDelay)
+    vTaskInternalSetTimeOutState             0x08010651   Thumb Code    36  tasks.o(.text.vTaskInternalSetTimeOutState)
+    vTaskMissedYield                         0x08010675   Thumb Code    14  tasks.o(.text.vTaskMissedYield)
+    vTaskPlaceOnEventList                    0x08010685   Thumb Code    52  tasks.o(.text.vTaskPlaceOnEventList)
+    vTaskPlaceOnEventListRestricted          0x080106b9   Thumb Code   114  tasks.o(.text.vTaskPlaceOnEventListRestricted)
+    vTaskStartScheduler                      0x0801072d   Thumb Code   116  tasks.o(.text.vTaskStartScheduler)
+    vTaskSuspendAll                          0x080107a1   Thumb Code    16  tasks.o(.text.vTaskSuspendAll)
+    vTaskSwitchContext                       0x080107b1   Thumb Code   202  tasks.o(.text.vTaskSwitchContext)
+    xPortStartScheduler                      0x0801087d   Thumb Code   314  port.o(.text.xPortStartScheduler)
+    xPortSysTickHandler                      0x080109b9   Thumb Code    46  port.o(.text.xPortSysTickHandler)
+    xQueueGenericCreateStatic                0x080109e9   Thumb Code   158  queue.o(.text.xQueueGenericCreateStatic)
+    xQueueGenericReset                       0x08010a89   Thumb Code   218  queue.o(.text.xQueueGenericReset)
+    xQueueReceive                            0x08010b65   Thumb Code   398  queue.o(.text.xQueueReceive)
+    xTaskCheckForTimeOut                     0x08010cf5   Thumb Code   224  tasks.o(.text.xTaskCheckForTimeOut)
+    xTaskCreate                              0x08010dd5   Thumb Code    82  tasks.o(.text.xTaskCreate)
+    xTaskCreateStatic                        0x08010e29   Thumb Code    92  tasks.o(.text.xTaskCreateStatic)
+    xTaskGetSchedulerState                   0x08010e85   Thumb Code    56  tasks.o(.text.xTaskGetSchedulerState)
+    xTaskGetTickCount                        0x08010ebd   Thumb Code    20  tasks.o(.text.xTaskGetTickCount)
+    xTaskIncrementTick                       0x08010ed1   Thumb Code   630  tasks.o(.text.xTaskIncrementTick)
+    xTaskRemoveFromEventList                 0x08011149   Thumb Code   420  tasks.o(.text.xTaskRemoveFromEventList)
+    xTaskResumeAll                           0x080112ed   Thumb Code   566  tasks.o(.text.xTaskResumeAll)
+    xTimerCreateTimerTask                    0x08011525   Thumb Code   134  timers.o(.text.xTimerCreateTimerTask)
+    __0printf                                0x080115ad   Thumb Code    22  printfa.o(i.__0printf)
+    __1printf                                0x080115ad   Thumb Code     0  printfa.o(i.__0printf)
+    __2printf                                0x080115ad   Thumb Code     0  printfa.o(i.__0printf)
+    __c89printf                              0x080115ad   Thumb Code     0  printfa.o(i.__0printf)
+    printf                                   0x080115ad   Thumb Code     0  printfa.o(i.__0printf)
+    __scatterload_copy                       0x080115cd   Thumb Code    14  handlers.o(i.__scatterload_copy)
+    __scatterload_null                       0x080115db   Thumb Code     2  handlers.o(i.__scatterload_null)
+    __scatterload_zeroinit                   0x080115dd   Thumb Code    14  handlers.o(i.__scatterload_zeroinit)
+    AHBPrescTable                            0x08011e9e   Data          16  system_stm32u5xx.o(.rodata.AHBPrescTable)
+    APBPrescTable                            0x08011eae   Data           8  system_stm32u5xx.o(.rodata.APBPrescTable)
+    MSIRangeTable                            0x08011f48   Data          64  system_stm32u5xx.o(.rodata.MSIRangeTable)
+    UARTPrescTable                           0x08011f88   Data          24  stm32u5xx_hal_uart.o(.rodata.UARTPrescTable)
+    defaultTask_attributes                   0x08011fa0   Data          36  app_freertos.o(.rodata.defaultTask_attributes)
+    Region$$Table$$Base                      0x08012178   Number         0  anon$$obj.o(Region$$Table)
+    Region$$Table$$Limit                     0x08012198   Number         0  anon$$obj.o(Region$$Table)
     __stdout                                 0x20000000   Data           4  stdout.o(.data)
     AUDIO_Desc                               0x20000004   Data          28  usbd_desc.o(.data.AUDIO_Desc)
     COM_USART                                0x2000002c   Data           4  stm32u5xx_nucleo.o(.data.COM_USART)
@@ -7247,9 +7244,9 @@ Memory Map of the image
 
   Image Entry point : 0x08000239
 
-  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x00012390, Max: 0x00200000, ABSOLUTE)
+  Load Region LR_IROM1 (Base: 0x08000000, Size: 0x000122e0, Max: 0x00200000, ABSOLUTE)
 
-    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00012244, Max: 0x00200000, ABSOLUTE)
+    Execution Region ER_IROM1 (Exec base: 0x08000000, Load base: 0x08000000, Size: 0x00012198, Max: 0x00200000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
@@ -7517,391 +7514,388 @@ Memory Map of the image
     0x0800ab5a   0x0800ab5a   0x00000002   PAD
     0x0800ab5c   0x0800ab5c   0x0000004e   Code   RO         2089    .text.USBD_AUDIO_InterfaceStrDescriptor  usbd_desc.o
     0x0800abaa   0x0800abaa   0x00000002   PAD
-    0x0800abac   0x0800abac   0x00000122   Code   RO         2160    .text.USBD_AUDIO_IsoINIncomplete  usbd_audio.o
-    0x0800acce   0x0800acce   0x00000002   PAD
-    0x0800acd0   0x0800acd0   0x0000000e   Code   RO         2162    .text.USBD_AUDIO_IsoOutIncomplete  usbd_audio.o
-    0x0800acde   0x0800acde   0x00000002   PAD
-    0x0800ace0   0x0800ace0   0x0000001a   Code   RO         2079    .text.USBD_AUDIO_LangIDStrDescriptor  usbd_desc.o
-    0x0800acfa   0x0800acfa   0x00000002   PAD
-    0x0800acfc   0x0800acfc   0x00000028   Code   RO         2081    .text.USBD_AUDIO_ManufacturerStrDescriptor  usbd_desc.o
-    0x0800ad24   0x0800ad24   0x0000004e   Code   RO         2083    .text.USBD_AUDIO_ProductStrDescriptor  usbd_desc.o
-    0x0800ad72   0x0800ad72   0x00000002   PAD
-    0x0800ad74   0x0800ad74   0x00000036   Code   RO         2168    .text.USBD_AUDIO_RegisterInterface  usbd_audio.o
-    0x0800adaa   0x0800adaa   0x00000002   PAD
-    0x0800adac   0x0800adac   0x0000006c   Code   RO         2158    .text.USBD_AUDIO_SOF  usbd_audio.o
-    0x0800ae18   0x0800ae18   0x00000020   Code   RO         2085    .text.USBD_AUDIO_SerialStrDescriptor  usbd_desc.o
-    0x0800ae38   0x0800ae38   0x00000152   Code   RO         2172    .text.USBD_AUDIO_SetInterfaceAlternate  usbd_audio.o
-    0x0800af8a   0x0800af8a   0x00000002   PAD
-    0x0800af8c   0x0800af8c   0x00000204   Code   RO         2148    .text.USBD_AUDIO_Setup  usbd_audio.o
-    0x0800b190   0x0800b190   0x0000004a   Code   RO         2220    .text.USBD_ClrClassConfig  usbd_core_ex.o
-    0x0800b1da   0x0800b1da   0x00000002   PAD
-    0x0800b1dc   0x0800b1dc   0x00000040   Code   RO         2122    .text.USBD_ClrFeature  usbd_ctlreq.o
-    0x0800b21c   0x0800b21c   0x00000022   Code   RO         2191    .text.USBD_CtlContinueRx  usbd_ioreq.o
-    0x0800b23e   0x0800b23e   0x00000002   PAD
-    0x0800b240   0x0800b240   0x00000022   Code   RO         2187    .text.USBD_CtlContinueSendData  usbd_ioreq.o
-    0x0800b262   0x0800b262   0x00000002   PAD
-    0x0800b264   0x0800b264   0x0000001c   Code   RO         2124    .text.USBD_CtlError  usbd_ctlreq.o
-    0x0800b280   0x0800b280   0x0000003e   Code   RO         2189    .text.USBD_CtlPrepareRx  usbd_ioreq.o
-    0x0800b2be   0x0800b2be   0x00000002   PAD
-    0x0800b2c0   0x0800b2c0   0x00000022   Code   RO         2195    .text.USBD_CtlReceiveStatus  usbd_ioreq.o
-    0x0800b2e2   0x0800b2e2   0x00000002   PAD
-    0x0800b2e4   0x0800b2e4   0x0000003a   Code   RO         2185    .text.USBD_CtlSendData  usbd_ioreq.o
-    0x0800b31e   0x0800b31e   0x00000002   PAD
-    0x0800b320   0x0800b320   0x00000022   Code   RO         2193    .text.USBD_CtlSendStatus  usbd_ioreq.o
-    0x0800b342   0x0800b342   0x00000002   PAD
-    0x0800b344   0x0800b344   0x00000064   Code   RO         2116    .text.USBD_GetConfig  usbd_ctlreq.o
-    0x0800b3a8   0x0800b3a8   0x000001be   Code   RO         2110    .text.USBD_GetDescriptor  usbd_ctlreq.o
-    0x0800b566   0x0800b566   0x00000002   PAD
-    0x0800b568   0x0800b568   0x0000002e   Code   RO         2134    .text.USBD_GetLen   usbd_ctlreq.o
-    0x0800b596   0x0800b596   0x00000002   PAD
-    0x0800b598   0x0800b598   0x00000062   Code   RO         2118    .text.USBD_GetStatus  usbd_ctlreq.o
-    0x0800b5fa   0x0800b5fa   0x00000002   PAD
-    0x0800b5fc   0x0800b5fc   0x00000082   Code   RO         2132    .text.USBD_GetString  usbd_ctlreq.o
-    0x0800b67e   0x0800b67e   0x00000002   PAD
-    0x0800b680   0x0800b680   0x000000b4   Code   RO         2206    .text.USBD_Init     usbd_core_ex.o
-    0x0800b734   0x0800b734   0x0000001e   Code   RO         2056    .text.USBD_LL_ClearStallEP  usbd_conf.o
-    0x0800b752   0x0800b752   0x00000002   PAD
-    0x0800b754   0x0800b754   0x00000062   Code   RO         2050    .text.USBD_LL_CloseEP  usbd_conf.o
-    0x0800b7b6   0x0800b7b6   0x00000002   PAD
-    0x0800b7b8   0x0800b7b8   0x00000124   Code   RO         2226    .text.USBD_LL_DataInStage  usbd_core_ex.o
-    0x0800b8dc   0x0800b8dc   0x000000d2   Code   RO         2224    .text.USBD_LL_DataOutStage  usbd_core_ex.o
-    0x0800b9ae   0x0800b9ae   0x00000002   PAD
-    0x0800b9b0   0x0800b9b0   0x00000038   Code   RO         2242    .text.USBD_LL_DevConnected  usbd_core_ex.o
-    0x0800b9e8   0x0800b9e8   0x0000004c   Code   RO         2244    .text.USBD_LL_DevDisconnected  usbd_core_ex.o
-    0x0800ba34   0x0800ba34   0x0000001e   Code   RO         2052    .text.USBD_LL_FlushEP  usbd_conf.o
-    0x0800ba52   0x0800ba52   0x00000002   PAD
-    0x0800ba54   0x0800ba54   0x0000001c   Code   RO         2066    .text.USBD_LL_GetRxDataSize  usbd_conf.o
-    0x0800ba70   0x0800ba70   0x0000005e   Code   RO         2038    .text.USBD_LL_Init  usbd_conf.o
-    0x0800bace   0x0800bace   0x00000002   PAD
-    0x0800bad0   0x0800bad0   0x0000005a   Code   RO         2058    .text.USBD_LL_IsStallEP  usbd_conf.o
-    0x0800bb2a   0x0800bb2a   0x00000002   PAD
-    0x0800bb2c   0x0800bb2c   0x0000003a   Code   RO         2238    .text.USBD_LL_IsoINIncomplete  usbd_core_ex.o
-    0x0800bb66   0x0800bb66   0x00000002   PAD
-    0x0800bb68   0x0800bb68   0x00000066   Code   RO         2240    .text.USBD_LL_IsoOUTIncomplete  usbd_core_ex.o
-    0x0800bbce   0x0800bbce   0x00000002   PAD
-    0x0800bbd0   0x0800bbd0   0x0000002e   Code   RO         2048    .text.USBD_LL_OpenEP  usbd_conf.o
-    0x0800bbfe   0x0800bbfe   0x00000002   PAD
-    0x0800bc00   0x0800bc00   0x0000002a   Code   RO         2064    .text.USBD_LL_PrepareReceive  usbd_conf.o
-    0x0800bc2a   0x0800bc2a   0x00000002   PAD
-    0x0800bc2c   0x0800bc2c   0x00000080   Code   RO         2228    .text.USBD_LL_Reset  usbd_core_ex.o
-    0x0800bcac   0x0800bcac   0x00000042   Code   RO         2234    .text.USBD_LL_Resume  usbd_core_ex.o
-    0x0800bcee   0x0800bcee   0x00000002   PAD
-    0x0800bcf0   0x0800bcf0   0x0000005e   Code   RO         2236    .text.USBD_LL_SOF   usbd_core_ex.o
-    0x0800bd4e   0x0800bd4e   0x00000002   PAD
-    0x0800bd50   0x0800bd50   0x00000044   Code   RO         2230    .text.USBD_LL_SetSpeed  usbd_core_ex.o
-    0x0800bd94   0x0800bd94   0x0000001e   Code   RO         2060    .text.USBD_LL_SetUSBAddress  usbd_conf.o
-    0x0800bdb2   0x0800bdb2   0x00000002   PAD
-    0x0800bdb4   0x0800bdb4   0x00000082   Code   RO         2222    .text.USBD_LL_SetupStage  usbd_core_ex.o
-    0x0800be36   0x0800be36   0x00000002   PAD
-    0x0800be38   0x0800be38   0x0000011a   Code   RO         2040    .text.USBD_LL_Setup_Fifo  usbd_conf.o
-    0x0800bf52   0x0800bf52   0x00000002   PAD
-    0x0800bf54   0x0800bf54   0x0000001e   Code   RO         2054    .text.USBD_LL_StallEP  usbd_conf.o
-    0x0800bf72   0x0800bf72   0x00000002   PAD
-    0x0800bf74   0x0800bf74   0x00000016   Code   RO         2044    .text.USBD_LL_Start  usbd_conf.o
-    0x0800bf8a   0x0800bf8a   0x00000002   PAD
-    0x0800bf8c   0x0800bf8c   0x0000004a   Code   RO         2232    .text.USBD_LL_Suspend  usbd_core_ex.o
-    0x0800bfd6   0x0800bfd6   0x00000002   PAD
-    0x0800bfd8   0x0800bfd8   0x0000002a   Code   RO         2062    .text.USBD_LL_Transmit  usbd_conf.o
-    0x0800c002   0x0800c002   0x00000002   PAD
-    0x0800c004   0x0800c004   0x00000044   Code   RO         2130    .text.USBD_ParseSetupRequest  usbd_ctlreq.o
-    0x0800c048   0x0800c048   0x00000058   Code   RO         2210    .text.USBD_RegisterClass  usbd_core_ex.o
-    0x0800c0a0   0x0800c0a0   0x0000000a   Code   RO         2216    .text.USBD_RunTestMode  usbd_core_ex.o
-    0x0800c0aa   0x0800c0aa   0x00000002   PAD
-    0x0800c0ac   0x0800c0ac   0x0000008c   Code   RO         2112    .text.USBD_SetAddress  usbd_ctlreq.o
-    0x0800c138   0x0800c138   0x0000006a   Code   RO         2218    .text.USBD_SetClassConfig  usbd_core_ex.o
-    0x0800c1a2   0x0800c1a2   0x00000002   PAD
-    0x0800c1a4   0x0800c1a4   0x00000138   Code   RO         2114    .text.USBD_SetConfig  usbd_ctlreq.o
-    0x0800c2dc   0x0800c2dc   0x00000026   Code   RO         2120    .text.USBD_SetFeature  usbd_ctlreq.o
-    0x0800c302   0x0800c302   0x00000002   PAD
-    0x0800c304   0x0800c304   0x0000003e   Code   RO         2212    .text.USBD_Start    usbd_core_ex.o
-    0x0800c342   0x0800c342   0x00000002   PAD
-    0x0800c344   0x0800c344   0x000000bc   Code   RO         2108    .text.USBD_StdDevReq  usbd_ctlreq.o
-    0x0800c400   0x0800c400   0x00000336   Code   RO         2128    .text.USBD_StdEPReq  usbd_ctlreq.o
-    0x0800c736   0x0800c736   0x00000002   PAD
-    0x0800c738   0x0800c738   0x00000098   Code   RO         2126    .text.USBD_StdItfReq  usbd_ctlreq.o
-    0x0800c7d0   0x0800c7d0   0x00000008   Code   RO           27    .text.USBD_error_handler  main.o
-    0x0800c7d8   0x0800c7d8   0x0000001e   Code   RO         2360    .text.USB_AUDIO_GetConfigDescriptor  usbd_audio_10_config_descriptors.o
-    0x0800c7f6   0x0800c7f6   0x00000002   PAD
-    0x0800c7f8   0x0800c7f8   0x000000de   Code   RO         1678    .text.USB_ActivateEndpoint  stm32u5xx_ll_usb.o
-    0x0800c8d6   0x0800c8d6   0x00000002   PAD
-    0x0800c8d8   0x0800c8d8   0x0000002c   Code   RO         1720    .text.USB_ActivateSetup  stm32u5xx_ll_usb.o
-    0x0800c904   0x0800c904   0x0000000a   Code   RO         2330    .text.USB_AudioRecordingGetState  audio_usb_recording_session.o
-    0x0800c90e   0x0800c90e   0x00000002   PAD
-    0x0800c910   0x0800c910   0x0000015e   Code   RO         2326    .text.USB_AudioRecordingSessionCallback  audio_usb_recording_session.o
-    0x0800ca6e   0x0800ca6e   0x00000002   PAD
-    0x0800ca70   0x0800ca70   0x00000068   Code   RO         2324    .text.USB_AudioRecordingSessionDeInit  audio_usb_recording_session.o
-    0x0800cad8   0x0800cad8   0x0000007a   Code   RO         2342    .text.USB_AudioRecordingSessionStart  audio_usb_recording_session.o
-    0x0800cb52   0x0800cb52   0x00000002   PAD
-    0x0800cb54   0x0800cb54   0x00000042   Code   RO         2338    .text.USB_AudioRecordingSessionStop  audio_usb_recording_session.o
-    0x0800cb96   0x0800cb96   0x00000002   PAD
-    0x0800cb98   0x0800cb98   0x0000004e   Code   RO         2328    .text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting  audio_usb_recording_session.o
-    0x0800cbe6   0x0800cbe6   0x00000002   PAD
-    0x0800cbe8   0x0800cbe8   0x00000190   Code   RO         2332    .text.USB_AudioRecordingSofReceived  audio_usb_recording_session.o
-    0x0800cd78   0x0800cd78   0x00000072   Code   RO         2340    .text.USB_AudioRecordingSynchroInit  audio_usb_recording_session.o
-    0x0800cdea   0x0800cdea   0x00000002   PAD
-    0x0800cdec   0x0800cdec   0x000004d4   Code   RO         2344    .text.USB_AudioRecordingSynchroUpdate  audio_usb_recording_session.o
-    0x0800d2c0   0x0800d2c0   0x0000000e   Code   RO         2295    .text.USB_AudioStreamingFeatureUnitDInit  audio_usb_nodes.o
-    0x0800d2ce   0x0800d2ce   0x00000002   PAD
-    0x0800d2d0   0x0800d2d0   0x0000003a   Code   RO         2307    .text.USB_AudioStreamingFeatureUnitGetCurVolume  audio_usb_nodes.o
-    0x0800d30a   0x0800d30a   0x00000002   PAD
-    0x0800d30c   0x0800d30c   0x0000001a   Code   RO         2305    .text.USB_AudioStreamingFeatureUnitGetMute  audio_usb_nodes.o
-    0x0800d326   0x0800d326   0x00000002   PAD
-    0x0800d328   0x0800d328   0x0000000a   Code   RO         2303    .text.USB_AudioStreamingFeatureUnitGetStatus  audio_usb_nodes.o
-    0x0800d332   0x0800d332   0x00000002   PAD
-    0x0800d334   0x0800d334   0x00000122   Code   RO         2293    .text.USB_AudioStreamingFeatureUnitInit  audio_usb_nodes.o
-    0x0800d456   0x0800d456   0x00000002   PAD
-    0x0800d458   0x0800d458   0x00000064   Code   RO         2309    .text.USB_AudioStreamingFeatureUnitSetCurVolume  audio_usb_nodes.o
-    0x0800d4bc   0x0800d4bc   0x00000046   Code   RO         2301    .text.USB_AudioStreamingFeatureUnitSetMute  audio_usb_nodes.o
+    0x0800abac   0x0800abac   0x000000cc   Code   RO         2160    .text.USBD_AUDIO_IsoINIncomplete  usbd_audio.o
+    0x0800ac78   0x0800ac78   0x0000000e   Code   RO         2162    .text.USBD_AUDIO_IsoOutIncomplete  usbd_audio.o
+    0x0800ac86   0x0800ac86   0x00000002   PAD
+    0x0800ac88   0x0800ac88   0x0000001a   Code   RO         2079    .text.USBD_AUDIO_LangIDStrDescriptor  usbd_desc.o
+    0x0800aca2   0x0800aca2   0x00000002   PAD
+    0x0800aca4   0x0800aca4   0x00000028   Code   RO         2081    .text.USBD_AUDIO_ManufacturerStrDescriptor  usbd_desc.o
+    0x0800accc   0x0800accc   0x0000004e   Code   RO         2083    .text.USBD_AUDIO_ProductStrDescriptor  usbd_desc.o
+    0x0800ad1a   0x0800ad1a   0x00000002   PAD
+    0x0800ad1c   0x0800ad1c   0x00000036   Code   RO         2168    .text.USBD_AUDIO_RegisterInterface  usbd_audio.o
+    0x0800ad52   0x0800ad52   0x00000002   PAD
+    0x0800ad54   0x0800ad54   0x0000006c   Code   RO         2158    .text.USBD_AUDIO_SOF  usbd_audio.o
+    0x0800adc0   0x0800adc0   0x00000020   Code   RO         2085    .text.USBD_AUDIO_SerialStrDescriptor  usbd_desc.o
+    0x0800ade0   0x0800ade0   0x00000140   Code   RO         2172    .text.USBD_AUDIO_SetInterfaceAlternate  usbd_audio.o
+    0x0800af20   0x0800af20   0x00000204   Code   RO         2148    .text.USBD_AUDIO_Setup  usbd_audio.o
+    0x0800b124   0x0800b124   0x0000004a   Code   RO         2220    .text.USBD_ClrClassConfig  usbd_core_ex.o
+    0x0800b16e   0x0800b16e   0x00000002   PAD
+    0x0800b170   0x0800b170   0x00000040   Code   RO         2122    .text.USBD_ClrFeature  usbd_ctlreq.o
+    0x0800b1b0   0x0800b1b0   0x00000022   Code   RO         2191    .text.USBD_CtlContinueRx  usbd_ioreq.o
+    0x0800b1d2   0x0800b1d2   0x00000002   PAD
+    0x0800b1d4   0x0800b1d4   0x00000022   Code   RO         2187    .text.USBD_CtlContinueSendData  usbd_ioreq.o
+    0x0800b1f6   0x0800b1f6   0x00000002   PAD
+    0x0800b1f8   0x0800b1f8   0x0000001c   Code   RO         2124    .text.USBD_CtlError  usbd_ctlreq.o
+    0x0800b214   0x0800b214   0x0000003e   Code   RO         2189    .text.USBD_CtlPrepareRx  usbd_ioreq.o
+    0x0800b252   0x0800b252   0x00000002   PAD
+    0x0800b254   0x0800b254   0x00000022   Code   RO         2195    .text.USBD_CtlReceiveStatus  usbd_ioreq.o
+    0x0800b276   0x0800b276   0x00000002   PAD
+    0x0800b278   0x0800b278   0x0000003a   Code   RO         2185    .text.USBD_CtlSendData  usbd_ioreq.o
+    0x0800b2b2   0x0800b2b2   0x00000002   PAD
+    0x0800b2b4   0x0800b2b4   0x00000022   Code   RO         2193    .text.USBD_CtlSendStatus  usbd_ioreq.o
+    0x0800b2d6   0x0800b2d6   0x00000002   PAD
+    0x0800b2d8   0x0800b2d8   0x00000064   Code   RO         2116    .text.USBD_GetConfig  usbd_ctlreq.o
+    0x0800b33c   0x0800b33c   0x000001be   Code   RO         2110    .text.USBD_GetDescriptor  usbd_ctlreq.o
+    0x0800b4fa   0x0800b4fa   0x00000002   PAD
+    0x0800b4fc   0x0800b4fc   0x0000002e   Code   RO         2134    .text.USBD_GetLen   usbd_ctlreq.o
+    0x0800b52a   0x0800b52a   0x00000002   PAD
+    0x0800b52c   0x0800b52c   0x00000062   Code   RO         2118    .text.USBD_GetStatus  usbd_ctlreq.o
+    0x0800b58e   0x0800b58e   0x00000002   PAD
+    0x0800b590   0x0800b590   0x00000082   Code   RO         2132    .text.USBD_GetString  usbd_ctlreq.o
+    0x0800b612   0x0800b612   0x00000002   PAD
+    0x0800b614   0x0800b614   0x000000b4   Code   RO         2206    .text.USBD_Init     usbd_core_ex.o
+    0x0800b6c8   0x0800b6c8   0x0000001e   Code   RO         2056    .text.USBD_LL_ClearStallEP  usbd_conf.o
+    0x0800b6e6   0x0800b6e6   0x00000002   PAD
+    0x0800b6e8   0x0800b6e8   0x00000062   Code   RO         2050    .text.USBD_LL_CloseEP  usbd_conf.o
+    0x0800b74a   0x0800b74a   0x00000002   PAD
+    0x0800b74c   0x0800b74c   0x00000124   Code   RO         2226    .text.USBD_LL_DataInStage  usbd_core_ex.o
+    0x0800b870   0x0800b870   0x000000d2   Code   RO         2224    .text.USBD_LL_DataOutStage  usbd_core_ex.o
+    0x0800b942   0x0800b942   0x00000002   PAD
+    0x0800b944   0x0800b944   0x00000038   Code   RO         2242    .text.USBD_LL_DevConnected  usbd_core_ex.o
+    0x0800b97c   0x0800b97c   0x0000004c   Code   RO         2244    .text.USBD_LL_DevDisconnected  usbd_core_ex.o
+    0x0800b9c8   0x0800b9c8   0x0000001e   Code   RO         2052    .text.USBD_LL_FlushEP  usbd_conf.o
+    0x0800b9e6   0x0800b9e6   0x00000002   PAD
+    0x0800b9e8   0x0800b9e8   0x0000001c   Code   RO         2066    .text.USBD_LL_GetRxDataSize  usbd_conf.o
+    0x0800ba04   0x0800ba04   0x00000060   Code   RO         2038    .text.USBD_LL_Init  usbd_conf.o
+    0x0800ba64   0x0800ba64   0x0000005a   Code   RO         2058    .text.USBD_LL_IsStallEP  usbd_conf.o
+    0x0800babe   0x0800babe   0x00000002   PAD
+    0x0800bac0   0x0800bac0   0x0000003a   Code   RO         2238    .text.USBD_LL_IsoINIncomplete  usbd_core_ex.o
+    0x0800bafa   0x0800bafa   0x00000002   PAD
+    0x0800bafc   0x0800bafc   0x00000066   Code   RO         2240    .text.USBD_LL_IsoOUTIncomplete  usbd_core_ex.o
+    0x0800bb62   0x0800bb62   0x00000002   PAD
+    0x0800bb64   0x0800bb64   0x0000002e   Code   RO         2048    .text.USBD_LL_OpenEP  usbd_conf.o
+    0x0800bb92   0x0800bb92   0x00000002   PAD
+    0x0800bb94   0x0800bb94   0x0000002a   Code   RO         2064    .text.USBD_LL_PrepareReceive  usbd_conf.o
+    0x0800bbbe   0x0800bbbe   0x00000002   PAD
+    0x0800bbc0   0x0800bbc0   0x00000080   Code   RO         2228    .text.USBD_LL_Reset  usbd_core_ex.o
+    0x0800bc40   0x0800bc40   0x00000042   Code   RO         2234    .text.USBD_LL_Resume  usbd_core_ex.o
+    0x0800bc82   0x0800bc82   0x00000002   PAD
+    0x0800bc84   0x0800bc84   0x0000005e   Code   RO         2236    .text.USBD_LL_SOF   usbd_core_ex.o
+    0x0800bce2   0x0800bce2   0x00000002   PAD
+    0x0800bce4   0x0800bce4   0x00000044   Code   RO         2230    .text.USBD_LL_SetSpeed  usbd_core_ex.o
+    0x0800bd28   0x0800bd28   0x0000001e   Code   RO         2060    .text.USBD_LL_SetUSBAddress  usbd_conf.o
+    0x0800bd46   0x0800bd46   0x00000002   PAD
+    0x0800bd48   0x0800bd48   0x00000082   Code   RO         2222    .text.USBD_LL_SetupStage  usbd_core_ex.o
+    0x0800bdca   0x0800bdca   0x00000002   PAD
+    0x0800bdcc   0x0800bdcc   0x0000011a   Code   RO         2040    .text.USBD_LL_Setup_Fifo  usbd_conf.o
+    0x0800bee6   0x0800bee6   0x00000002   PAD
+    0x0800bee8   0x0800bee8   0x0000001e   Code   RO         2054    .text.USBD_LL_StallEP  usbd_conf.o
+    0x0800bf06   0x0800bf06   0x00000002   PAD
+    0x0800bf08   0x0800bf08   0x00000016   Code   RO         2044    .text.USBD_LL_Start  usbd_conf.o
+    0x0800bf1e   0x0800bf1e   0x00000002   PAD
+    0x0800bf20   0x0800bf20   0x0000004a   Code   RO         2232    .text.USBD_LL_Suspend  usbd_core_ex.o
+    0x0800bf6a   0x0800bf6a   0x00000002   PAD
+    0x0800bf6c   0x0800bf6c   0x0000002a   Code   RO         2062    .text.USBD_LL_Transmit  usbd_conf.o
+    0x0800bf96   0x0800bf96   0x00000002   PAD
+    0x0800bf98   0x0800bf98   0x00000044   Code   RO         2130    .text.USBD_ParseSetupRequest  usbd_ctlreq.o
+    0x0800bfdc   0x0800bfdc   0x00000058   Code   RO         2210    .text.USBD_RegisterClass  usbd_core_ex.o
+    0x0800c034   0x0800c034   0x0000000a   Code   RO         2216    .text.USBD_RunTestMode  usbd_core_ex.o
+    0x0800c03e   0x0800c03e   0x00000002   PAD
+    0x0800c040   0x0800c040   0x0000008c   Code   RO         2112    .text.USBD_SetAddress  usbd_ctlreq.o
+    0x0800c0cc   0x0800c0cc   0x0000003e   Code   RO         2218    .text.USBD_SetClassConfig  usbd_core_ex.o
+    0x0800c10a   0x0800c10a   0x00000002   PAD
+    0x0800c10c   0x0800c10c   0x00000138   Code   RO         2114    .text.USBD_SetConfig  usbd_ctlreq.o
+    0x0800c244   0x0800c244   0x00000026   Code   RO         2120    .text.USBD_SetFeature  usbd_ctlreq.o
+    0x0800c26a   0x0800c26a   0x00000002   PAD
+    0x0800c26c   0x0800c26c   0x0000003e   Code   RO         2212    .text.USBD_Start    usbd_core_ex.o
+    0x0800c2aa   0x0800c2aa   0x00000002   PAD
+    0x0800c2ac   0x0800c2ac   0x000000bc   Code   RO         2108    .text.USBD_StdDevReq  usbd_ctlreq.o
+    0x0800c368   0x0800c368   0x00000336   Code   RO         2128    .text.USBD_StdEPReq  usbd_ctlreq.o
+    0x0800c69e   0x0800c69e   0x00000002   PAD
+    0x0800c6a0   0x0800c6a0   0x00000098   Code   RO         2126    .text.USBD_StdItfReq  usbd_ctlreq.o
+    0x0800c738   0x0800c738   0x00000008   Code   RO           27    .text.USBD_error_handler  main.o
+    0x0800c740   0x0800c740   0x0000001e   Code   RO         2360    .text.USB_AUDIO_GetConfigDescriptor  usbd_audio_10_config_descriptors.o
+    0x0800c75e   0x0800c75e   0x00000002   PAD
+    0x0800c760   0x0800c760   0x000000de   Code   RO         1678    .text.USB_ActivateEndpoint  stm32u5xx_ll_usb.o
+    0x0800c83e   0x0800c83e   0x00000002   PAD
+    0x0800c840   0x0800c840   0x0000002c   Code   RO         1720    .text.USB_ActivateSetup  stm32u5xx_ll_usb.o
+    0x0800c86c   0x0800c86c   0x0000000a   Code   RO         2330    .text.USB_AudioRecordingGetState  audio_usb_recording_session.o
+    0x0800c876   0x0800c876   0x00000002   PAD
+    0x0800c878   0x0800c878   0x0000015e   Code   RO         2326    .text.USB_AudioRecordingSessionCallback  audio_usb_recording_session.o
+    0x0800c9d6   0x0800c9d6   0x00000002   PAD
+    0x0800c9d8   0x0800c9d8   0x00000068   Code   RO         2324    .text.USB_AudioRecordingSessionDeInit  audio_usb_recording_session.o
+    0x0800ca40   0x0800ca40   0x0000007a   Code   RO         2342    .text.USB_AudioRecordingSessionStart  audio_usb_recording_session.o
+    0x0800caba   0x0800caba   0x00000002   PAD
+    0x0800cabc   0x0800cabc   0x00000042   Code   RO         2338    .text.USB_AudioRecordingSessionStop  audio_usb_recording_session.o
+    0x0800cafe   0x0800cafe   0x00000002   PAD
+    0x0800cb00   0x0800cb00   0x0000004e   Code   RO         2328    .text.USB_AudioRecordingSetAudioStreamingInterfaceAlternateSetting  audio_usb_recording_session.o
+    0x0800cb4e   0x0800cb4e   0x00000002   PAD
+    0x0800cb50   0x0800cb50   0x00000190   Code   RO         2332    .text.USB_AudioRecordingSofReceived  audio_usb_recording_session.o
+    0x0800cce0   0x0800cce0   0x00000072   Code   RO         2340    .text.USB_AudioRecordingSynchroInit  audio_usb_recording_session.o
+    0x0800cd52   0x0800cd52   0x00000002   PAD
+    0x0800cd54   0x0800cd54   0x000004d4   Code   RO         2344    .text.USB_AudioRecordingSynchroUpdate  audio_usb_recording_session.o
+    0x0800d228   0x0800d228   0x0000000e   Code   RO         2295    .text.USB_AudioStreamingFeatureUnitDInit  audio_usb_nodes.o
+    0x0800d236   0x0800d236   0x00000002   PAD
+    0x0800d238   0x0800d238   0x0000003a   Code   RO         2307    .text.USB_AudioStreamingFeatureUnitGetCurVolume  audio_usb_nodes.o
+    0x0800d272   0x0800d272   0x00000002   PAD
+    0x0800d274   0x0800d274   0x0000001a   Code   RO         2305    .text.USB_AudioStreamingFeatureUnitGetMute  audio_usb_nodes.o
+    0x0800d28e   0x0800d28e   0x00000002   PAD
+    0x0800d290   0x0800d290   0x0000000a   Code   RO         2303    .text.USB_AudioStreamingFeatureUnitGetStatus  audio_usb_nodes.o
+    0x0800d29a   0x0800d29a   0x00000002   PAD
+    0x0800d29c   0x0800d29c   0x00000122   Code   RO         2293    .text.USB_AudioStreamingFeatureUnitInit  audio_usb_nodes.o
+    0x0800d3be   0x0800d3be   0x00000002   PAD
+    0x0800d3c0   0x0800d3c0   0x00000064   Code   RO         2309    .text.USB_AudioStreamingFeatureUnitSetCurVolume  audio_usb_nodes.o
+    0x0800d424   0x0800d424   0x00000046   Code   RO         2301    .text.USB_AudioStreamingFeatureUnitSetMute  audio_usb_nodes.o
+    0x0800d46a   0x0800d46a   0x00000002   PAD
+    0x0800d46c   0x0800d46c   0x00000040   Code   RO         2297    .text.USB_AudioStreamingFeatureUnitStart  audio_usb_nodes.o
+    0x0800d4ac   0x0800d4ac   0x00000014   Code   RO         2299    .text.USB_AudioStreamingFeatureUnitStop  audio_usb_nodes.o
+    0x0800d4c0   0x0800d4c0   0x00000034   Code   RO         2311    .text.USB_AudioStreamingInitializeDataBuffer  audio_usb_nodes.o
+    0x0800d4f4   0x0800d4f4   0x0000000e   Code   RO         2279    .text.USB_AudioStreamingInputOutputDeInit  audio_usb_nodes.o
     0x0800d502   0x0800d502   0x00000002   PAD
-    0x0800d504   0x0800d504   0x00000040   Code   RO         2297    .text.USB_AudioStreamingFeatureUnitStart  audio_usb_nodes.o
-    0x0800d544   0x0800d544   0x00000014   Code   RO         2299    .text.USB_AudioStreamingFeatureUnitStop  audio_usb_nodes.o
-    0x0800d558   0x0800d558   0x00000034   Code   RO         2311    .text.USB_AudioStreamingInitializeDataBuffer  audio_usb_nodes.o
-    0x0800d58c   0x0800d58c   0x0000000e   Code   RO         2279    .text.USB_AudioStreamingInputOutputDeInit  audio_usb_nodes.o
-    0x0800d59a   0x0800d59a   0x00000002   PAD
-    0x0800d59c   0x0800d59c   0x0000000c   Code   RO         2289    .text.USB_AudioStreamingInputOutputGetMaxPacketLength  audio_usb_nodes.o
-    0x0800d5a8   0x0800d5a8   0x0000000a   Code   RO         2291    .text.USB_AudioStreamingInputOutputGetState  audio_usb_nodes.o
-    0x0800d5b2   0x0800d5b2   0x00000002   PAD
-    0x0800d5b4   0x0800d5b4   0x00000030   Code   RO         2285    .text.USB_AudioStreamingInputOutputRestart  audio_usb_nodes.o
-    0x0800d5e4   0x0800d5e4   0x0000005c   Code   RO         2281    .text.USB_AudioStreamingInputOutputStart  audio_usb_nodes.o
-    0x0800d640   0x0800d640   0x00000014   Code   RO         2283    .text.USB_AudioStreamingInputOutputStop  audio_usb_nodes.o
-    0x0800d654   0x0800d654   0x00000024   Code   RO         2287    .text.USB_AudioStreamingOutputGetBuffer  audio_usb_nodes.o
-    0x0800d678   0x0800d678   0x000000fe   Code   RO         2277    .text.USB_AudioStreamingOutputInit  audio_usb_nodes.o
-    0x0800d776   0x0800d776   0x00000002   PAD
-    0x0800d778   0x0800d778   0x00000064   Code   RO         1654    .text.USB_CoreInit  stm32u5xx_ll_usb.o
-    0x0800d7dc   0x0800d7dc   0x00000088   Code   RO         1656    .text.USB_CoreReset  stm32u5xx_ll_usb.o
-    0x0800d864   0x0800d864   0x00000138   Code   RO         1682    .text.USB_DeactivateEndpoint  stm32u5xx_ll_usb.o
-    0x0800d99c   0x0800d99c   0x0000002a   Code   RO         1702    .text.USB_DevConnect  stm32u5xx_ll_usb.o
-    0x0800d9c6   0x0800d9c6   0x00000002   PAD
-    0x0800d9c8   0x0800d9c8   0x0000002a   Code   RO         1704    .text.USB_DevDisconnect  stm32u5xx_ll_usb.o
-    0x0800d9f2   0x0800d9f2   0x00000002   PAD
-    0x0800d9f4   0x0800d9f4   0x00000266   Code   RO         1668    .text.USB_DevInit   stm32u5xx_ll_usb.o
-    0x0800dc5a   0x0800dc5a   0x00000002   PAD
-    0x0800dc5c   0x0800dc5c   0x00000014   Code   RO         1662    .text.USB_DisableGlobalInt  stm32u5xx_ll_usb.o
-    0x0800dc70   0x0800dc70   0x0000009e   Code   RO         1722    .text.USB_EP0_OutStart  stm32u5xx_ll_usb.o
-    0x0800dd0e   0x0800dd0e   0x00000002   PAD
-    0x0800dd10   0x0800dd10   0x000000a0   Code   RO         1694    .text.USB_EPClearStall  stm32u5xx_ll_usb.o
-    0x0800ddb0   0x0800ddb0   0x000000a8   Code   RO         1692    .text.USB_EPSetStall  stm32u5xx_ll_usb.o
-    0x0800de58   0x0800de58   0x000003fa   Code   RO         1686    .text.USB_EPStartXfer  stm32u5xx_ll_usb.o
-    0x0800e252   0x0800e252   0x00000002   PAD
-    0x0800e254   0x0800e254   0x000001ba   Code   RO         1690    .text.USB_EPStopXfer  stm32u5xx_ll_usb.o
-    0x0800e40e   0x0800e40e   0x00000002   PAD
-    0x0800e410   0x0800e410   0x00000014   Code   RO         1660    .text.USB_EnableGlobalInt  stm32u5xx_ll_usb.o
-    0x0800e424   0x0800e424   0x00000074   Code   RO         1674    .text.USB_FlushRxFifo  stm32u5xx_ll_usb.o
-    0x0800e498   0x0800e498   0x0000007a   Code   RO         1672    .text.USB_FlushTxFifo  stm32u5xx_ll_usb.o
-    0x0800e512   0x0800e512   0x00000002   PAD
-    0x0800e514   0x0800e514   0x0000004c   Code   RO         1676    .text.USB_GetDevSpeed  stm32u5xx_ll_usb.o
-    0x0800e560   0x0800e560   0x00000010   Code   RO         1666    .text.USB_GetMode   stm32u5xx_ll_usb.o
-    0x0800e570   0x0800e570   0x00000024   Code   RO         1712    .text.USB_ReadDevAllInEpInterrupt  stm32u5xx_ll_usb.o
-    0x0800e594   0x0800e594   0x00000024   Code   RO         1710    .text.USB_ReadDevAllOutEpInterrupt  stm32u5xx_ll_usb.o
-    0x0800e5b8   0x0800e5b8   0x0000004e   Code   RO         1716    .text.USB_ReadDevInEPInterrupt  stm32u5xx_ll_usb.o
-    0x0800e606   0x0800e606   0x00000002   PAD
-    0x0800e608   0x0800e608   0x0000002e   Code   RO         1714    .text.USB_ReadDevOutEPInterrupt  stm32u5xx_ll_usb.o
-    0x0800e636   0x0800e636   0x00000002   PAD
-    0x0800e638   0x0800e638   0x0000001a   Code   RO         1706    .text.USB_ReadInterrupts  stm32u5xx_ll_usb.o
-    0x0800e652   0x0800e652   0x00000002   PAD
-    0x0800e654   0x0800e654   0x000000b4   Code   RO         1696    .text.USB_ReadPacket  stm32u5xx_ll_usb.o
-    0x0800e708   0x0800e708   0x000000de   Code   RO         1664    .text.USB_SetCurrentMode  stm32u5xx_ll_usb.o
-    0x0800e7e6   0x0800e7e6   0x00000002   PAD
-    0x0800e7e8   0x0800e7e8   0x00000036   Code   RO         1700    .text.USB_SetDevAddress  stm32u5xx_ll_usb.o
-    0x0800e81e   0x0800e81e   0x00000002   PAD
-    0x0800e820   0x0800e820   0x00000022   Code   RO         1670    .text.USB_SetDevSpeed  stm32u5xx_ll_usb.o
-    0x0800e842   0x0800e842   0x00000002   PAD
-    0x0800e844   0x0800e844   0x000001ba   Code   RO         1658    .text.USB_SetTurnaroundTime  stm32u5xx_ll_usb.o
-    0x0800e9fe   0x0800e9fe   0x00000002   PAD
-    0x0800ea00   0x0800ea00   0x00000082   Code   RO         1688    .text.USB_WritePacket  stm32u5xx_ll_usb.o
-    0x0800ea82   0x0800ea82   0x00000002   PAD
-    0x0800ea84   0x0800ea84   0x00000004   Code   RO          123    .text.UsageFault_Handler  stm32u5xx_it.o
-    0x0800ea88   0x0800ea88   0x00000030   Code   RO          243    .text.__NVIC_EnableIRQ  stm32u5xx_hal_cortex.o
-    0x0800eab8   0x0800eab8   0x00000010   Code   RO          235    .text.__NVIC_GetPriorityGrouping  stm32u5xx_hal_cortex.o
-    0x0800eac8   0x0800eac8   0x00000042   Code   RO          237    .text.__NVIC_SetPriority  stm32u5xx_hal_cortex.o
-    0x0800eb0a   0x0800eb0a   0x00000002   PAD
-    0x0800eb0c   0x0800eb0c   0x0000003c   Code   RO          231    .text.__NVIC_SetPriorityGrouping  stm32u5xx_hal_cortex.o
-    0x0800eb48   0x0800eb48   0x00000074   Code   RO          113    .text.fault_save    stm32u5xx_it.o
-    0x0800ebbc   0x0800ebbc   0x00000032   Code   RO          207    .text.fputc         stm32u5xx_nucleo.o
-    0x0800ebee   0x0800ebee   0x00000002   PAD
-    0x0800ebf0   0x0800ebf0   0x000000c8   Code   RO           19    .text.main          main.o
-    0x0800ecb8   0x0800ecb8   0x00000030   Code   RO         2990    .text.osDelay       cmsis_os2.o
-    0x0800ece8   0x0800ece8   0x00000052   Code   RO         2924    .text.osKernelInitialize  cmsis_os2.o
-    0x0800ed3a   0x0800ed3a   0x00000002   PAD
-    0x0800ed3c   0x0800ed3c   0x00000058   Code   RO         2932    .text.osKernelStart  cmsis_os2.o
-    0x0800ed94   0x0800ed94   0x0000015e   Code   RO         2954    .text.osThreadNew   cmsis_os2.o
-    0x0800eef2   0x0800eef2   0x00000002   PAD
-    0x0800eef4   0x0800eef4   0x0000010e   Code   RO         2622    .text.prvAddCurrentTaskToDelayedList  tasks.o
-    0x0800f002   0x0800f002   0x00000002   PAD
-    0x0800f004   0x0800f004   0x0000015e   Code   RO         2606    .text.prvAddNewTaskToReadyList  tasks.o
-    0x0800f162   0x0800f162   0x00000002   PAD
-    0x0800f164   0x0800f164   0x000000a2   Code   RO         2784    .text.prvCheckForValidListAndQueue  timers.o
-    0x0800f206   0x0800f206   0x00000002   PAD
-    0x0800f208   0x0800f208   0x0000005a   Code   RO         2656    .text.prvCheckTasksWaitingTermination  tasks.o
-    0x0800f262   0x0800f262   0x00000002   PAD
-    0x0800f264   0x0800f264   0x00000042   Code   RO         2487    .text.prvCopyDataFromQueue  queue.o
-    0x0800f2a6   0x0800f2a6   0x00000002   PAD
-    0x0800f2a8   0x0800f2a8   0x000000d8   Code   RO         2652    .text.prvCreateIdleTasks  tasks.o
-    0x0800f380   0x0800f380   0x000000aa   Code   RO         2604    .text.prvCreateStaticTask  tasks.o
-    0x0800f42a   0x0800f42a   0x00000002   PAD
-    0x0800f42c   0x0800f42c   0x0000008e   Code   RO         2610    .text.prvCreateTask  tasks.o
-    0x0800f4ba   0x0800f4ba   0x00000002   PAD
-    0x0800f4bc   0x0800f4bc   0x00000050   Code   RO         2616    .text.prvDeleteTCB  tasks.o
-    0x0800f50c   0x0800f50c   0x00000040   Code   RO         2830    .text.prvGetNextExpireTime  timers.o
-    0x0800f54c   0x0800f54c   0x000000aa   Code   RO         3093    .text.prvHeapInit   heap_4.o
-    0x0800f5f6   0x0800f5f6   0x00000002   PAD
-    0x0800f5f8   0x0800f5f8   0x00000026   Code   RO         2746    .text.prvIdleTask   tasks.o
-    0x0800f61e   0x0800f61e   0x00000002   PAD
-    0x0800f620   0x0800f620   0x00000048   Code   RO         2447    .text.prvInitialiseNewQueue  queue.o
-    0x0800f668   0x0800f668   0x0000010c   Code   RO         2742    .text.prvInitialiseNewTask  tasks.o
-    0x0800f774   0x0800f774   0x0000008e   Code   RO         2744    .text.prvInitialiseTaskLists  tasks.o
-    0x0800f802   0x0800f802   0x00000002   PAD
-    0x0800f804   0x0800f804   0x0000011a   Code   RO         3097    .text.prvInsertBlockIntoFreeList  heap_4.o
-    0x0800f91e   0x0800f91e   0x00000002   PAD
-    0x0800f920   0x0800f920   0x00000086   Code   RO         2844    .text.prvInsertTimerInActiveList  timers.o
-    0x0800f9a6   0x0800f9a6   0x00000002   PAD
-    0x0800f9a8   0x0800f9a8   0x00000028   Code   RO         2489    .text.prvIsQueueEmpty  queue.o
-    0x0800f9d0   0x0800f9d0   0x00000054   Code   RO         2838    .text.prvProcessExpiredTimer  timers.o
-    0x0800fa24   0x0800fa24   0x0000017a   Code   RO         2834    .text.prvProcessReceivedCommands  timers.o
-    0x0800fb9e   0x0800fb9e   0x00000002   PAD
-    0x0800fba0   0x0800fba0   0x00000088   Code   RO         2832    .text.prvProcessTimerOrBlockTask  timers.o
-    0x0800fc28   0x0800fc28   0x00000034   Code   RO         2842    .text.prvReloadTimer  timers.o
-    0x0800fc5c   0x0800fc5c   0x0000003c   Code   RO         2614    .text.prvResetNextTaskUnblockTime  tasks.o
-    0x0800fc98   0x0800fc98   0x00000044   Code   RO         2836    .text.prvSampleTimeNow  timers.o
-    0x0800fcdc   0x0800fcdc   0x00000052   Code   RO         2840    .text.prvSwitchTimerLists  timers.o
-    0x0800fd2e   0x0800fd2e   0x00000002   PAD
-    0x0800fd30   0x0800fd30   0x00000032   Code   RO         2877    .text.prvTaskExitError  port.o
-    0x0800fd62   0x0800fd62   0x00000002   PAD
-    0x0800fd64   0x0800fd64   0x0000001e   Code   RO         2786    .text.prvTimerTask  timers.o
-    0x0800fd82   0x0800fd82   0x00000002   PAD
-    0x0800fd84   0x0800fd84   0x000000ae   Code   RO         2479    .text.prvUnlockQueue  queue.o
-    0x0800fe32   0x0800fe32   0x00000002   PAD
-    0x0800fe34   0x0800fe34   0x000002b8   Code   RO         3091    .text.pvPortMalloc  heap_4.o
-    0x080100ec   0x080100ec   0x0000010a   Code   RO         2875    .text.pxPortInitialiseStack  port.o
-    0x080101f6   0x080101f6   0x00000002   PAD
-    0x080101f8   0x080101f8   0x00000016   Code   RO         2907    .text.ulSetInterruptMask  portasm.o
-    0x0801020e   0x0801020e   0x00000002   PAD
-    0x08010210   0x08010210   0x00000048   Code   RO         2434    .text.uxListRemove  list.o
-    0x08010258   0x08010258   0x0000002c   Code   RO         2736    .text.vApplicationGetIdleTaskMemory  tasks.o
-    0x08010284   0x08010284   0x0000002a   Code   RO         2738    .text.vApplicationGetTimerTaskMemory  tasks.o
-    0x080102ae   0x080102ae   0x00000002   PAD
-    0x080102b0   0x080102b0   0x0000000e   Code   RO         2909    .text.vClearInterruptMask  portasm.o
-    0x080102be   0x080102be   0x00000002   PAD
-    0x080102c0   0x080102c0   0x0000002e   Code   RO         2426    .text.vListInitialise  list.o
-    0x080102ee   0x080102ee   0x00000002   PAD
-    0x080102f0   0x080102f0   0x0000000e   Code   RO         2428    .text.vListInitialiseItem  list.o
-    0x080102fe   0x080102fe   0x00000002   PAD
-    0x08010300   0x08010300   0x0000006a   Code   RO         2432    .text.vListInsert   list.o
-    0x0801036a   0x0801036a   0x00000002   PAD
-    0x0801036c   0x0801036c   0x0000001e   Code   RO         2867    .text.vPortEnterCritical  port.o
-    0x0801038a   0x0801038a   0x00000002   PAD
-    0x0801038c   0x0801038c   0x00000036   Code   RO         2869    .text.vPortExitCritical  port.o
-    0x080103c2   0x080103c2   0x00000002   PAD
-    0x080103c4   0x080103c4   0x000000de   Code   RO         3095    .text.vPortFree     heap_4.o
-    0x080104a2   0x080104a2   0x00000002   PAD
-    0x080104a4   0x080104a4   0x00000032   Code   RO         2873    .text.vPortSVCHandler_C  port.o
-    0x080104d6   0x080104d6   0x00000002   PAD
-    0x080104d8   0x080104d8   0x00000046   Code   RO         2863    .text.vPortSetupTimerInterrupt  port.o
-    0x0801051e   0x0801051e   0x00000002   PAD
-    0x08010520   0x08010520   0x00000018   Code   RO         2865    .text.vPortYield    port.o
-    0x08010538   0x08010538   0x000000aa   Code   RO         2523    .text.vQueueAddToRegistry  queue.o
-    0x080105e2   0x080105e2   0x00000002   PAD
-    0x080105e4   0x080105e4   0x00000064   Code   RO         2527    .text.vQueueWaitForMessageRestricted  queue.o
-    0x08010648   0x08010648   0x00000030   Code   RO         2897    .text.vRestoreContextOfFirstTask  portasm.o
-    0x08010678   0x08010678   0x00000020   Code   RO         2905    .text.vStartFirstTask  portasm.o
-    0x08010698   0x08010698   0x00000050   Code   RO         2626    .text.vTaskDelay    tasks.o
-    0x080106e8   0x080106e8   0x00000024   Code   RO         2690    .text.vTaskInternalSetTimeOutState  tasks.o
-    0x0801070c   0x0801070c   0x0000000e   Code   RO         2694    .text.vTaskMissedYield  tasks.o
-    0x0801071a   0x0801071a   0x00000002   PAD
-    0x0801071c   0x0801071c   0x00000034   Code   RO         2678    .text.vTaskPlaceOnEventList  tasks.o
-    0x08010750   0x08010750   0x00000072   Code   RO         2682    .text.vTaskPlaceOnEventListRestricted  tasks.o
-    0x080107c2   0x080107c2   0x00000002   PAD
-    0x080107c4   0x080107c4   0x00000074   Code   RO         2650    .text.vTaskStartScheduler  tasks.o
-    0x08010838   0x08010838   0x00000010   Code   RO         2620    .text.vTaskSuspendAll  tasks.o
-    0x08010848   0x08010848   0x000000ca   Code   RO         2642    .text.vTaskSwitchContext  tasks.o
-    0x08010912   0x08010912   0x00000002   PAD
-    0x08010914   0x08010914   0x0000013a   Code   RO         2879    .text.xPortStartScheduler  port.o
-    0x08010a4e   0x08010a4e   0x00000002   PAD
-    0x08010a50   0x08010a50   0x0000002e   Code   RO         2871    .text.xPortSysTickHandler  port.o
-    0x08010a7e   0x08010a7e   0x00000002   PAD
-    0x08010a80   0x08010a80   0x0000009e   Code   RO         2445    .text.xQueueGenericCreateStatic  queue.o
-    0x08010b1e   0x08010b1e   0x00000002   PAD
-    0x08010b20   0x08010b20   0x000000da   Code   RO         2443    .text.xQueueGenericReset  queue.o
-    0x08010bfa   0x08010bfa   0x00000002   PAD
-    0x08010bfc   0x08010bfc   0x0000018e   Code   RO         2485    .text.xQueueReceive  queue.o
-    0x08010d8a   0x08010d8a   0x00000002   PAD
-    0x08010d8c   0x08010d8c   0x000000e0   Code   RO         2692    .text.xTaskCheckForTimeOut  tasks.o
-    0x08010e6c   0x08010e6c   0x00000052   Code   RO         2608    .text.xTaskCreate   tasks.o
-    0x08010ebe   0x08010ebe   0x00000002   PAD
-    0x08010ec0   0x08010ec0   0x0000005c   Code   RO         2602    .text.xTaskCreateStatic  tasks.o
-    0x08010f1c   0x08010f1c   0x00000038   Code   RO         2710    .text.xTaskGetSchedulerState  tasks.o
-    0x08010f54   0x08010f54   0x00000014   Code   RO         2660    .text.xTaskGetTickCount  tasks.o
-    0x08010f68   0x08010f68   0x00000276   Code   RO         2658    .text.xTaskIncrementTick  tasks.o
-    0x080111de   0x080111de   0x00000002   PAD
-    0x080111e0   0x080111e0   0x000001a4   Code   RO         2684    .text.xTaskRemoveFromEventList  tasks.o
-    0x08011384   0x08011384   0x00000236   Code   RO         2624    .text.xTaskResumeAll  tasks.o
-    0x080115ba   0x080115ba   0x00000002   PAD
-    0x080115bc   0x080115bc   0x00000086   Code   RO         2782    .text.xTimerCreateTimerTask  timers.o
-    0x08011642   0x08011642   0x00000002   PAD
-    0x08011644   0x08011644   0x00000020   Code   RO         3138    i.__0printf         mc_w.l(printfa.o)
-    0x08011664   0x08011664   0x0000000e   Code   RO         3214    i.__scatterload_copy  mc_w.l(handlers.o)
-    0x08011672   0x08011672   0x00000002   Code   RO         3215    i.__scatterload_null  mc_w.l(handlers.o)
-    0x08011674   0x08011674   0x0000000e   Code   RO         3216    i.__scatterload_zeroinit  mc_w.l(handlers.o)
-    0x08011682   0x08011682   0x00000002   PAD
-    0x08011684   0x08011684   0x00000184   Code   RO         3145    i._fp_digits        mc_w.l(printfa.o)
-    0x08011808   0x08011808   0x000006dc   Code   RO         3146    i._printf_core      mc_w.l(printfa.o)
-    0x08011ee4   0x08011ee4   0x00000024   Code   RO         3147    i._printf_post_padding  mc_w.l(printfa.o)
-    0x08011f08   0x08011f08   0x0000002e   Code   RO         3148    i._printf_pre_padding  mc_w.l(printfa.o)
-    0x08011f36   0x08011f36   0x00000010   Data   RO         1955    .rodata.AHBPrescTable  system_stm32u5xx.o
-    0x08011f46   0x08011f46   0x00000008   Data   RO         1956    .rodata.APBPrescTable  system_stm32u5xx.o
-    0x08011f4e   0x08011f4e   0x00000002   PAD
-    0x08011f50   0x08011f50   0x00000004   Data   RO          215    .rodata.BSP_PB_Init.BUTTON_EXTI_LINE  stm32u5xx_nucleo.o
-    0x08011f54   0x08011f54   0x00000001   Data   RO          219    .rodata.BUTTON_IRQn  stm32u5xx_nucleo.o
-    0x08011f55   0x08011f55   0x00000001   PAD
-    0x08011f56   0x08011f56   0x00000002   Data   RO          216    .rodata.BUTTON_PIN  stm32u5xx_nucleo.o
-    0x08011f58   0x08011f58   0x00000006   Data   RO          211    .rodata.LED_PIN     stm32u5xx_nucleo.o
-    0x08011f5e   0x08011f5e   0x00000002   PAD
-    0x08011f60   0x08011f60   0x00000080   Data   RO          790    .rodata.LPGPIO_Map  stm32u5xx_hal_gpio.o
-    0x08011fe0   0x08011fe0   0x00000040   Data   RO         1957    .rodata.MSIRangeTable  system_stm32u5xx.o
-    0x08012020   0x08012020   0x00000018   Data   RO         1942    .rodata.UARTPrescTable  stm32u5xx_hal_uart.o
-    0x08012038   0x08012038   0x00000024   Data   RO           57    .rodata.defaultTask_attributes  app_freertos.o
-    0x0801205c   0x0801205c   0x0000001b   Data   RO           35    .rodata.str1.1      main.o
-    0x08012077   0x08012077   0x0000000c   Data   RO           56    .rodata.str1.1      app_freertos.o
-    0x08012083   0x08012083   0x00000072   Data   RO         2099    .rodata.str1.1      usbd_desc.o
-    0x080120f5   0x080120f5   0x00000118   Data   RO         2246    .rodata.str1.1      usbd_core_ex.o
-    0x0801220d   0x0801220d   0x00000005   Data   RO         2774    .rodata.str1.1      tasks.o
-    0x08012212   0x08012212   0x0000000d   Data   RO         2847    .rodata.str1.1      timers.o
-    0x0801221f   0x0801221f   0x00000001   PAD
-    0x08012220   0x08012220   0x00000004   Data   RO         2765    .rodata.uxTopUsedPriority  tasks.o
-    0x08012224   0x08012224   0x00000020   Data   RO         3213    Region$$Table       anon$$obj.o
+    0x0800d504   0x0800d504   0x0000000c   Code   RO         2289    .text.USB_AudioStreamingInputOutputGetMaxPacketLength  audio_usb_nodes.o
+    0x0800d510   0x0800d510   0x0000000a   Code   RO         2291    .text.USB_AudioStreamingInputOutputGetState  audio_usb_nodes.o
+    0x0800d51a   0x0800d51a   0x00000002   PAD
+    0x0800d51c   0x0800d51c   0x00000030   Code   RO         2285    .text.USB_AudioStreamingInputOutputRestart  audio_usb_nodes.o
+    0x0800d54c   0x0800d54c   0x0000005c   Code   RO         2281    .text.USB_AudioStreamingInputOutputStart  audio_usb_nodes.o
+    0x0800d5a8   0x0800d5a8   0x00000014   Code   RO         2283    .text.USB_AudioStreamingInputOutputStop  audio_usb_nodes.o
+    0x0800d5bc   0x0800d5bc   0x00000024   Code   RO         2287    .text.USB_AudioStreamingOutputGetBuffer  audio_usb_nodes.o
+    0x0800d5e0   0x0800d5e0   0x000000fe   Code   RO         2277    .text.USB_AudioStreamingOutputInit  audio_usb_nodes.o
+    0x0800d6de   0x0800d6de   0x00000002   PAD
+    0x0800d6e0   0x0800d6e0   0x00000064   Code   RO         1654    .text.USB_CoreInit  stm32u5xx_ll_usb.o
+    0x0800d744   0x0800d744   0x00000088   Code   RO         1656    .text.USB_CoreReset  stm32u5xx_ll_usb.o
+    0x0800d7cc   0x0800d7cc   0x00000138   Code   RO         1682    .text.USB_DeactivateEndpoint  stm32u5xx_ll_usb.o
+    0x0800d904   0x0800d904   0x0000002a   Code   RO         1702    .text.USB_DevConnect  stm32u5xx_ll_usb.o
+    0x0800d92e   0x0800d92e   0x00000002   PAD
+    0x0800d930   0x0800d930   0x0000002a   Code   RO         1704    .text.USB_DevDisconnect  stm32u5xx_ll_usb.o
+    0x0800d95a   0x0800d95a   0x00000002   PAD
+    0x0800d95c   0x0800d95c   0x00000266   Code   RO         1668    .text.USB_DevInit   stm32u5xx_ll_usb.o
+    0x0800dbc2   0x0800dbc2   0x00000002   PAD
+    0x0800dbc4   0x0800dbc4   0x00000014   Code   RO         1662    .text.USB_DisableGlobalInt  stm32u5xx_ll_usb.o
+    0x0800dbd8   0x0800dbd8   0x0000009e   Code   RO         1722    .text.USB_EP0_OutStart  stm32u5xx_ll_usb.o
+    0x0800dc76   0x0800dc76   0x00000002   PAD
+    0x0800dc78   0x0800dc78   0x000000a0   Code   RO         1694    .text.USB_EPClearStall  stm32u5xx_ll_usb.o
+    0x0800dd18   0x0800dd18   0x000000a8   Code   RO         1692    .text.USB_EPSetStall  stm32u5xx_ll_usb.o
+    0x0800ddc0   0x0800ddc0   0x000003fa   Code   RO         1686    .text.USB_EPStartXfer  stm32u5xx_ll_usb.o
+    0x0800e1ba   0x0800e1ba   0x00000002   PAD
+    0x0800e1bc   0x0800e1bc   0x000001ba   Code   RO         1690    .text.USB_EPStopXfer  stm32u5xx_ll_usb.o
+    0x0800e376   0x0800e376   0x00000002   PAD
+    0x0800e378   0x0800e378   0x00000014   Code   RO         1660    .text.USB_EnableGlobalInt  stm32u5xx_ll_usb.o
+    0x0800e38c   0x0800e38c   0x00000074   Code   RO         1674    .text.USB_FlushRxFifo  stm32u5xx_ll_usb.o
+    0x0800e400   0x0800e400   0x0000007a   Code   RO         1672    .text.USB_FlushTxFifo  stm32u5xx_ll_usb.o
+    0x0800e47a   0x0800e47a   0x00000002   PAD
+    0x0800e47c   0x0800e47c   0x0000004c   Code   RO         1676    .text.USB_GetDevSpeed  stm32u5xx_ll_usb.o
+    0x0800e4c8   0x0800e4c8   0x00000010   Code   RO         1666    .text.USB_GetMode   stm32u5xx_ll_usb.o
+    0x0800e4d8   0x0800e4d8   0x00000024   Code   RO         1712    .text.USB_ReadDevAllInEpInterrupt  stm32u5xx_ll_usb.o
+    0x0800e4fc   0x0800e4fc   0x00000024   Code   RO         1710    .text.USB_ReadDevAllOutEpInterrupt  stm32u5xx_ll_usb.o
+    0x0800e520   0x0800e520   0x0000004e   Code   RO         1716    .text.USB_ReadDevInEPInterrupt  stm32u5xx_ll_usb.o
+    0x0800e56e   0x0800e56e   0x00000002   PAD
+    0x0800e570   0x0800e570   0x0000002e   Code   RO         1714    .text.USB_ReadDevOutEPInterrupt  stm32u5xx_ll_usb.o
+    0x0800e59e   0x0800e59e   0x00000002   PAD
+    0x0800e5a0   0x0800e5a0   0x0000001a   Code   RO         1706    .text.USB_ReadInterrupts  stm32u5xx_ll_usb.o
+    0x0800e5ba   0x0800e5ba   0x00000002   PAD
+    0x0800e5bc   0x0800e5bc   0x000000b4   Code   RO         1696    .text.USB_ReadPacket  stm32u5xx_ll_usb.o
+    0x0800e670   0x0800e670   0x000000de   Code   RO         1664    .text.USB_SetCurrentMode  stm32u5xx_ll_usb.o
+    0x0800e74e   0x0800e74e   0x00000002   PAD
+    0x0800e750   0x0800e750   0x00000036   Code   RO         1700    .text.USB_SetDevAddress  stm32u5xx_ll_usb.o
+    0x0800e786   0x0800e786   0x00000002   PAD
+    0x0800e788   0x0800e788   0x00000022   Code   RO         1670    .text.USB_SetDevSpeed  stm32u5xx_ll_usb.o
+    0x0800e7aa   0x0800e7aa   0x00000002   PAD
+    0x0800e7ac   0x0800e7ac   0x000001ba   Code   RO         1658    .text.USB_SetTurnaroundTime  stm32u5xx_ll_usb.o
+    0x0800e966   0x0800e966   0x00000002   PAD
+    0x0800e968   0x0800e968   0x00000082   Code   RO         1688    .text.USB_WritePacket  stm32u5xx_ll_usb.o
+    0x0800e9ea   0x0800e9ea   0x00000002   PAD
+    0x0800e9ec   0x0800e9ec   0x00000004   Code   RO          123    .text.UsageFault_Handler  stm32u5xx_it.o
+    0x0800e9f0   0x0800e9f0   0x00000030   Code   RO          243    .text.__NVIC_EnableIRQ  stm32u5xx_hal_cortex.o
+    0x0800ea20   0x0800ea20   0x00000010   Code   RO          235    .text.__NVIC_GetPriorityGrouping  stm32u5xx_hal_cortex.o
+    0x0800ea30   0x0800ea30   0x00000042   Code   RO          237    .text.__NVIC_SetPriority  stm32u5xx_hal_cortex.o
+    0x0800ea72   0x0800ea72   0x00000002   PAD
+    0x0800ea74   0x0800ea74   0x0000003c   Code   RO          231    .text.__NVIC_SetPriorityGrouping  stm32u5xx_hal_cortex.o
+    0x0800eab0   0x0800eab0   0x00000074   Code   RO          113    .text.fault_save    stm32u5xx_it.o
+    0x0800eb24   0x0800eb24   0x00000032   Code   RO          207    .text.fputc         stm32u5xx_nucleo.o
+    0x0800eb56   0x0800eb56   0x00000002   PAD
+    0x0800eb58   0x0800eb58   0x000000c8   Code   RO           19    .text.main          main.o
+    0x0800ec20   0x0800ec20   0x00000030   Code   RO         2990    .text.osDelay       cmsis_os2.o
+    0x0800ec50   0x0800ec50   0x00000052   Code   RO         2924    .text.osKernelInitialize  cmsis_os2.o
+    0x0800eca2   0x0800eca2   0x00000002   PAD
+    0x0800eca4   0x0800eca4   0x00000058   Code   RO         2932    .text.osKernelStart  cmsis_os2.o
+    0x0800ecfc   0x0800ecfc   0x0000015e   Code   RO         2954    .text.osThreadNew   cmsis_os2.o
+    0x0800ee5a   0x0800ee5a   0x00000002   PAD
+    0x0800ee5c   0x0800ee5c   0x0000010e   Code   RO         2622    .text.prvAddCurrentTaskToDelayedList  tasks.o
+    0x0800ef6a   0x0800ef6a   0x00000002   PAD
+    0x0800ef6c   0x0800ef6c   0x0000015e   Code   RO         2606    .text.prvAddNewTaskToReadyList  tasks.o
+    0x0800f0ca   0x0800f0ca   0x00000002   PAD
+    0x0800f0cc   0x0800f0cc   0x000000a2   Code   RO         2784    .text.prvCheckForValidListAndQueue  timers.o
+    0x0800f16e   0x0800f16e   0x00000002   PAD
+    0x0800f170   0x0800f170   0x0000005a   Code   RO         2656    .text.prvCheckTasksWaitingTermination  tasks.o
+    0x0800f1ca   0x0800f1ca   0x00000002   PAD
+    0x0800f1cc   0x0800f1cc   0x00000042   Code   RO         2487    .text.prvCopyDataFromQueue  queue.o
+    0x0800f20e   0x0800f20e   0x00000002   PAD
+    0x0800f210   0x0800f210   0x000000d8   Code   RO         2652    .text.prvCreateIdleTasks  tasks.o
+    0x0800f2e8   0x0800f2e8   0x000000aa   Code   RO         2604    .text.prvCreateStaticTask  tasks.o
+    0x0800f392   0x0800f392   0x00000002   PAD
+    0x0800f394   0x0800f394   0x0000008e   Code   RO         2610    .text.prvCreateTask  tasks.o
+    0x0800f422   0x0800f422   0x00000002   PAD
+    0x0800f424   0x0800f424   0x00000050   Code   RO         2616    .text.prvDeleteTCB  tasks.o
+    0x0800f474   0x0800f474   0x00000040   Code   RO         2830    .text.prvGetNextExpireTime  timers.o
+    0x0800f4b4   0x0800f4b4   0x000000aa   Code   RO         3093    .text.prvHeapInit   heap_4.o
+    0x0800f55e   0x0800f55e   0x00000002   PAD
+    0x0800f560   0x0800f560   0x00000026   Code   RO         2746    .text.prvIdleTask   tasks.o
+    0x0800f586   0x0800f586   0x00000002   PAD
+    0x0800f588   0x0800f588   0x00000048   Code   RO         2447    .text.prvInitialiseNewQueue  queue.o
+    0x0800f5d0   0x0800f5d0   0x0000010c   Code   RO         2742    .text.prvInitialiseNewTask  tasks.o
+    0x0800f6dc   0x0800f6dc   0x0000008e   Code   RO         2744    .text.prvInitialiseTaskLists  tasks.o
+    0x0800f76a   0x0800f76a   0x00000002   PAD
+    0x0800f76c   0x0800f76c   0x0000011a   Code   RO         3097    .text.prvInsertBlockIntoFreeList  heap_4.o
+    0x0800f886   0x0800f886   0x00000002   PAD
+    0x0800f888   0x0800f888   0x00000086   Code   RO         2844    .text.prvInsertTimerInActiveList  timers.o
+    0x0800f90e   0x0800f90e   0x00000002   PAD
+    0x0800f910   0x0800f910   0x00000028   Code   RO         2489    .text.prvIsQueueEmpty  queue.o
+    0x0800f938   0x0800f938   0x00000054   Code   RO         2838    .text.prvProcessExpiredTimer  timers.o
+    0x0800f98c   0x0800f98c   0x0000017a   Code   RO         2834    .text.prvProcessReceivedCommands  timers.o
+    0x0800fb06   0x0800fb06   0x00000002   PAD
+    0x0800fb08   0x0800fb08   0x00000088   Code   RO         2832    .text.prvProcessTimerOrBlockTask  timers.o
+    0x0800fb90   0x0800fb90   0x00000034   Code   RO         2842    .text.prvReloadTimer  timers.o
+    0x0800fbc4   0x0800fbc4   0x0000003c   Code   RO         2614    .text.prvResetNextTaskUnblockTime  tasks.o
+    0x0800fc00   0x0800fc00   0x00000044   Code   RO         2836    .text.prvSampleTimeNow  timers.o
+    0x0800fc44   0x0800fc44   0x00000052   Code   RO         2840    .text.prvSwitchTimerLists  timers.o
+    0x0800fc96   0x0800fc96   0x00000002   PAD
+    0x0800fc98   0x0800fc98   0x00000032   Code   RO         2877    .text.prvTaskExitError  port.o
+    0x0800fcca   0x0800fcca   0x00000002   PAD
+    0x0800fccc   0x0800fccc   0x0000001e   Code   RO         2786    .text.prvTimerTask  timers.o
+    0x0800fcea   0x0800fcea   0x00000002   PAD
+    0x0800fcec   0x0800fcec   0x000000ae   Code   RO         2479    .text.prvUnlockQueue  queue.o
+    0x0800fd9a   0x0800fd9a   0x00000002   PAD
+    0x0800fd9c   0x0800fd9c   0x000002b8   Code   RO         3091    .text.pvPortMalloc  heap_4.o
+    0x08010054   0x08010054   0x0000010a   Code   RO         2875    .text.pxPortInitialiseStack  port.o
+    0x0801015e   0x0801015e   0x00000002   PAD
+    0x08010160   0x08010160   0x00000016   Code   RO         2907    .text.ulSetInterruptMask  portasm.o
+    0x08010176   0x08010176   0x00000002   PAD
+    0x08010178   0x08010178   0x00000048   Code   RO         2434    .text.uxListRemove  list.o
+    0x080101c0   0x080101c0   0x0000002c   Code   RO         2736    .text.vApplicationGetIdleTaskMemory  tasks.o
+    0x080101ec   0x080101ec   0x0000002a   Code   RO         2738    .text.vApplicationGetTimerTaskMemory  tasks.o
+    0x08010216   0x08010216   0x00000002   PAD
+    0x08010218   0x08010218   0x0000000e   Code   RO         2909    .text.vClearInterruptMask  portasm.o
+    0x08010226   0x08010226   0x00000002   PAD
+    0x08010228   0x08010228   0x0000002e   Code   RO         2426    .text.vListInitialise  list.o
+    0x08010256   0x08010256   0x00000002   PAD
+    0x08010258   0x08010258   0x0000000e   Code   RO         2428    .text.vListInitialiseItem  list.o
+    0x08010266   0x08010266   0x00000002   PAD
+    0x08010268   0x08010268   0x0000006a   Code   RO         2432    .text.vListInsert   list.o
+    0x080102d2   0x080102d2   0x00000002   PAD
+    0x080102d4   0x080102d4   0x0000001e   Code   RO         2867    .text.vPortEnterCritical  port.o
+    0x080102f2   0x080102f2   0x00000002   PAD
+    0x080102f4   0x080102f4   0x00000036   Code   RO         2869    .text.vPortExitCritical  port.o
+    0x0801032a   0x0801032a   0x00000002   PAD
+    0x0801032c   0x0801032c   0x000000de   Code   RO         3095    .text.vPortFree     heap_4.o
+    0x0801040a   0x0801040a   0x00000002   PAD
+    0x0801040c   0x0801040c   0x00000032   Code   RO         2873    .text.vPortSVCHandler_C  port.o
+    0x0801043e   0x0801043e   0x00000002   PAD
+    0x08010440   0x08010440   0x00000046   Code   RO         2863    .text.vPortSetupTimerInterrupt  port.o
+    0x08010486   0x08010486   0x00000002   PAD
+    0x08010488   0x08010488   0x00000018   Code   RO         2865    .text.vPortYield    port.o
+    0x080104a0   0x080104a0   0x000000aa   Code   RO         2523    .text.vQueueAddToRegistry  queue.o
+    0x0801054a   0x0801054a   0x00000002   PAD
+    0x0801054c   0x0801054c   0x00000064   Code   RO         2527    .text.vQueueWaitForMessageRestricted  queue.o
+    0x080105b0   0x080105b0   0x00000030   Code   RO         2897    .text.vRestoreContextOfFirstTask  portasm.o
+    0x080105e0   0x080105e0   0x00000020   Code   RO         2905    .text.vStartFirstTask  portasm.o
+    0x08010600   0x08010600   0x00000050   Code   RO         2626    .text.vTaskDelay    tasks.o
+    0x08010650   0x08010650   0x00000024   Code   RO         2690    .text.vTaskInternalSetTimeOutState  tasks.o
+    0x08010674   0x08010674   0x0000000e   Code   RO         2694    .text.vTaskMissedYield  tasks.o
+    0x08010682   0x08010682   0x00000002   PAD
+    0x08010684   0x08010684   0x00000034   Code   RO         2678    .text.vTaskPlaceOnEventList  tasks.o
+    0x080106b8   0x080106b8   0x00000072   Code   RO         2682    .text.vTaskPlaceOnEventListRestricted  tasks.o
+    0x0801072a   0x0801072a   0x00000002   PAD
+    0x0801072c   0x0801072c   0x00000074   Code   RO         2650    .text.vTaskStartScheduler  tasks.o
+    0x080107a0   0x080107a0   0x00000010   Code   RO         2620    .text.vTaskSuspendAll  tasks.o
+    0x080107b0   0x080107b0   0x000000ca   Code   RO         2642    .text.vTaskSwitchContext  tasks.o
+    0x0801087a   0x0801087a   0x00000002   PAD
+    0x0801087c   0x0801087c   0x0000013a   Code   RO         2879    .text.xPortStartScheduler  port.o
+    0x080109b6   0x080109b6   0x00000002   PAD
+    0x080109b8   0x080109b8   0x0000002e   Code   RO         2871    .text.xPortSysTickHandler  port.o
+    0x080109e6   0x080109e6   0x00000002   PAD
+    0x080109e8   0x080109e8   0x0000009e   Code   RO         2445    .text.xQueueGenericCreateStatic  queue.o
+    0x08010a86   0x08010a86   0x00000002   PAD
+    0x08010a88   0x08010a88   0x000000da   Code   RO         2443    .text.xQueueGenericReset  queue.o
+    0x08010b62   0x08010b62   0x00000002   PAD
+    0x08010b64   0x08010b64   0x0000018e   Code   RO         2485    .text.xQueueReceive  queue.o
+    0x08010cf2   0x08010cf2   0x00000002   PAD
+    0x08010cf4   0x08010cf4   0x000000e0   Code   RO         2692    .text.xTaskCheckForTimeOut  tasks.o
+    0x08010dd4   0x08010dd4   0x00000052   Code   RO         2608    .text.xTaskCreate   tasks.o
+    0x08010e26   0x08010e26   0x00000002   PAD
+    0x08010e28   0x08010e28   0x0000005c   Code   RO         2602    .text.xTaskCreateStatic  tasks.o
+    0x08010e84   0x08010e84   0x00000038   Code   RO         2710    .text.xTaskGetSchedulerState  tasks.o
+    0x08010ebc   0x08010ebc   0x00000014   Code   RO         2660    .text.xTaskGetTickCount  tasks.o
+    0x08010ed0   0x08010ed0   0x00000276   Code   RO         2658    .text.xTaskIncrementTick  tasks.o
+    0x08011146   0x08011146   0x00000002   PAD
+    0x08011148   0x08011148   0x000001a4   Code   RO         2684    .text.xTaskRemoveFromEventList  tasks.o
+    0x080112ec   0x080112ec   0x00000236   Code   RO         2624    .text.xTaskResumeAll  tasks.o
+    0x08011522   0x08011522   0x00000002   PAD
+    0x08011524   0x08011524   0x00000086   Code   RO         2782    .text.xTimerCreateTimerTask  timers.o
+    0x080115aa   0x080115aa   0x00000002   PAD
+    0x080115ac   0x080115ac   0x00000020   Code   RO         3138    i.__0printf         mc_w.l(printfa.o)
+    0x080115cc   0x080115cc   0x0000000e   Code   RO         3214    i.__scatterload_copy  mc_w.l(handlers.o)
+    0x080115da   0x080115da   0x00000002   Code   RO         3215    i.__scatterload_null  mc_w.l(handlers.o)
+    0x080115dc   0x080115dc   0x0000000e   Code   RO         3216    i.__scatterload_zeroinit  mc_w.l(handlers.o)
+    0x080115ea   0x080115ea   0x00000002   PAD
+    0x080115ec   0x080115ec   0x00000184   Code   RO         3145    i._fp_digits        mc_w.l(printfa.o)
+    0x08011770   0x08011770   0x000006dc   Code   RO         3146    i._printf_core      mc_w.l(printfa.o)
+    0x08011e4c   0x08011e4c   0x00000024   Code   RO         3147    i._printf_post_padding  mc_w.l(printfa.o)
+    0x08011e70   0x08011e70   0x0000002e   Code   RO         3148    i._printf_pre_padding  mc_w.l(printfa.o)
+    0x08011e9e   0x08011e9e   0x00000010   Data   RO         1955    .rodata.AHBPrescTable  system_stm32u5xx.o
+    0x08011eae   0x08011eae   0x00000008   Data   RO         1956    .rodata.APBPrescTable  system_stm32u5xx.o
+    0x08011eb6   0x08011eb6   0x00000002   PAD
+    0x08011eb8   0x08011eb8   0x00000004   Data   RO          215    .rodata.BSP_PB_Init.BUTTON_EXTI_LINE  stm32u5xx_nucleo.o
+    0x08011ebc   0x08011ebc   0x00000001   Data   RO          219    .rodata.BUTTON_IRQn  stm32u5xx_nucleo.o
+    0x08011ebd   0x08011ebd   0x00000001   PAD
+    0x08011ebe   0x08011ebe   0x00000002   Data   RO          216    .rodata.BUTTON_PIN  stm32u5xx_nucleo.o
+    0x08011ec0   0x08011ec0   0x00000006   Data   RO          211    .rodata.LED_PIN     stm32u5xx_nucleo.o
+    0x08011ec6   0x08011ec6   0x00000002   PAD
+    0x08011ec8   0x08011ec8   0x00000080   Data   RO          790    .rodata.LPGPIO_Map  stm32u5xx_hal_gpio.o
+    0x08011f48   0x08011f48   0x00000040   Data   RO         1957    .rodata.MSIRangeTable  system_stm32u5xx.o
+    0x08011f88   0x08011f88   0x00000018   Data   RO         1942    .rodata.UARTPrescTable  stm32u5xx_hal_uart.o
+    0x08011fa0   0x08011fa0   0x00000024   Data   RO           57    .rodata.defaultTask_attributes  app_freertos.o
+    0x08011fc4   0x08011fc4   0x0000001b   Data   RO           35    .rodata.str1.1      main.o
+    0x08011fdf   0x08011fdf   0x0000000c   Data   RO           56    .rodata.str1.1      app_freertos.o
+    0x08011feb   0x08011feb   0x00000072   Data   RO         2099    .rodata.str1.1      usbd_desc.o
+    0x0801205d   0x0801205d   0x00000104   Data   RO         2246    .rodata.str1.1      usbd_core_ex.o
+    0x08012161   0x08012161   0x00000005   Data   RO         2774    .rodata.str1.1      tasks.o
+    0x08012166   0x08012166   0x0000000d   Data   RO         2847    .rodata.str1.1      timers.o
+    0x08012173   0x08012173   0x00000001   PAD
+    0x08012174   0x08012174   0x00000004   Data   RO         2765    .rodata.uxTopUsedPriority  tasks.o
+    0x08012178   0x08012178   0x00000020   Data   RO         3213    Region$$Table       anon$$obj.o
 
 
-    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08012248, Size: 0x0000dee8, Max: 0x00030000, ABSOLUTE)
+    Execution Region RW_IRAM1 (Exec base: 0x20000000, Load base: 0x08012198, Size: 0x0000dee8, Max: 0x00030000, ABSOLUTE)
 
     Exec Addr    Load Addr    Size         Type   Attr      Idx    E Section Name        Object
 
-    0x20000000   0x08012248   0x00000004   Data   RW         3179    .data               mc_w.l(stdout.o)
-    0x20000004   0x0801224c   0x0000001c   Data   RW         2095    .data.AUDIO_Desc    usbd_desc.o
-    0x20000020   0x08012268   0x00000004   Data   RW          214    .data.BSP_PB_Init.BSP_BUTTON_PRIO  stm32u5xx_nucleo.o
-    0x20000024   0x0801226c   0x00000004   Data   RW          213    .data.BSP_PB_Init.ButtonCallback  stm32u5xx_nucleo.o
-    0x20000028   0x08012270   0x00000004   Data   RW          217    .data.BUTTON_PORT   stm32u5xx_nucleo.o
-    0x2000002c   0x08012274   0x00000004   Data   RW          209    .data.COM_USART     stm32u5xx_nucleo.o
-    0x20000030   0x08012278   0x0000000c   Data   RW          212    .data.LED_PORT      stm32u5xx_nucleo.o
-    0x2000003c   0x08012284   0x00000004   Data   RW         1954    .data.SystemCoreClock  system_stm32u5xx.o
-    0x20000040   0x08012288   0x00000038   Data   RW         2174    .data.USBD_AUDIO    usbd_audio.o
-    0x20000078   0x080122c0   0x0000006e   Data   RW         2362    .data.USBD_AUDIO_ConfigDescriptor  usbd_audio_10_config_descriptors.o
-    0x200000e6   0x0801232e   0x00000002   PAD
-    0x200000e8   0x08012330   0x0000000a   Data   RW         2177    .data.USBD_AUDIO_DeviceQualifierDesc  usbd_audio.o
-    0x200000f2   0x0801233a   0x00000002   PAD
-    0x200000f4   0x0801233c   0x00000012   Data   RW         2096    .data.USBD_DeviceDesc  usbd_desc.o
-    0x20000106   0x0801234e   0x00000002   PAD
-    0x20000108   0x08012350   0x00000004   Data   RW         2097    .data.USBD_LangIDDesc  usbd_desc.o
-    0x2000010c   0x08012354   0x0000001a   Data   RW         2098    .data.USBD_StringSerial  usbd_desc.o
-    0x20000126   0x0801236e   0x00000002   PAD
-    0x20000128   0x08012370   0x00000014   Data   RW         2377    .data.audio_class_interface  usbd_audio_if.o
-    0x2000013c   0x08012384   0x00000004   Data   RW         2887    .data.ulCriticalNesting  port.o
-    0x20000140   0x08012388   0x00000001   Data   RW          534    .data.uwTickFreq    stm32u5xx_hal.o
-    0x20000141   0x08012389   0x00000003   PAD
-    0x20000144   0x0801238c   0x00000004   Data   RW          533    .data.uwTickPrio    stm32u5xx_hal.o
+    0x20000000   0x08012198   0x00000004   Data   RW         3179    .data               mc_w.l(stdout.o)
+    0x20000004   0x0801219c   0x0000001c   Data   RW         2095    .data.AUDIO_Desc    usbd_desc.o
+    0x20000020   0x080121b8   0x00000004   Data   RW          214    .data.BSP_PB_Init.BSP_BUTTON_PRIO  stm32u5xx_nucleo.o
+    0x20000024   0x080121bc   0x00000004   Data   RW          213    .data.BSP_PB_Init.ButtonCallback  stm32u5xx_nucleo.o
+    0x20000028   0x080121c0   0x00000004   Data   RW          217    .data.BUTTON_PORT   stm32u5xx_nucleo.o
+    0x2000002c   0x080121c4   0x00000004   Data   RW          209    .data.COM_USART     stm32u5xx_nucleo.o
+    0x20000030   0x080121c8   0x0000000c   Data   RW          212    .data.LED_PORT      stm32u5xx_nucleo.o
+    0x2000003c   0x080121d4   0x00000004   Data   RW         1954    .data.SystemCoreClock  system_stm32u5xx.o
+    0x20000040   0x080121d8   0x00000038   Data   RW         2174    .data.USBD_AUDIO    usbd_audio.o
+    0x20000078   0x08012210   0x0000006e   Data   RW         2362    .data.USBD_AUDIO_ConfigDescriptor  usbd_audio_10_config_descriptors.o
+    0x200000e6   0x0801227e   0x00000002   PAD
+    0x200000e8   0x08012280   0x0000000a   Data   RW         2177    .data.USBD_AUDIO_DeviceQualifierDesc  usbd_audio.o
+    0x200000f2   0x0801228a   0x00000002   PAD
+    0x200000f4   0x0801228c   0x00000012   Data   RW         2096    .data.USBD_DeviceDesc  usbd_desc.o
+    0x20000106   0x0801229e   0x00000002   PAD
+    0x20000108   0x080122a0   0x00000004   Data   RW         2097    .data.USBD_LangIDDesc  usbd_desc.o
+    0x2000010c   0x080122a4   0x0000001a   Data   RW         2098    .data.USBD_StringSerial  usbd_desc.o
+    0x20000126   0x080122be   0x00000002   PAD
+    0x20000128   0x080122c0   0x00000014   Data   RW         2377    .data.audio_class_interface  usbd_audio_if.o
+    0x2000013c   0x080122d4   0x00000004   Data   RW         2887    .data.ulCriticalNesting  port.o
+    0x20000140   0x080122d8   0x00000001   Data   RW          534    .data.uwTickFreq    stm32u5xx_hal.o
+    0x20000141   0x080122d9   0x00000003   PAD
+    0x20000144   0x080122dc   0x00000004   Data   RW          533    .data.uwTickPrio    stm32u5xx_hal.o
     0x20000148        -       0x00000004   Zero   RW           33    .bss.BspButtonState  main.o
     0x2000014c        -       0x00000010   Zero   RW           34    .bss.BspCOMInit     main.o
     0x2000015c        -       0x00000001   Zero   RW          221    .bss.COM_ActiveLogPort  stm32u5xx_nucleo.o
-    0x2000015d   0x08012390   0x00000003   PAD
+    0x2000015d   0x080122e0   0x00000003   PAD
     0x20000160        -       0x00000004   Zero   RW         3082    .bss.KernelState    cmsis_os2.o
     0x20000164        -       0x00000014   Zero   RW         2346    .bss.RecordingAudioDescription  audio_usb_recording_session.o
     0x20000178        -       0x00000058   Zero   RW         2349    .bss.RecordingFeatureUnitNode  audio_usb_recording_session.o
@@ -7911,10 +7905,10 @@ Memory Map of the image
     0x20000274        -       0x00000004   Zero   RW           91    .bss.SAI1_client    sai.o
     0x20000278        -       0x00000004   Zero   RW         2175    .bss.USBD_AUDIO_CfgDesc  usbd_audio.o
     0x2000027c        -       0x00000002   Zero   RW         2176    .bss.USBD_AUDIO_CfgDescSize  usbd_audio.o
-    0x2000027e   0x08012390   0x00000002   PAD
+    0x2000027e   0x080122e0   0x00000002   PAD
     0x20000280        -       0x0000029c   Zero   RW           59    .bss.USBD_Device    app_freertos.o
     0x2000051c        -       0x00000001   Zero   RW         2136    .bss.USBD_SetConfig.cfgidx  usbd_ctlreq.o
-    0x2000051d   0x08012390   0x00000003   PAD
+    0x2000051d   0x080122e0   0x00000003   PAD
     0x20000520        -       0x00000100   Zero   RW         2100    .bss.USBD_StrDesc   usbd_desc.o
     0x20000620        -       0x00000020   Zero   RW         2378    .bss.USB_AudioRecordingSession  usbd_audio_if.o
     0x20000640        -       0x00000004   Zero   RW           58    .bss.defaultTaskHandle  app_freertos.o
@@ -7939,7 +7933,7 @@ Memory Map of the image
     0x200012c4        -       0x00000040   Zero   RW         2313    .bss.s_mic_buffer   audio_usb_nodes.o
     0x20001304        -       0x00008000   Zero   RW         3116    .bss.ucHeap         heap_4.o
     0x20009304        -       0x00000001   Zero   RW         2888    .bss.ucMaxSysCallPriority  port.o
-    0x20009305   0x08012390   0x00000003   PAD
+    0x20009305   0x080122e0   0x00000003   PAD
     0x20009308        -       0x00000004   Zero   RW         2889    .bss.ulMaxPRIGROUPValue  port.o
     0x2000930c        -       0x00000004   Zero   RW         2352    .bss.underrun_count  audio_usb_recording_session.o
     0x20009310        -       0x00000004   Zero   RW          535    .bss.uwTick         stm32u5xx_hal.o
@@ -8025,19 +8019,19 @@ Image component sizes
       4632          0          9          0       4024      26957   tasks.o
       1324         10         13          0        300      11496   timers.o
        262          0          0          0       1252      10126   usb_otg.o
-      2626          4          0         66          6      12767   usbd_audio.o
+      2522          4          0         66          6      12748   usbd_audio.o
         30          0          0        110          0        870   usbd_audio_10_config_descriptors.o
        176          0          0         20         32       5507   usbd_audio_if.o
-      1206          0          0          0          0      10074   usbd_conf.o
-      1874          0        280          0          0       7114   usbd_core_ex.o
+      1208          0          0          0          0      10074   usbd_conf.o
+      1830          0        260          0          0       7096   usbd_core_ex.o
       2632         24          0          0          1       7260   usbd_ctlreq.o
        550          0        114         76        256       3200   usbd_desc.o
        256          0          0          0          0       3885   usbd_ioreq.o
 
     ----------------------------------------------------------------------
-     69220        166       1350        324      56736     522029   Object Totals
+     69068        166       1330        324      56736     521992   Object Totals
          0          0         32          0          0          0   (incl. Generated)
-       374          0          6         11         11          0   (incl. Padding)
+       368          0          6         11         11          0   (incl. Padding)
 
     ----------------------------------------------------------------------
 
@@ -8091,15 +8085,15 @@ Image component sizes
 
       Code (inc. data)   RO Data    RW Data    ZI Data      Debug   
 
-     72958        274       1350        328      56736     522137   Grand Totals
-     72958        274       1350        328      56736     522137   ELF Image Totals
-     72958        274       1350        328          0          0   ROM Totals
+     72806        274       1330        328      56736     522100   Grand Totals
+     72806        274       1330        328      56736     522100   ELF Image Totals
+     72806        274       1330        328          0          0   ROM Totals
 
 ==============================================================================
 
-    Total RO  Size (Code + RO Data)                74308 (  72.57kB)
+    Total RO  Size (Code + RO Data)                74136 (  72.40kB)
     Total RW  Size (RW Data + ZI Data)             57064 (  55.73kB)
-    Total ROM Size (Code + RO Data + RW Data)      74636 (  72.89kB)
+    Total ROM Size (Code + RO Data + RW Data)      74464 (  72.72kB)
 
 ==============================================================================
 

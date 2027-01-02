@@ -223,7 +223,7 @@ USBD_StatusTypeDef  USBD_RunTestMode (USBD_HandleTypeDef  *pdev)
 USBD_StatusTypeDef USBD_SetClassConfig(USBD_HandleTypeDef  *pdev, uint8_t cfgidx)
 {
   USBD_StatusTypeDef   ret = USBD_FAIL;
-  USBD_DbgLog("%s\r\n",__func__);
+  //USBD_DbgLog("%s\r\n",__func__);
   if(pdev->pClass != NULL)
   {
     /* Set configuration  and Start the Class*/

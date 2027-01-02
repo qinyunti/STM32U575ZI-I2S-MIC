@@ -368,7 +368,7 @@ static uint8_t  USBD_AUDIO_SetInterfaceAlternate(USBD_HandleTypeDef *pdev,uint8_
     if(ep->ep_description.data_ep->ep_num&0x80)  /* IN EP */
     {
       USBD_LL_FlushEP(pdev, ep->ep_description.data_ep->ep_num);
-      ep->tx_rx_soffn = USB_SOF_NUMBER();
+      //ep->tx_rx_soffn = USB_SOF_NUMBER();
       USBD_LL_Transmit(pdev, 
                         ep->ep_description.data_ep->ep_num,
                         ep->ep_description.data_ep->buf,
@@ -816,7 +816,8 @@ static uint8_t  USBD_AUDIO_IsoINIncomplete (USBD_HandleTypeDef *pdev, uint8_t ep
   {
     ep = &haudio->ep_in[i];
     current_sof = USB_SOF_NUMBER();
-    if((ep->open) && IS_ISO_IN_INCOMPLETE_EP(i,current_sof, ep->tx_rx_soffn))
+    //if((ep->open) && IS_ISO_IN_INCOMPLETE_EP(i,current_sof, ep->tx_rx_soffn))
+		if(ep->open)
     {
       epnum = i|0x80;
       USB_CLEAR_INCOMPLETE_IN_EP(epnum);
