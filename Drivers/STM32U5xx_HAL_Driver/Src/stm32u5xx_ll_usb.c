@@ -43,7 +43,7 @@
 
 /* Includes ------------------------------------------------------------------*/
 #include "stm32u5xx_hal.h"
-#include <string.h>
+#include <stdio.h>
 /** @addtogroup STM32U5xx_LL_USB_DRIVER
   * @{
   */
@@ -1125,10 +1125,8 @@ HAL_StatusTypeDef USB_WritePacket(const USB_OTG_GlobalTypeDef *USBx, uint8_t *sr
     count32b = ((uint32_t)len + 3U) / 4U;
     for (i = 0U; i < count32b; i++)
     {
-			uint32_t v;
-			memcpy(&v, pSrc, 4);
-			USBx_DFIFO((uint32_t)ch_ep_num) = v;
-      //USBx_DFIFO((uint32_t)ch_ep_num) = __UNALIGNED_UINT32_READ(pSrc);
+      USBx_DFIFO((uint32_t)ch_ep_num) = __UNALIGNED_UINT32_READ(pSrc);
+			///printf("%x ", __UNALIGNED_UINT32_READ(pSrc));
       pSrc++;
       pSrc++;
       pSrc++;

@@ -98,7 +98,7 @@ static uint32_t PlaybackSynchroEstimatedCodecFrequency = 0;
 #endif /*USE_AUDIO_USB_INTERRUPT*/
    play_session->session.SessionCallback = USB_AudioPlaybackSessionCallback;
    play_session->buffer.size = USB_AUDIO_CONFIG_PLAY_BUFFER_SIZE;
-   play_session->buffer.data = malloc( USB_AUDIO_CONFIG_PLAY_BUFFER_SIZE); 
+   play_session->buffer.data = USBD_malloc( USB_AUDIO_CONFIG_PLAY_BUFFER_SIZE); 
    if(! play_session->buffer.data)
    {
     Error_Handler();
@@ -222,7 +222,7 @@ static int8_t  USB_AudioPlaybackSessionDeInit(uint32_t session_handle)
     PlaybackUSBInputNode.IODeInit((uint32_t)&PlaybackUSBInputNode);
     if( play_session->buffer.data)
     {
-      free( play_session->buffer.data);
+      USBD_free( play_session->buffer.data);
     }
      play_session->session.state = AUDIO_SESSION_OFF;
   }

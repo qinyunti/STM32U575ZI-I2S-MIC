@@ -139,7 +139,7 @@ static  USB_AudioRecordingSynchronizationParams_t RecordingSynchronizationParams
   /* create list of node */
 
   /* create mic node */
-  ///AUDIO_MicInit(&RecordingAudioDescription, &rec_session->session, (uint32_t)&RecordingMicrophoneNode);
+  AUDIO_MicInit(&RecordingAudioDescription, &rec_session->session, (uint32_t)&RecordingMicrophoneNode);
   rec_session->session.node_list = (AUDIO_Node_t*)&RecordingMicrophoneNode;
 
   /* create record output */
@@ -163,7 +163,7 @@ static  USB_AudioRecordingSynchronizationParams_t RecordingSynchronizationParams
   RecordingFeatureUnitNode.node.next = (AUDIO_Node_t*)&RecordingUSBOutputNode;
   
     /* prepare circular buffer */
-  rec_session->buffer.data = malloc(USB_AUDIO_CONFIG_RECORD_BUFFER_SIZE);
+  rec_session->buffer.data = USBD_malloc(USB_AUDIO_CONFIG_RECORD_BUFFER_SIZE);
   if(!rec_session->buffer.data)
   {
     Error_Handler();
@@ -267,7 +267,7 @@ static int8_t  USB_AudioRecordingSessionDeInit(uint32_t session_handle)
     
     if( rec_session->buffer.data)
     {
-      free( rec_session->buffer.data);
+      USBD_free( rec_session->buffer.data);
     }
     rec_session->session.state = AUDIO_SESSION_OFF;
   }

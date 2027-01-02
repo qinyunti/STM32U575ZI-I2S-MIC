@@ -227,7 +227,7 @@ extern __IO uint32_t uwTick;
 #endif /*USE_AUDIO_RECORDING_USB_NO_REMOVE*/
   output_node->packet_length = AUDIO_USB_PACKET_SIZE_FROM_AUD_DESC(audio_desc);
   /* allocate and initialize the alternative buffer.It is filled with zero and it is sent to USB host  when no enough data are ready.*/
-  output_node->specific.output.alt_buff = (uint8_t *) malloc(output_node->max_packet_length);
+  output_node->specific.output.alt_buff = (uint8_t *) USBD_malloc(output_node->max_packet_length);
   if(output_node->specific.output.alt_buff)
   {
     memset(output_node->specific.output.alt_buff, 0, output_node->max_packet_length);
@@ -466,6 +466,7 @@ static uint8_t* USB_AudioStreamingInputGetBuffer(uint32_t node_handle, uint16_t*
 #endif /* USE_USB_AUDIO_PLAYBACK*/
 
 #if  USE_USB_AUDIO_RECORDING
+static uint8_t s_mic_buffer[64];
 /**
   * @brief  USB_AudioStreamingOutputGetBuffer
   *         callback called by USB class to get working buffer to send next packet   
@@ -475,7 +476,10 @@ static uint8_t* USB_AudioStreamingInputGetBuffer(uint32_t node_handle, uint16_t*
   */
 static uint8_t* USB_AudioStreamingOutputGetBuffer(uint32_t node_handle,uint16_t* packet_length)
 {
-
+  *packet_length = 64;
+	memset(s_mic_buffer, 0x55, sizeof(s_mic_buffer));
+	return s_mic_buffer;
+#if 0
    AUDIO_USBInputOutputNode_t *output_node;
    uint16_t buffer_data_count;
    AUDIO_CircularBuffer_t *buf;
@@ -613,7 +617,7 @@ static uint8_t* USB_AudioStreamingOutputGetBuffer(uint32_t node_handle,uint16_t*
      Error_Handler();
      return 0; /* return statement not reachable */
    }
- 
+#endif
 }
 #endif /* USE_USB_AUDIO_RECORDING*/
 
@@ -706,8 +710,8 @@ static int8_t  USB_AudioStreamingInputOutputSetCurFrequency(uint32_t freq, uint8
    usb_io_node->max_packet_length = AUDIO_USB_MAX_PACKET_SIZE_FROM_AUD_DESC(aud);
 #endif /*USE_AUDIO_RECORDING_USB_NO_REMOVE*/
    /* reallocate alternate buffer as packet size changed */
-  free(usb_io_node->specific.output.alt_buff);
-  usb_io_node->specific.output.alt_buff = (uint8_t *) malloc(usb_io_node->max_packet_length);
+  USBD_free(usb_io_node->specific.output.alt_buff);
+  usb_io_node->specific.output.alt_buff = (uint8_t *) USBD_malloc(usb_io_node->max_packet_length);
    if(usb_io_node->specific.output.alt_buff)
    {
      memset(usb_io_node->specific.output.alt_buff, 0, usb_io_node->max_packet_length);

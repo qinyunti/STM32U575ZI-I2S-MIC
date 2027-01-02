@@ -916,7 +916,7 @@ static uint8_t AUDIO_REQ(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req)
   USBD_AUDIO_HandleTypeDef   *haudio;
   USBD_AUDIO_ControlTypeDef * ctl = 0;
   uint8_t unit_id,control_selector;
-  uint16_t *tmpdata = NULL;
+  uint8_t *tmpdata = NULL;
  
   haudio = (USBD_AUDIO_HandleTypeDef*) pdev->pClassData;
   
@@ -954,14 +954,28 @@ static uint8_t AUDIO_REQ(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req)
   if(!(req->bRequest&0x80))
   {
     /* set request */
-    /* @TODO check the length */
+		USBD_AUDIO_FeatureControlCallbacksTypeDef* feature_control = ctl->Callbacks.feature_control;
+		tmpdata = &(haudio->last_control.data[0]);
+		switch(control_selector)
+		{
+			case USBD_AUDIO_CONTROL_FEATURE_UNIT_MUTE:
+					tmpdata =  &(feature_control->mute);
+			break;
+			case USBD_AUDIO_CONTROL_FEATURE_UNIT_VOLUME:
+					tmpdata =  (uint8_t*)&(feature_control->volume);
+			break;
+		 }
+     /* @TODO check the length */
      haudio->last_control.wValue  = req->wValue;
      haudio->last_control.entity.controller= ctl;
      haudio->last_control.request_target = AUDIO_UNIT_CONTROL_REQUEST;
      haudio->last_control.len = req->wLength;
      haudio->last_control.req = req->bRequest;
+     //USBD_CtlPrepareRx (pdev,
+     //                   haudio->last_control.data,                                  
+     //                  req->wLength);
      USBD_CtlPrepareRx (pdev,
-                        haudio->last_control.data,                                  
+                        tmpdata,                                  
                        req->wLength);
       return USBD_OK;   
   }
@@ -977,15 +991,16 @@ static uint8_t AUDIO_REQ(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req)
                     {
                       /* @TODO treat multi channel case and error when req! of GetCur*/
                       
-                      haudio->last_control.data[0] = 0;
-                      if(feature_control->GetMute)
-                      {
-                        feature_control->GetMute(LOBYTE(req->wValue),
-                                                                &haudio->last_control.data[0], ctl->private_data);
-                      }
+                      //haudio->last_control.data[0] = 0;
+                      //if(feature_control->GetMute)
+                      //{
+                      //  feature_control->GetMute(LOBYTE(req->wValue),
+                      //                                          &haudio->last_control.data[0], ctl->private_data);
+                      //}
                       /* Send the current mute state */
-                      USBD_CtlSendData (pdev, haudio->last_control.data,1);
-
+                      //USBD_CtlSendData (pdev, haudio->last_control.data,1);
+											tmpdata =  &(feature_control->mute);
+											USBD_CtlSendData (pdev, tmpdata,1);
                       break;
                      }
                   case USBD_AUDIO_CONTROL_FEATURE_UNIT_VOLUME:
@@ -994,27 +1009,28 @@ static uint8_t AUDIO_REQ(USBD_HandleTypeDef *pdev, USBD_SetupReqTypedef *req)
                         /* set request */
                         /* @TODO check the len uses cases and control req->wLength*/
                        
-                       tmpdata =  (uint16_t*) &(haudio->last_control.data);
+                       tmpdata =  (uint8_t*) &(haudio->last_control.data);
                         switch(req->bRequest)
                         {
                         case USBD_AUDIO_REQ_GET_CUR:
-                              tmpdata = 0;
-                              if(feature_control->GetCurVolume)
-                              {
-                                  feature_control->GetCurVolume(LOBYTE(req->wValue),
-                                                                (uint16_t*)haudio->last_control.data, ctl->private_data);
-                              }
+                              ///tmpdata = 0;
+                              //if(feature_control->GetCurVolume)
+                              //{
+                              //    feature_control->GetCurVolume(LOBYTE(req->wValue),
+                              //                                  (uint16_t*)haudio->last_control.data, ctl->private_data);
+                              //}
+															tmpdata =  (uint8_t*)&(feature_control->volume);
                               break;
                           
                         case USBD_AUDIO_REQ_GET_MIN:
-                              tmpdata = (uint16_t*) &(feature_control->MinVolume);
+                              tmpdata = (uint8_t*) &(feature_control->MinVolume);
                               break;
                         case USBD_AUDIO_REQ_GET_MAX:
-                             tmpdata = (uint16_t*) &(feature_control->MaxVolume);
+                             tmpdata = (uint8_t*) &(feature_control->MaxVolume);
                               break;
                          
                        case USBD_AUDIO_REQ_GET_RES:
-                              tmpdata = (uint16_t*) &(feature_control->ResVolume);
+                              tmpdata = (uint8_t*) &(feature_control->ResVolume);
                               break;
                         default :
                                 USBD_error_handler();

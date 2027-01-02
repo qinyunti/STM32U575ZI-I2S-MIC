@@ -120,7 +120,7 @@ static  int AUDIO_SpeakerDebugStats_count =0;
   speaker->node.state = AUDIO_NODE_INITIALIZED;
   speaker->node.session_handle = session_handle;
   speaker->node.audio_description = audio_description;
-  speaker->specific.alt_buffer = malloc(SPEAKER_ALT_BUFFER_SIZE);
+  speaker->specific.alt_buffer = USBD_malloc(SPEAKER_ALT_BUFFER_SIZE);
   if(speaker->specific.alt_buffer == 0)
   {
     Error_Handler();
@@ -317,7 +317,7 @@ static int8_t  AUDIO_SpeakerDeInit(uint32_t node_handle)
 #if !USE_AUDIO_TIMER_VOLUME_CTRL
     BSP_AUDIO_OUT_SetMute(1);
 #endif /*USE_AUDIO_TIMER_VOLUME_CTRL*/
-    free(speaker->specific.alt_buffer);
+    USBD_free(speaker->specific.alt_buffer);
     BSP_AUDIO_OUT_Stop(CODEC_PDWN_SW);
     BSP_AUDIO_OUT_DeInit();
     speaker->node.state = AUDIO_NODE_OFF;

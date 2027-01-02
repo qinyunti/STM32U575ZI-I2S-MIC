@@ -181,6 +181,8 @@ typedef struct
    uint16_t MinVolume;
    uint16_t ResVolume;
    int8_t  (*GetStatus)     (uint32_t /*privatedata*/);
+	 uint8_t  mute;
+	 uint16_t volume;
 }USBD_AUDIO_FeatureControlCallbacksTypeDef;
 
 

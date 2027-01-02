@@ -17,8 +17,8 @@
   */
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
-#include "app_threadx.h"
 #include "main.h"
+#include "app_freertos.h"
 #include "gpdma.h"
 #include "icache.h"
 #include "sai.h"
@@ -101,10 +101,15 @@ int main(void)
   MX_GPDMA1_Init();
   MX_ICACHE_Init();
   MX_SAI1_Init();
-  MX_USB_OTG_FS_PCD_Init();
+  //MX_USB_OTG_FS_PCD_Init();
   /* USER CODE BEGIN 2 */
 
   /* USER CODE END 2 */
+
+  /* Init scheduler */
+  osKernelInitialize();
+  /* Call init function for freertos objects (in app_freertos.c) */
+  MX_FREERTOS_Init();
 
   /* Initialize leds */
   BSP_LED_Init(LED_GREEN);
@@ -125,8 +130,6 @@ int main(void)
     Error_Handler();
   }
 
-  MX_ThreadX_Init();
-
   /* USER CODE BEGIN BSP */
 	///mic_init();
   /* -- Sample board code to send message over COM1 port ---- */
@@ -138,6 +141,9 @@ int main(void)
   BSP_LED_On(LED_RED);
 
   /* USER CODE END BSP */
+
+  /* Start scheduler */
+  osKernelStart();
 
   /* We should never get here as control is now taken by the scheduler */
 
@@ -243,7 +249,10 @@ static void SystemPower_Config(void)
 }
 
 /* USER CODE BEGIN 4 */
-
+void USBD_error_handler(void)
+{
+  Error_Handler();
+}
 /* USER CODE END 4 */
 
 /**

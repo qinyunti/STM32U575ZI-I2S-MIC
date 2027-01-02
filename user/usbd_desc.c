@@ -229,10 +229,13 @@ static void Get_SerialNum(void)
 {
   uint32_t deviceserial0, deviceserial1, deviceserial2;
   
-  deviceserial0 = *(uint32_t*)DEVICE_ID1;
-  deviceserial1 = *(uint32_t*)DEVICE_ID2;
-  deviceserial2 = *(uint32_t*)DEVICE_ID3;
-  
+  //deviceserial0 = *(uint32_t*)DEVICE_ID1;
+  //deviceserial1 = *(uint32_t*)DEVICE_ID2;
+  //deviceserial2 = *(uint32_t*)DEVICE_ID3;
+  deviceserial0 = 0x11223344;
+  deviceserial1 = 0x11223344;
+  deviceserial2 = 0x11223344;
+	
   deviceserial0 += deviceserial2;
   
   if (deviceserial0 != 0)

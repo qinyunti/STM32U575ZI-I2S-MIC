@@ -261,8 +261,9 @@ USBD_StatusTypeDef USBD_LL_SetupStage(USBD_HandleTypeDef *pdev, uint8_t *psetup)
 {
   //USBD_DbgLog("%s\r\n",__func__);
 	//for(int i=0; i<8; i++) {
-	//	USBD_DbgLog("%02x \r\n", psetup[i]);
+	//	printf("%02x ", psetup[i]);
 	//}
+	//printf("\r\n");
   USBD_ParseSetupRequest(&pdev->request, psetup);
   
   pdev->ep0_state = USBD_EP0_SETUP;
@@ -513,7 +514,7 @@ USBD_StatusTypeDef USBD_LL_SOF(USBD_HandleTypeDef  *pdev)
 */
 USBD_StatusTypeDef USBD_LL_IsoINIncomplete(USBD_HandleTypeDef  *pdev, uint8_t epnum)
 {
-  USBD_DbgLog("%s\r\n",__func__);
+  //USBD_DbgLog("%s\r\n",__func__);
   if(pdev->dev_state == USBD_STATE_CONFIGURED)
   {
     if(pdev->pClass->IsoINIncomplete != NULL)
