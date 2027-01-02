@@ -424,8 +424,8 @@ __ALIGN_BEGIN static uint8_t USBD_AUDIO_ConfigDescriptor[CONFIG_DESCRIPTOR_SIZE 
   USB_DESC_TYPE_ENDPOINT,                       /* bDescriptorType */
   USB_AUDIO_CONFIG_RECORD_EP_IN,                /* bEndpointAddress 1 out endpoint*/
   USBD_EP_TYPE_ISOC,                            /* bmAttributes */
-  LOBYTE(USBD_AUDIO_CONFIG_RECORD_MAX_PACKET_SIZE),/* wMaxPacketSize in Bytes (Freq(Samples)*2(Stereo)*2(HalfWord)) */
-  HIBYTE(USBD_AUDIO_CONFIG_RECORD_MAX_PACKET_SIZE),
+  0xC4,/* wMaxPacketSize in Bytes (Freq(Samples)*2(Stereo)*2(HalfWord)) */
+  0x00,
   0x01,                                         /* bInterval */
   0x00,                                         /* bRefresh */
   0x00,                                         /* bSynchAddress */

@@ -68,10 +68,10 @@
 /* definition of the list of frequencies */
 #define USB_AUDIO_CONFIG_RECORD_USE_FREQ_192_K          0 /* to set by user:  1 : to use , 0 to not support*/
 #define USB_AUDIO_CONFIG_RECORD_USE_FREQ_96_K           0 /* to set by user:  1 : to use , 0 to not support*/
-#define USB_AUDIO_CONFIG_RECORD_USE_FREQ_48_K           1 /* to set by user:  1 : to use , 0 to not support*/
+#define USB_AUDIO_CONFIG_RECORD_USE_FREQ_48_K           0 /* to set by user:  1 : to use , 0 to not support*/
 #define USB_AUDIO_CONFIG_RECORD_USE_FREQ_44_1_K         0 /* to set by user:  1 : to use , 0 to not support*/
 #define USB_AUDIO_CONFIG_RECORD_USE_FREQ_32_K           0 /* to set by user:  1 : to use , 0 to not support*/
-#define USB_AUDIO_CONFIG_RECORD_USE_FREQ_16_K           0 /* to set by user:  1 : to use , 0 to not support*/
+#define USB_AUDIO_CONFIG_RECORD_USE_FREQ_16_K           1 /* to set by user:  1 : to use , 0 to not support*/
 #define USB_AUDIO_CONFIG_RECORD_USE_FREQ_8_K            0 /* to set by user:  1 : to use , 0 to not support*/
 
 #define USE_AUDIO_RECORDING_USB_IMPLICIT_SYNCHRO 1

@@ -168,18 +168,24 @@ static void micTask(void* argument)
 		if (osSemaphoreAcquire(dma_sem, 0xFFFFFFFF) == osOK){
 			uint32_t* p;
 			int16_t* pdst;
+			int16_t* uac_pdst;
 			p = dma_buffer[dma_idx];
-			static int16_t buffer[MIC_DMAFIFO_SAMPS];     
+			static int16_t buffer[MIC_DMAFIFO_SAMPS];          /* 一个有效通道数据 */
+			static int16_t uac_buffer[MIC_DMAFIFO_SAMPS*2];   /* 往uac fifo写的两个通道数据 */
+			
 			pdst = buffer;
+			uac_pdst = uac_buffer;
 			for(int i=0; i<MIC_DMAFIFO_SAMPS*2; i+=2) {
 				int32_t s24 = ((int32_t)(p[i]) << 8) >> 8; 
 				int16_t s16 = (int16_t)(s24 >> 8); 
 				*pdst++ = s16;
+				*uac_pdst++ = s16;
+				*uac_pdst++ = 0;
 				///printf("%d\n",s16);
 			}
-			uint32_t len = mic_uacfifo_in((uint8_t*)buffer, sizeof(buffer));
+			uint32_t len = mic_uacfifo_in((uint8_t*)uac_buffer, sizeof(uac_buffer));
 			static int full_print_flag = 0;
-			if(len < sizeof(buffer)) {
+			if(len < sizeof(uac_buffer)) {
 				if(full_print_flag == 0) {
 					full_print_flag = 1;
 					printf("sai buffer fulll\r\n");

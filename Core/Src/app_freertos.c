@@ -29,6 +29,7 @@
 #include "usbd_audio_if.h"
 //#include "stm32f769i_discovery_audio_ex.h"
 #include "usb_audio.h"
+#include "mic.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -123,6 +124,7 @@ void StartDefaultTask(void *argument)
   /* Start Device Process */
   USBD_Start(&USBD_Device);
 	
+	mic_init();
   /* Infinite loop */
   for(;;)
   {

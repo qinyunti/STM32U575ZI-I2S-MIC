@@ -20,7 +20,7 @@
 /* Includes ------------------------------------------------------------------*/
 #include "usb_audio.h"
 #include "audio_usb_nodes.h"
-
+#include "mic.h"
 /* External variables --------------------------------------------------------*/
 /* Private macros ------------------------------------------------------------*/
 /* Private variables ---------------------------------------------------------*/
@@ -467,6 +467,7 @@ static uint8_t* USB_AudioStreamingInputGetBuffer(uint32_t node_handle, uint16_t*
 
 #if  USE_USB_AUDIO_RECORDING
 static uint8_t s_mic_buffer[64];
+static uint8_t s_ovf_flag = 1;
 /**
   * @brief  USB_AudioStreamingOutputGetBuffer
   *         callback called by USB class to get working buffer to send next packet   
@@ -476,8 +477,22 @@ static uint8_t s_mic_buffer[64];
   */
 static uint8_t* USB_AudioStreamingOutputGetBuffer(uint32_t node_handle,uint16_t* packet_length)
 {
+	uint32_t needlen = 0;
+	uint32_t len=0;
   *packet_length = 64;
-	memset(s_mic_buffer, 0x55, sizeof(s_mic_buffer));
+	if(s_ovf_flag) {
+		needlen = 64*2;
+	} else {
+		needlen = 64*1;
+	}
+	len = mic_uacfifo_len();
+	if(len >= needlen) {
+		mic_fifo_out(s_mic_buffer, 64);
+		s_ovf_flag = 0;
+	} else {
+		s_ovf_flag=1;
+		memset(s_mic_buffer, 0x00, sizeof(s_mic_buffer));
+	}
 	return s_mic_buffer;
 #if 0
    AUDIO_USBInputOutputNode_t *output_node;
